@@ -1,0 +1,170 @@
+{
+  "revision": 1,
+  "wifi_only": true,
+  "show_progress_notification": true,
+  "apps": [
+    {
+      "package": "com.android.vending",
+      "label": "Google Play Store",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Phonesky_55.1.15.apks",
+      "sha256": "1165DF292E7A92AE74C3F2186456BD0843D1EE218B32E9119868651B5C65F768",
+      "min_version_code": 85511540
+    },
+    {
+      "package": "com.google.android.inputmethod.latin",
+      "label": "Gboard",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/LatinImeGoogle.apk",
+      "sha256": "4A498AA14E7074130803447DEC0F76F7C9BA69A74A58BD42B499CE0DF10089D3",
+      "min_version_code": 175894542,
+      "hide_launcher_icon": true,
+      "set_default_ime": "com.google.android.inputmethod.latin/com.google.android.inputmethod.latin.LatinIME",
+      "disable_after": [
+        "com.sohu.inputmethod.sogou.xiaomi",
+        "com.iflytek.inputmethod.miui",
+        "com.baidu.input_mi"
+      ]
+    },
+    {
+      "package": "com.google.android.trichromelibrary",
+      "label": "Trichrome Library",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/TrichromeLibrary64.apk",
+      "sha256": "FC0301444F4D82346106AFF2EEA89E912614A5BC7B0315D049164534446650B0",
+      "min_version_code": 787118633
+    },
+    {
+      "package": "com.android.chrome",
+      "label": "Google Chrome",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Chrome64.apk",
+      "sha256": "CBD9C579F0EC623B5E50CB4C7231DC14F7BC32FB8EA6A81041AA06EABD505D68",
+      "min_version_code": 787118633,
+      "role": "android.app.role.BROWSER",
+      "replace_icon_of": "com.android.browser",
+      "disable_after": [
+        "com.android.browser"
+      ]
+    },
+    {
+      "package": "com.google.android.googlequicksearchbox",
+      "label": "Google App (Circle to Search)",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/VelvetCtS.apk",
+      "sha256": "634CC392194BD7674ED43CD263225F2782AA413AEDADEABA37557BE72BA5C1FF",
+      "min_version_code": 301786722,
+      "role": "android.app.role.ASSISTANT"
+    },
+    {
+      "package": "com.google.android.gm",
+      "label": "Gmail",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Gmail2.apk",
+      "sha256": "33F1A7A29F8581BEA0C848E8CBDF3C5679B48D38AFBED57FA6181E2F72B25BF7",
+      "min_version_code": 65924837,
+      "replace_icon_of": "com.android.email",
+      "disable_after": [
+        "com.android.email"
+      ]
+    },
+    {
+      "package": "com.google.android.apps.photos",
+      "label": "Google Photos",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Photos.apk",
+      "sha256": "0D77E8B1954209CB03F99185BE0D8E88FA0976FFC7F8174B968B2BF5684A1A73",
+      "min_version_code": 52137100
+    }
+  ],
+  "grant_permissions": [
+    {
+      "package": "com.google.android.gm",
+      "auto_start": true,
+      "doze_whitelist": true,
+      "lockscreen": true,
+      "popup": false,
+      "post_notifications": true
+    },
+    {
+      "package": "com.google.android.apps.photos",
+      "auto_start": true,
+      "doze_whitelist": true,
+      "lockscreen": false,
+      "popup": false,
+      "post_notifications": true
+    },
+    {
+      "package": "com.zing.zalo",
+      "auto_start": true,
+      "doze_whitelist": true,
+      "lockscreen": true,
+      "popup": true,
+      "post_notifications": true
+    },
+    {
+      "package": "org.telegram.messenger",
+      "auto_start": true,
+      "doze_whitelist": true,
+      "lockscreen": true,
+      "popup": true,
+      "post_notifications": true
+    },
+    {
+      "package": "com.facebook.orca",
+      "auto_start": true,
+      "doze_whitelist": true,
+      "lockscreen": true,
+      "popup": true,
+      "post_notifications": true
+    },
+    {
+      "package": "com.whatsapp",
+      "auto_start": true,
+      "doze_whitelist": true,
+      "lockscreen": true,
+      "popup": true,
+      "post_notifications": true
+    }
+  ],
+  "settings": {
+    "system": {
+      "auto_replace": "0",
+      "auto_caps": "0",
+      "auto_punctuate": "0"
+    },
+    "secure": {
+      "spell_checker_enabled": "0"
+    },
+    "global": {
+      "private_dns_mode": "hostname",
+      "private_dns_specifier": "dns.adguard-dns.com",
+      "window_animation_scale": "0.5",
+      "transition_animation_scale": "0.5",
+      "animator_duration_scale": "0.5",
+      "og_fps_unlock": "1",
+      "og_touch_boost": "1",
+      "og_full_cutoff": "0"
+    }
+  },
+  "disable_packages": [
+    "com.miui.voiceassist",
+    "com.miui.voiceassistProxy",
+    "com.xiaomi.mibrain.speech",
+    "com.miui.voicetrigger",
+    "com.xiaomi.aiasst.service",
+    "com.xiaomi.aiasst.vision",
+    "com.xiaomi.aiservice",
+    "com.xiaomi.youpin",
+    "com.miui.newhome",
+    "cn.wps.moffice_eng.xiaomi.lite",
+    "com.miui.huanji",
+    "com.miui.newmidrive",
+    "com.miui.personalassistant",
+    "com.miui.carlink",
+    "com.xiaomi.gamecenter.sdk.service",
+    "com.xiaomi.minigame",
+    "com.xiaomi.payment",
+    "com.miui.nextpay",
+    "com.unionpay.tsmservice.mi",
+    "com.miui.tsmclient",
+    "com.miui.uireporter",
+    "com.miui.thirdappassistant",
+    "com.miui.greenguard",
+    "com.miui.phrase",
+    "com.miui.qr"
+  ]
+}
