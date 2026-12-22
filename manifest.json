@@ -137,7 +137,12 @@
       "animator_duration_scale": "0.5",
       "og_fps_unlock": "1",
       "og_touch_boost": "1",
-      "og_full_cutoff": "0"
+      "og_full_cutoff": "0",
+      "captive_portal_https_url": "https://connectivitycheck.gstatic.com/generate_204",
+      "captive_portal_http_url": "http://connectivitycheck.gstatic.com/generate_204",
+      "captive_portal_fallback_url": "http://www.google.com/gen_204",
+      "captive_portal_other_fallback_urls": "http://play.googleapis.com/generate_204",
+      "ntp_server": "time.cloudflare.com"
     }
   },
   "disable_packages": [
