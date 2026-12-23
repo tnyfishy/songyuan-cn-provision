@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "wifi_only": true,
   "show_progress_notification": true,
   "apps": [
@@ -17,7 +17,7 @@
       "sha256": "4A498AA14E7074130803447DEC0F76F7C9BA69A74A58BD42B499CE0DF10089D3",
       "min_version_code": 175894542,
       "hide_launcher_icon": true,
-      "set_default_ime": "com.google.android.inputmethod.latin/com.google.android.inputmethod.latin.LatinIME",
+      "set_default_ime": "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
       "disable_after": [
         "com.sohu.inputmethod.sogou.xiaomi",
         "com.iflytek.inputmethod.miui",
