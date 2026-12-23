@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "wifi_only": true,
   "show_progress_notification": true,
   "apps": [
@@ -128,7 +128,11 @@
       "auto_punctuate": "0"
     },
     "secure": {
-      "spell_checker_enabled": "0"
+      "spell_checker_enabled": "0",
+      "NavLongPress": "VoiceAssistantScreenRecognizer",
+      "assist_screenshot_enabled": "1",
+      "assist_structure_enabled": "1",
+      "contextual_search_package": "com.google.android.googlequicksearchbox"
     },
     "global": {
       "private_dns_mode": "hostname",
@@ -143,7 +147,8 @@
       "captive_portal_http_url": "http://connectivitycheck.gstatic.com/generate_204",
       "captive_portal_fallback_url": "http://www.google.com/gen_204",
       "captive_portal_other_fallback_urls": "http://play.googleapis.com/generate_204",
-      "ntp_server": "time.cloudflare.com"
+      "ntp_server": "time.cloudflare.com",
+      "og_hide_gboard_icon": "1"
     }
   },
   "disable_packages": [
