@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "wifi_only": true,
   "show_progress_notification": true,
   "apps": [
@@ -21,7 +21,8 @@
       "disable_after": [
         "com.sohu.inputmethod.sogou.xiaomi",
         "com.iflytek.inputmethod.miui",
-        "com.baidu.input_mi"
+        "com.baidu.input_mi",
+        "com.xiaomi.type"
       ]
     },
     {
