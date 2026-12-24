@@ -96,13 +96,46 @@
       "min_version_code": 180009000,
       "version_marker": "G-",
       "replaces": "com.android.calendar"
+    },
+    {
+      "package": "com.xiaomi.scanner",
+      "label": "Máy quét",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MiuiScannerGlobal_13.2204.30.apk",
+      "sha256": "ECD1A02F66B5F1B2E3212D19FDFD8489EEFA3098C897AAF25F147573C857016B",
+      "min_version_code": 13220300,
+      "version_marker": "13.2204."
+    },
+    {
+      "package": "com.hyper.gallery.plugin",
+      "label": "Thành phần Thư viện",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/HyperGalleryPluginGlobal_5.4.2.8.apk",
+      "sha256": "7A1942E57444067E19A2B593C4A1BDEA0D53F38B304F770C538A4358F09AB206",
+      "min_version_code": 5040208,
+      "version_marker": "-global"
+    },
+    {
+      "package": "com.miui.mediaeditor",
+      "label": "Chỉnh sửa Thư viện",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIMediaEditorGlobal_2.10.43.1.1.apk",
+      "sha256": "723B6F2124219F4D438D06D03A9E99EF6F397319F744184DCF6C7DFE1C6D77F0",
+      "min_version_code": 210994311,
+      "version_marker": "-global"
+    },
+    {
+      "package": "com.android.providers.downloads.ui",
+      "label": "Tải xuống",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/DownloadProviderUiGlobal_26.07.01.106.apk",
+      "sha256": "BE48C820F34454BABA2F53148815B05A06832D55A0B14820C38264B9EBEBD45F",
+      "min_version_code": 260701106,
+      "version_marker": "^26.",
+      "clean_replace": true
     }
   ],
   "grant_permissions": [
     {
       "package": "com.google.android.googlequicksearchbox",
       "auto_start": true,
-      "doze_whitelist": true,
+      "doze_whitelist": false,
       "lockscreen": true,
       "popup": true,
       "post_notifications": true,
@@ -119,7 +152,7 @@
     },
     {
       "package": "com.android.chrome",
-      "auto_start": true,
+      "auto_start": false,
       "doze_whitelist": false,
       "lockscreen": false,
       "popup": false,
@@ -138,7 +171,7 @@
     {
       "package": "com.google.android.gm",
       "auto_start": true,
-      "doze_whitelist": true,
+      "doze_whitelist": false,
       "lockscreen": true,
       "popup": false,
       "post_notifications": true,
@@ -146,8 +179,8 @@
     },
     {
       "package": "com.google.android.apps.photos",
-      "auto_start": true,
-      "doze_whitelist": true,
+      "auto_start": false,
+      "doze_whitelist": false,
       "lockscreen": false,
       "popup": false,
       "post_notifications": true,
@@ -156,7 +189,7 @@
     {
       "package": "com.zing.zalo",
       "auto_start": true,
-      "doze_whitelist": true,
+      "doze_whitelist": false,
       "lockscreen": true,
       "popup": true,
       "post_notifications": true
@@ -164,7 +197,7 @@
     {
       "package": "org.telegram.messenger",
       "auto_start": true,
-      "doze_whitelist": true,
+      "doze_whitelist": false,
       "lockscreen": true,
       "popup": true,
       "post_notifications": true
@@ -172,7 +205,7 @@
     {
       "package": "com.facebook.orca",
       "auto_start": true,
-      "doze_whitelist": true,
+      "doze_whitelist": false,
       "lockscreen": true,
       "popup": true,
       "post_notifications": true
@@ -180,7 +213,7 @@
     {
       "package": "com.whatsapp",
       "auto_start": true,
-      "doze_whitelist": true,
+      "doze_whitelist": false,
       "lockscreen": true,
       "popup": true,
       "post_notifications": true
