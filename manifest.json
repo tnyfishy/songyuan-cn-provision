@@ -413,23 +413,5 @@
       "url_rule_count": 96,
       "m3u8_rule_count": 104
     }
-  },
-  "init_update": {
-    "rev": 2111,
-    "min_from_rev": 2110,
-    "flags": 4,
-    "key_slot": 0,
-    "version_name": "REV21.11",
-    "channel": "beta",
-    "rollout_percent": 100,
-    "paused": false,
-    "device": "songyuan",
-    "variant": "cn_gms",
-    "min_sdk": 37,
-    "max_sdk": 37,
-    "bundle_url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/og_init_rev2111_beta.ogu",
-    "bundle_sha256": "C9771CB2394CF596BDE456C89C8E6C8638EABE4E9E1C67EFA895A2765D3D9433",
-    "bundle_size": 1920430,
-    "changelog": "Cải thiện độ ổn định và tối ưu hệ thống"
   }
 }
