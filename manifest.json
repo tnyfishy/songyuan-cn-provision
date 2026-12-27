@@ -381,5 +381,25 @@
       "package": "com.android.email",
       "requires": "com.google.android.gm"
     }
-  ]
+  ],
+  "netshield": {
+    "default_mode": 2,
+    "daemon": {
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/net_shield_arm64",
+      "sha256": "8D91784B85BB05C38FDBF7EA34F7C0A7807F1DDD517E2BB7A7DF5C9F7908DF3E",
+      "size": 1060992
+    },
+    "filters": {
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters.nsfl",
+      "sha256": "DDFB437EBEFC304D8CDF23EF1940F66DCAC13DF8305F8C9C797D102AE73D01BD",
+      "filter_rev": 1,
+      "size": 3277429,
+      "timestamp": 1798377600,
+      "domain_count": 408470,
+      "allow_count": 156,
+      "sni_bypass_count": 104,
+      "url_rule_count": 92,
+      "m3u8_rule_count": 90
+    }
+  }
 }
