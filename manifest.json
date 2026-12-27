@@ -331,7 +331,6 @@
           "pref_key_connectivity_service_state": "0"
         },
         "global": {
-          "ai_wlan_auto_download_status": "0",
           "auto_update_app_via_wifi": "0"
         }
       }
