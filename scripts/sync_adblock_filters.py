@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build, verify, and synchronize NetShield Filter List (netshield_filters.nsfl).
+"""Build, verify, and synchronize NetShield Filter Lists (NSFL v1 + compact NSFL v2).
 
 Standalone Python 3.10+ standard-library script designed to run directly on GitHub Actions
 inside `tnyfishy/songyuan-cn-provision` (zero pip dependencies, zero external repo files).
@@ -7,18 +7,17 @@ inside `tnyfishy/songyuan-cn-provision` (zero pip dependencies, zero external re
 Workflow:
   1. Concurrently fetches & merges 5 upstream DNS/adblock filter lists (AdGuard DNS,
      HaGeZi Multi Normal, Peter Lowe, ABPVN, StevenBlack) with built-in mobile/Xiaomi/VN
-     ad domains, untouchable allowlist, SNI bypass list, URL path rules, cosmetic CSS,
-     scriptlet JS, and M3U8 SSAI ad patterns.
-  2. Packs NSFL v1 binary (96-byte LE header, IEEE CRC32, 8-byte aligned FNV-1a hashes).
-  3. Checks whether the filter payload changed relative to manifest.json -> netshield.filters
-     using a deterministic probe SHA-256 (pinned to the existing timestamp & filter_rev).
-  4. Runs strict self-verification (structure, CRC32, sorting, ad blocking, critical allowlist,
-     SNI bypass, URL/CSS/JS/M3U8 integrity, and 0/17 forbidden-string audit).
+     ad domains, comprehensive zero-omission allowlist + SNI bypass, URL path rules,
+     cosmetic CSS, 8-layer anti-gambling scriptlet JS, and M3U8 SSAI ad patterns.
+  2. Packs BOTH NSFL v1 (netshield_filters.nsfl, REV20 compat) and compact NSFL v2
+     (netshield_filters_v2.nsfl, LZMA1 + 40-bit delta-varint, ~1.24 MiB, REV21.1+).
+  3. Checks whether payload changed relative to manifest.json -> netshield.filters / filters_v2.
+  4. Runs strict self-verification (v1 & v2 structure, CRC32, sorting, ad blocking,
+     critical allowlist, SNI bypass, URL/CSS/JS/M3U8 integrity, and 0/17 forbidden-string audit).
   5. When changed (or --force) and --upload-release is set (not --dry-run):
        - Increments filter_rev
-       - Uploads netshield_filters.nsfl to GitHub Release tag (`gh release upload --clobber`)
-       - Atomically updates ONLY `manifest.json -> netshield.filters` (preserving `default_mode`,
-         `daemon`, and all other keys untouched)
+       - Uploads BOTH assets to GitHub Release tag (`gh release upload --clobber`)
+       - Atomically updates ONLY `manifest.json -> netshield.{filters,filters_v2}`
        - Optionally purges jsDelivr cache for manifest.json.
 """
 
@@ -29,6 +28,7 @@ import bisect
 import concurrent.futures
 import hashlib
 import json
+import lzma
 import os
 import re
 import shutil
@@ -45,16 +45,18 @@ from pathlib import Path
 from typing import Any, Iterable
 
 # ---------------------------------------------------------------------------
-# Repository & NSFL v1 Format Constants
+# Repository & NSFL v1 / v2 Format Constants
 # ---------------------------------------------------------------------------
 
 DEFAULT_REPO = "tnyfishy/songyuan-cn-provision"
 DEFAULT_RELEASE_TAG = "v1"
 DEFAULT_BRANCH = "main"
 NSFL_ASSET_NAME = "netshield_filters.nsfl"
+NSFL_V2_ASSET_NAME = "netshield_filters_v2.nsfl"
 
 NSFL_MAGIC = b"NSFL"
 NSFL_VERSION = 1
+NSFL_VERSION_V2 = 2
 NSFL_HEADER_SIZE = 96
 
 HEADER_STRUCT = struct.Struct("<4sIQIIIIIIIIIIIIIIIIIIII")
@@ -76,7 +78,20 @@ FNV1A_64_OFFSET_BASIS = 14695981039346656037
 FNV1A_64_PRIME = 1099511628211
 UINT64_MASK = 0xFFFFFFFFFFFFFFFF
 
-USER_AGENT = "NetShieldFilterSync/1.0 (+https://github.com/tnyfishy/songyuan-cn-provision)"
+NSFL_V2_LZMA_FILTER = {
+    "id": lzma.FILTER_LZMA1,
+    "dict_size": 1 << 22,
+    "lc": 3,
+    "lp": 0,
+    "pb": 2,
+    "mode": lzma.MODE_NORMAL,
+    "nice_len": 273,
+    "mf": lzma.MF_BT4,
+    "depth": 512,
+}
+NSFL_V2_LZMA_PROPS = (NSFL_V2_LZMA_FILTER["pb"] * 5 + NSFL_V2_LZMA_FILTER["lp"]) * 9 + NSFL_V2_LZMA_FILTER["lc"]
+
+USER_AGENT = "NetShieldFilterSync/2.0 (+https://github.com/tnyfishy/songyuan-cn-provision)"
 DEFAULT_TIMEOUT_SECONDS = 20
 MIN_ONLINE_SOURCES = 2
 MAX_DOWNLOAD_BYTES = 32 * 1024 * 1024
@@ -111,7 +126,7 @@ _FORBIDDEN_AUDIT_TOKENS: tuple[bytes, ...] = tuple(
 )
 
 # ---------------------------------------------------------------------------
-# Online Sources & Built-in Curated Lists (kept in lockstep with tools/build_nsfl.py)
+# Online Sources & Built-in Curated Lists (lockstep with tools/build_nsfl.py)
 # ---------------------------------------------------------------------------
 
 ONLINE_SOURCES: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -151,525 +166,199 @@ ONLINE_SOURCES: tuple[tuple[str, tuple[str, ...]], ...] = (
 )
 
 BUILTIN_BLOCKED_DOMAINS: tuple[str, ...] = (
-    "doubleclick.net",
-    "ad.doubleclick.net",
-    "stats.g.doubleclick.net",
-    "googleads.g.doubleclick.net",
-    "pubads.g.doubleclick.net",
-    "securepubads.g.doubleclick.net",
-    "cm.g.doubleclick.net",
-    "bid.g.doubleclick.net",
-    "googlesyndication.com",
-    "pagead2.googlesyndication.com",
-    "tpc.googlesyndication.com",
-    "ade.googlesyndication.com",
-    "googleadservices.com",
-    "adservice.google.com",
-    "adservice.google.com.vn",
-    "ads.youtube.com",
-    "admob.com",
-    "app-measurement.com",
-    "imasdk.googleapis.com",
-    "firebase-settings.crashlytics.com",
+    "doubleclick.net", "ad.doubleclick.net", "stats.g.doubleclick.net",
+    "googleads.g.doubleclick.net", "pubads.g.doubleclick.net",
+    "securepubads.g.doubleclick.net", "cm.g.doubleclick.net", "bid.g.doubleclick.net",
+    "googlesyndication.com", "pagead2.googlesyndication.com",
+    "tpc.googlesyndication.com", "ade.googlesyndication.com",
+    "googleadservices.com", "adservice.google.com", "adservice.google.com.vn",
+    "ads.youtube.com", "admob.com", "app-measurement.com",
+    "imasdk.googleapis.com", "firebase-settings.crashlytics.com",
     "crashlyticsreports-pa.googleapis.com",
-    "applovin.com",
-    "applvn.com",
-    "d.applovin.com",
-    "ms.applovin.com",
-    "rt.applovin.com",
-    "prod-a.applovin.com",
-    "unityads.unity3d.com",
-    "adserver.unityads.unity3d.com",
-    "config.unityads.unity3d.com",
-    "auction.unityads.unity3d.com",
+    "applovin.com", "applvn.com", "d.applovin.com", "ms.applovin.com",
+    "rt.applovin.com", "prod-a.applovin.com",
+    "unityads.unity3d.com", "adserver.unityads.unity3d.com",
+    "config.unityads.unity3d.com", "auction.unityads.unity3d.com",
     "webview.unityads.unity3d.com",
-    "pangolin-sdk-toutiao.com",
-    "pangolin-sdk-toutiao-b.com",
-    "api-access.pangolin-sdk-toutiao.com",
-    "pangle-global.com",
+    "pangolin-sdk-toutiao.com", "pangolin-sdk-toutiao-b.com",
+    "api-access.pangolin-sdk-toutiao.com", "pangle-global.com",
     "sf16-fe-tos-sg.i18n-pglstatp.com",
-    "ads.tiktok.com",
-    "analytics.tiktok.com",
-    "ads-sg.tiktok.com",
-    "log-va.tiktokv.com",
-    "mon-va.tiktokv.com",
-    "an.facebook.com",
-    "ads.facebook.com",
-    "ad.facebook.com",
-    "pixel.facebook.com",
-    "vungle.com",
-    "ads.api.vungle.com",
-    "events.api.vungle.com",
-    "ironsrc.com",
-    "init.supersonicads.com",
-    "outcome-ssp.supersonicads.com",
-    "chartboost.com",
-    "live.chartboost.com",
-    "mbridge.com",
-    "rayjump.com",
-    "net.rayjump.com",
-    "inmobi.com",
-    "ads.inmobi.com",
-    "mopub.com",
-    "ads.mopub.com",
-    "startappservice.com",
-    "startappexchange.com",
-    "tapjoy.com",
-    "tapjoyads.com",
-    "fyber.com",
-    "inner-active.mobi",
-    "liftoff.io",
-    "moloco.com",
-    "adcolony.com",
-    "ads30.adcolony.com",
-    "smaato.net",
-    "app.adjust.com",
-    "adj.st",
-    "app.appsflyer.com",
-    "launches.appsflyer.com",
-    "events.appsflyer.com",
-    "t.appsflyer.com",
-    "conversions.appsflyer.com",
-    "api2.branch.io",
-    "ads.pubmatic.com",
-    "adnxs.com",
-    "ib.adnxs.com",
-    "criteo.com",
-    "criteo.net",
-    "bidswitch.net",
-    "rubiconproject.com",
-    "openx.net",
-    "casalemedia.com",
-    "smartadserver.com",
-    "amazon-adsystem.com",
-    "aax.amazon-adsystem.com",
-    "flurry.com",
-    "data.flurry.com",
-    "yandexadexchange.net",
-    "mc.yandex.ru",
-    "ad.xiaomi.com",
-    "api.ad.xiaomi.com",
-    "new.api.ad.xiaomi.com",
-    "globalapi.ad.xiaomi.com",
-    "sdkconfig.ad.xiaomi.com",
-    "sdkconfig.ad.intl.xiaomi.com",
-    "zeus.ad.xiaomi.com",
-    "zeus.ad.intl.xiaomi.com",
-    "ssp.ad.xiaomi.com",
-    "e.ad.xiaomi.com",
-    "test.ad.xiaomi.com",
-    "ad1.xiaomi.com",
-    "ad.mi.com",
-    "a.stat.xiaomi.com",
-    "tracking.miui.com",
-    "tracking.intl.miui.com",
-    "tracking.rus.miui.com",
-    "fcanr.tracking.miui.com",
-    "data.mistat.xiaomi.com",
-    "data.mistat.intl.xiaomi.com",
-    "data.mistat.india.xiaomi.com",
-    "data.mistat.rus.xiaomi.com",
-    "mistat.xiaomi.com",
-    "mistat.intl.xiaomi.com",
-    "abtest.mistat.xiaomi.com",
-    "abtest.mistat.intl.xiaomi.com",
-    "adv.sec.miui.com",
-    "adv.sec.intl.miui.com",
-    "mazu.sec.miui.com",
-    "logupdate.avlyun.sec.miui.com",
-    "sa.api.intl.miui.com",
+    "ads.tiktok.com", "analytics.tiktok.com", "ads-sg.tiktok.com",
+    "log-va.tiktokv.com", "mon-va.tiktokv.com",
+    "an.facebook.com", "ads.facebook.com", "ad.facebook.com", "pixel.facebook.com",
+    "vungle.com", "ads.api.vungle.com", "events.api.vungle.com",
+    "ironsrc.com", "init.supersonicads.com", "outcome-ssp.supersonicads.com",
+    "chartboost.com", "live.chartboost.com",
+    "mbridge.com", "rayjump.com", "net.rayjump.com",
+    "inmobi.com", "ads.inmobi.com", "mopub.com", "ads.mopub.com",
+    "startappservice.com", "startappexchange.com",
+    "tapjoy.com", "tapjoyads.com", "fyber.com", "inner-active.mobi",
+    "liftoff.io", "moloco.com", "adcolony.com", "ads30.adcolony.com",
+    "smaato.net", "app.adjust.com", "adj.st",
+    "app.appsflyer.com", "launches.appsflyer.com", "events.appsflyer.com",
+    "t.appsflyer.com", "conversions.appsflyer.com", "api2.branch.io",
+    "ads.pubmatic.com", "adnxs.com", "ib.adnxs.com",
+    "criteo.com", "criteo.net", "bidswitch.net", "rubiconproject.com",
+    "openx.net", "casalemedia.com", "smartadserver.com",
+    "amazon-adsystem.com", "aax.amazon-adsystem.com",
+    "flurry.com", "data.flurry.com", "yandexadexchange.net", "mc.yandex.ru",
+    "ad.xiaomi.com", "api.ad.xiaomi.com", "new.api.ad.xiaomi.com",
+    "globalapi.ad.xiaomi.com", "sdkconfig.ad.xiaomi.com",
+    "sdkconfig.ad.intl.xiaomi.com", "zeus.ad.xiaomi.com",
+    "zeus.ad.intl.xiaomi.com", "ssp.ad.xiaomi.com", "e.ad.xiaomi.com",
+    "test.ad.xiaomi.com", "ad1.xiaomi.com", "ad.mi.com", "a.stat.xiaomi.com",
+    "tracking.miui.com", "tracking.intl.miui.com", "tracking.rus.miui.com",
+    "fcanr.tracking.miui.com", "data.mistat.xiaomi.com",
+    "data.mistat.intl.xiaomi.com", "data.mistat.india.xiaomi.com",
+    "data.mistat.rus.xiaomi.com", "mistat.xiaomi.com", "mistat.intl.xiaomi.com",
+    "abtest.mistat.xiaomi.com", "abtest.mistat.intl.xiaomi.com",
+    "adv.sec.miui.com", "adv.sec.intl.miui.com", "mazu.sec.miui.com",
+    "logupdate.avlyun.sec.miui.com", "sa.api.intl.miui.com",
     "calopenupdate.comm.miui.com",
-    "popads.net",
-    "c1.popads.net",
-    "c2.popads.net",
-    "popcash.net",
-    "cdn.popcash.net",
-    "exoclick.com",
-    "a.exoclick.com",
-    "syndication.exoclick.com",
-    "juicyads.com",
-    "trafficjunky.net",
-    "trafficfactory.biz",
-    "mgid.com",
-    "jsc.mgid.com",
-    "servicer.mgid.com",
-    "taboola.com",
-    "cdn.taboola.com",
-    "trc.taboola.com",
-    "outbrain.com",
-    "widgets.outbrain.com",
-    "revcontent.com",
-    "propellerads.com",
-    "adsterra.com",
-    "effectivegatecpm.com",
-    "highperformanceformat.com",
-    "hilltopads.net",
-    "adcash.com",
-    "admaven.com",
-    "monetag.com",
-    "galaksion.com",
-    "clickadu.com",
-    "clickaine.com",
-    "bidvertiser.com",
-    "pushground.com",
-    "richpush.co",
-    "evadav.com",
-    "a-ads.com",
-    "coinzilla.com",
-    "ants.vn",
-    "anthill.vn",
-    "e-vcdn.anthill.vn",
-    "admicro.vn",
-    "media1.admicro.vn",
-    "static.admicro.vn",
-    "logging.admicro.vn",
-    "lg1.logging.admicro.vn",
-    "admicro1.vcmedia.vn",
-    "admicro2.vcmedia.vn",
-    "admicro3.vcmedia.vn",
-    "admicro4.vcmedia.vn",
-    "admicro5.vcmedia.vn",
-    "admicro6.vcmedia.vn",
-    "eclick.vn",
-    "s.eclick.vn",
-    "e.eclick.vn",
-    "ambientdigital.com.vn",
-    "ambientdigitalgroup.com",
-    "urekamedia.vn",
-    "novanet.vn",
-    "static.novanet.vn",
-    "adx.vn",
-    "adtimaserver.vn",
-    "adtima.vn",
-    "ad.zing.vn",
-    "adnetwork.vn",
-    "polyad.net",
-    "blueseed.tv",
-    "yomedia.vn",
-    "adbro.me",
-    "adflex.vn",
-    "accesstrade.vn",
-    "masoffer.com",
-    "qc.coccoc.com",
-    "ads.coccoc.com",
-    "quangcao.24h.com.vn",
-    "ad-hn.24hstatic.com",
-    "ad-hcm.24hstatic.com",
+    "popads.net", "c1.popads.net", "c2.popads.net",
+    "popcash.net", "cdn.popcash.net",
+    "exoclick.com", "a.exoclick.com", "syndication.exoclick.com",
+    "exosrv.com", "realsrv.com", "magsrv.com", "tsyndicate.com", "adtng.com",
+    "juicyads.com", "trafficjunky.net", "trafficfactory.biz",
+    "mgid.com", "jsc.mgid.com", "servicer.mgid.com",
+    "taboola.com", "cdn.taboola.com", "trc.taboola.com",
+    "outbrain.com", "widgets.outbrain.com", "revcontent.com",
+    "propellerads.com", "adsterra.com", "effectivegatecpm.com",
+    "highperformanceformat.com", "hilltopads.net",
+    "adcash.com", "acscdn.com", "admaven.com", "monetag.com", "galaksion.com",
+    "clickadu.com", "clickaine.com", "onclickalgo.com", "onclickmax.com",
+    "adsco.re", "bidvertiser.com", "pushground.com", "richpush.co",
+    "evadav.com", "notix.io", "pushame.com", "izooto.com",
+    "a-ads.com", "coinzilla.com",
+    "ants.vn", "anthill.vn", "e-vcdn.anthill.vn",
+    "admicro.vn", "media1.admicro.vn", "static.admicro.vn",
+    "logging.admicro.vn", "lg1.logging.admicro.vn",
+    "admicro1.vcmedia.vn", "admicro2.vcmedia.vn", "admicro3.vcmedia.vn",
+    "admicro4.vcmedia.vn", "admicro5.vcmedia.vn", "admicro6.vcmedia.vn",
+    "eclick.vn", "s.eclick.vn", "e.eclick.vn",
+    "ambientdigital.com.vn", "ambientdigitalgroup.com",
+    "urekamedia.vn", "novanet.vn", "static.novanet.vn",
+    "adx.vn", "adtimaserver.vn", "adtima.vn", "ad.zing.vn",
+    "adnetwork.vn", "polyad.net", "blueseed.tv", "yomedia.vn",
+    "adbro.me", "adflex.vn", "adpia.vn", "clk.adpia.vn",
+    "accesstrade.vn", "go.isclix.com", "fast.accesstrade.vn",
+    "masoffer.com", "qc.coccoc.com", "ads.coccoc.com",
+    "quangcao.24h.com.vn", "ad-hn.24hstatic.com", "ad-hcm.24hstatic.com",
     "stc.za.zaloapp.com",
 )
 
 PROTECTED_SUBTREE_SUFFIXES: tuple[str, ...] = (
-    "vietcombank.com.vn",
-    "techcombank.com.vn",
-    "techcombank.com",
-    "mbbank.com.vn",
-    "bidv.com.vn",
-    "vietinbank.vn",
-    "acb.com.vn",
-    "acb.vn",
-    "tpb.vn",
-    "vpbank.com.vn",
-    "sacombank.com.vn",
-    "vib.com.vn",
-    "hdbank.com.vn",
-    "shb.com.vn",
-    "msb.com.vn",
-    "ocb.com.vn",
-    "agribank.com.vn",
-    "eximbank.com.vn",
-    "seabank.com.vn",
-    "lpbank.com.vn",
-    "abbank.vn",
-    "namabank.com.vn",
-    "bacabank.com.vn",
-    "kienlongbank.com",
-    "bvbank.net.vn",
-    "ncb-bank.vn",
-    "pvcombank.com.vn",
-    "scb.com.vn",
-    "shinhan.com.vn",
-    "hsbc.com.vn",
-    "standardchartered.com.vn",
-    "uob.com.vn",
-    "woori.com.vn",
-    "cake.vn",
-    "timo.vn",
-    "tnex.com.vn",
-    "momo.vn",
-    "mservice.com.vn",
-    "zalopay.vn",
-    "vnpay.vn",
-    "vnpayment.vn",
-    "shopeepay.vn",
-    "viettelmoney.vn",
-    "viettelpay.vn",
-    "vnptpay.vn",
-    "napas.com.vn",
-    "paypal.com",
-    "paypalobjects.com",
-    "stripe.com",
-    "visa.com",
-    "mastercard.com",
-    "onepay.vn",
-    "payoo.vn",
-    "alepay.vn",
-    "nganluong.vn",
-    "gov.vn",
+    "vietcombank.com.vn", "techcombank.com.vn", "techcombank.com",
+    "mbbank.com.vn", "bidv.com.vn", "vietinbank.vn",
+    "acb.com.vn", "acb.vn", "tpb.vn", "vpbank.com.vn", "sacombank.com.vn",
+    "vib.com.vn", "hdbank.com.vn", "shb.com.vn", "msb.com.vn", "ocb.com.vn",
+    "agribank.com.vn", "eximbank.com.vn", "seabank.com.vn", "lpbank.com.vn",
+    "abbank.vn", "namabank.com.vn", "bacabank.com.vn", "kienlongbank.com",
+    "bvbank.net.vn", "ncb-bank.vn", "pvcombank.com.vn", "scb.com.vn",
+    "vietbank.com.vn", "saigonbank.com.vn", "pgbank.com.vn", "baovietbank.vn",
+    "vietabank.com.vn", "cbbank.vn", "oceanbank.vn", "gpbank.com.vn", "vikki.vn",
+    "shinhan.com.vn", "hsbc.com.vn", "standardchartered.com.vn",
+    "uob.com.vn", "woori.com.vn", "publicbank.com.vn", "indovinabank.com.vn",
+    "vrbank.com.vn", "hongleong.com.vn", "cimbbank.com.vn", "citibank.com.vn",
+    "dbs.com", "anz.com",
+    "cake.vn", "timo.vn", "tnex.com.vn", "liobank.vn", "kbank.vn",
+    "momo.vn", "mservice.com.vn", "zalopay.vn", "vnpay.vn", "vnpayment.vn",
+    "shopeepay.vn", "airpay.vn", "viettelmoney.vn", "viettelpay.vn",
+    "vnptpay.vn", "vnptmoney.vn", "mobifonemoney.vn", "foxpay.vn", "9pay.vn",
+    "appotapay.com", "baokim.vn", "senpay.vn", "vtcpay.vn", "payme.vn",
+    "kredivo.vn", "homecredit.vn", "fecredit.com.vn", "fundiin.vn",
+    "napas.com.vn", "paypal.com", "paypalobjects.com", "stripe.com",
+    "visa.com", "mastercard.com", "jcb.co.jp", "americanexpress.com",
+    "onepay.vn", "payoo.vn", "alepay.vn", "nganluong.vn", "wise.com", "payoneer.com",
+    "ssi.com.vn", "vndirect.com.vn", "tcbs.com.vn", "vps.com.vn",
+    "hsc.com.vn", "mbs.com.vn", "vcbs.com.vn", "fpts.com.vn", "acbs.com.vn",
+    "dnse.com.vn", "entrade.com.vn", "pinetree.vn", "kbsv.com.vn", "masvn.com",
+    "yuanta.com.vn", "bsc.com.vn", "bvsc.com.vn", "finhay.com.vn", "tikop.vn", "infina.vn",
+    "binance.com", "okx.com", "bybit.com", "coinbase.com", "kraken.com", "kucoin.com", "bitget.com",
+    "gov.vn", "edu.vn", "chinhphu.vn",
+    "evn.com.vn", "evnhanoi.vn", "evnhcmc.vn", "evnspc.vn", "evnnpc.vn", "evncpc.vn",
+    "epass-vdtc.com.vn", "vetc.com.vn",
+    "viettel.vn", "vietteltelecom.vn", "vnpt.com.vn", "vinaphone.com.vn",
+    "mobifone.vn", "vietnamobile.com.vn", "wintel.vn", "fpt.vn",
+    "vietnamairlines.com", "vietjetair.com", "bambooairways.com", "vietravelairlines.com",
+    "dsvn.vn", "vexere.com", "ghn.vn", "giaohangtietkiem.vn", "ghtk.vn",
+    "viettelpost.com.vn", "vnpost.vn", "jtexpress.vn", "spx.vn", "ahamove.com", "lalamove.com",
+    "shopee.vn", "susercontent.com", "shopeemobile.com",
+    "lazada.vn", "lazcdn.com", "tiki.vn", "tikicdn.com", "sendo.vn",
+    "thegioididong.com", "dienmayxanh.com", "bachhoaxanh.com",
+    "fptshop.com.vn", "cellphones.com.vn", "hasaki.vn",
+    "nhathuoclongchau.com.vn", "pharmacity.vn",
+    "grab.com", "be.com.vn", "xanhsm.com", "gojek.com",
+    "traveloka.com", "agoda.com", "booking.com", "airbnb.com", "klook.com",
+    "cgv.vn", "lottecinemavn.com", "galaxycine.vn",
+    "recaptcha.net", "hcaptcha.com", "challenges.cloudflare.com", "turnstile.cloudflare.com",
+    "zalo.me", "zdn.vn", "zadn.vn", "telegram.org", "t.me",
+    "whatsapp.com", "whatsapp.net", "signal.org", "viber.com",
+    "discord.com", "discordapp.com", "slack.com", "zoom.us",
+    "github.com", "githubusercontent.com", "gitlab.com", "bitbucket.org",
+    "openai.com", "chatgpt.com", "claude.ai", "anthropic.com", "perplexity.ai",
+    "1password.com", "bitwarden.com", "dashlane.com", "okta.com", "auth0.com", "duosecurity.com",
+    "microsoftonline.com", "office.com", "office365.com", "sharepoint.com", "onedrive.com",
+    "dropbox.com", "notion.so", "figma.com", "canva.com",
+    "wikipedia.org", "wikimedia.org", "spotify.com", "netflix.com",
+    "nflxvideo.net", "nflxso.net", "fptplay.vn", "vieon.vn", "tv360.vn",
+    "vtvgo.vn", "kplus.vn", "galaxyplay.vn", "vnecdn.net",
 )
 
 UNTOUCHABLE_ALLOW_DOMAINS: tuple[str, ...] = (
-    "vietcombank.com.vn",
-    "vcbdigibank.vietcombank.com.vn",
-    "techcombank.com.vn",
-    "techcombank.com",
-    "mbbank.com.vn",
-    "bidv.com.vn",
-    "smartbanking.bidv.com.vn",
-    "vietinbank.vn",
-    "ipay.vietinbank.vn",
-    "acb.com.vn",
-    "acb.vn",
-    "tpb.vn",
-    "ebank.tpb.vn",
-    "vpbank.com.vn",
-    "neo.vpbank.com.vn",
-    "sacombank.com.vn",
-    "isacombank.com.vn",
-    "vib.com.vn",
-    "hdbank.com.vn",
-    "shb.com.vn",
-    "msb.com.vn",
-    "ocb.com.vn",
-    "agribank.com.vn",
-    "eximbank.com.vn",
-    "seabank.com.vn",
-    "lpbank.com.vn",
-    "abbank.vn",
-    "namabank.com.vn",
-    "bacabank.com.vn",
-    "kienlongbank.com",
-    "bvbank.net.vn",
-    "ncb-bank.vn",
-    "pvcombank.com.vn",
-    "scb.com.vn",
-    "shinhan.com.vn",
-    "hsbc.com.vn",
-    "standardchartered.com.vn",
-    "uob.com.vn",
-    "woori.com.vn",
-    "cake.vn",
-    "timo.vn",
-    "tnex.com.vn",
-    "momo.vn",
-    "mservice.com.vn",
-    "zalopay.vn",
-    "vnpay.vn",
-    "vnpayment.vn",
-    "shopeepay.vn",
-    "viettelmoney.vn",
-    "viettelpay.vn",
-    "vnptpay.vn",
-    "napas.com.vn",
-    "paypal.com",
-    "paypalobjects.com",
-    "stripe.com",
-    "js.stripe.com",
-    "api.stripe.com",
-    "visa.com",
-    "mastercard.com",
-    "onepay.vn",
-    "payoo.vn",
-    "alepay.vn",
-    "nganluong.vn",
-    "gov.vn",
-    "vneid.gov.vn",
-    "dichvucong.gov.vn",
-    "baohiemxahoi.gov.vn",
-    "gdt.gov.vn",
-    "thuedientu.gdt.gov.vn",
-    "chinhphu.vn",
-    "bocongan.gov.vn",
-    "moh.gov.vn",
-    "zalo.me",
-    "chat.zalo.me",
-    "zaloapp.com",
-    "zdn.vn",
-    "shopee.vn",
-    "cf.shopee.vn",
-    "tiki.vn",
-    "lazada.vn",
-    "grab.com",
-    "be.com.vn",
-    "xanhsm.com",
-    "telegram.org",
-    "t.me",
-    "web.telegram.org",
-    "whatsapp.com",
-    "whatsapp.net",
-    "messenger.com",
-    "facebook.com",
-    "fbcdn.net",
-    "google.com",
-    "www.google.com",
-    "accounts.google.com",
-    "googleapis.com",
-    "www.googleapis.com",
-    "gstatic.com",
-    "connectivitycheck.gstatic.com",
-    "googleusercontent.com",
-    "gvt1.com",
-    "gvt2.com",
-    "android.com",
-    "android.clients.google.com",
-    "clients1.google.com",
-    "clients2.google.com",
-    "clients3.google.com",
-    "clients4.google.com",
-    "play.google.com",
-    "play.googleapis.com",
-    "mtalk.google.com",
-    "fcm.googleapis.com",
-    "youtube.com",
-    "www.youtube.com",
-    "m.youtube.com",
-    "music.youtube.com",
-    "googlevideo.com",
-    "ytimg.com",
-    "i.ytimg.com",
-    "ggpht.com",
-    "github.com",
-    "api.github.com",
-    "githubusercontent.com",
-    "raw.githubusercontent.com",
-    "objects.githubusercontent.com",
-    "release-assets.githubusercontent.com",
-    "cdn.jsdelivr.net",
-    "fastly.jsdelivr.net",
-    "global.market.xiaomi.com",
-    "update.intl.miui.com",
-    "account.xiaomi.com",
-    "api.account.xiaomi.com",
-    "i.mi.com",
-    "cdnorg.d.miui.com",
-    "bn.d.miui.com",
-    "cloudflare.com",
-    "one.one.one.one",
-    "1.1.1.1",
-    "dns.google",
-    "dns.adguard-dns.com",
-    "time.cloudflare.com",
-    "apple.com",
-    "icloud.com",
-    "microsoft.com",
-    "live.com",
-    "outlook.com",
+    *PROTECTED_SUBTREE_SUFFIXES,
+    "vcbdigibank.vietcombank.com.vn", "smartbanking.bidv.com.vn",
+    "ipay.vietinbank.vn", "ebank.tpb.vn", "neo.vpbank.com.vn", "isacombank.com.vn",
+    "js.stripe.com", "api.stripe.com",
+    "vneid.gov.vn", "dichvucong.gov.vn", "baohiemxahoi.gov.vn",
+    "gdt.gov.vn", "thuedientu.gdt.gov.vn", "bocongan.gov.vn", "moh.gov.vn", "csgt.vn",
+    "chat.zalo.me", "zaloapp.com", "cf.shopee.vn", "web.telegram.org",
+    "messenger.com", "facebook.com", "www.facebook.com", "m.facebook.com", "fbcdn.net",
+    "instagram.com", "threads.net", "tiktok.com", "x.com", "twitter.com",
+    "reddit.com", "linkedin.com",
+    "vnexpress.net", "tuoitre.vn", "thanhnien.vn", "dantri.com.vn", "vietnamnet.vn",
+    "baomoi.com", "tinhte.vn", "voz.vn", "genk.vn", "kenh14.vn",
+    "cafef.vn", "cafebiz.vn", "viblo.asia", "spiderum.com", "24h.com.vn",
+    "google.com", "www.google.com", "accounts.google.com", "mail.google.com",
+    "drive.google.com", "docs.google.com", "maps.google.com", "photos.google.com",
+    "gemini.google.com", "translate.google.com", "googleapis.com", "www.googleapis.com",
+    "gstatic.com", "connectivitycheck.gstatic.com", "googleusercontent.com",
+    "gvt1.com", "gvt2.com", "android.com", "android.clients.google.com",
+    "clients1.google.com", "clients2.google.com", "clients3.google.com", "clients4.google.com",
+    "play.google.com", "play.googleapis.com", "mtalk.google.com", "fcm.googleapis.com",
+    "youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be",
+    "googlevideo.com", "ytimg.com", "i.ytimg.com", "ggpht.com",
+    "api.github.com", "raw.githubusercontent.com", "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com", "cdn.jsdelivr.net", "fastly.jsdelivr.net",
+    "global.market.xiaomi.com", "update.intl.miui.com", "account.xiaomi.com",
+    "api.account.xiaomi.com", "i.mi.com", "cdnorg.d.miui.com", "bn.d.miui.com",
+    "bigota.d.miui.com", "hugeota.d.miui.com", "ultimateota.d.miui.com",
+    "mi.com", "www.mi.com",
+    "cloudflare.com", "one.one.one.one", "1.1.1.1", "dns.google",
+    "dns.adguard-dns.com", "time.cloudflare.com",
+    "apple.com", "icloud.com", "microsoft.com", "live.com", "outlook.com",
+    "login.microsoftonline.com", "login.live.com",
 )
 
 SNI_BYPASS_DOMAINS: tuple[str, ...] = (
-    "vietcombank.com.vn",
-    "vcbdigibank.vietcombank.com.vn",
-    "techcombank.com.vn",
-    "techcombank.com",
-    "mbbank.com.vn",
-    "bidv.com.vn",
-    "smartbanking.bidv.com.vn",
-    "vietinbank.vn",
-    "ipay.vietinbank.vn",
-    "acb.com.vn",
-    "acb.vn",
-    "tpb.vn",
-    "ebank.tpb.vn",
-    "vpbank.com.vn",
-    "neo.vpbank.com.vn",
-    "sacombank.com.vn",
-    "isacombank.com.vn",
-    "vib.com.vn",
-    "hdbank.com.vn",
-    "shb.com.vn",
-    "msb.com.vn",
-    "ocb.com.vn",
-    "agribank.com.vn",
-    "eximbank.com.vn",
-    "seabank.com.vn",
-    "lpbank.com.vn",
-    "abbank.vn",
-    "namabank.com.vn",
-    "bacabank.com.vn",
-    "kienlongbank.com",
-    "bvbank.net.vn",
-    "ncb-bank.vn",
-    "pvcombank.com.vn",
-    "scb.com.vn",
-    "shinhan.com.vn",
-    "hsbc.com.vn",
-    "standardchartered.com.vn",
-    "uob.com.vn",
-    "woori.com.vn",
-    "cake.vn",
-    "timo.vn",
-    "tnex.com.vn",
-    "momo.vn",
-    "mservice.com.vn",
-    "zalopay.vn",
-    "vnpay.vn",
-    "vnpayment.vn",
-    "shopeepay.vn",
-    "viettelmoney.vn",
-    "viettelpay.vn",
-    "vnptpay.vn",
-    "napas.com.vn",
-    "paypal.com",
-    "paypalobjects.com",
-    "stripe.com",
-    "visa.com",
-    "mastercard.com",
-    "onepay.vn",
-    "payoo.vn",
-    "alepay.vn",
-    "nganluong.vn",
-    "gov.vn",
-    "vneid.gov.vn",
-    "dichvucong.gov.vn",
-    "baohiemxahoi.gov.vn",
-    "gdt.gov.vn",
-    "bocongan.gov.vn",
-    "chinhphu.vn",
-    "accounts.google.com",
-    "play.google.com",
-    "play.googleapis.com",
-    "android.clients.google.com",
-    "mtalk.google.com",
-    "fcm.googleapis.com",
-    "apple.com",
-    "icloud.com",
-    "account.xiaomi.com",
-    "api.account.xiaomi.com",
-    "i.mi.com",
-    "global.market.xiaomi.com",
-    "update.intl.miui.com",
-    "github.com",
-    "githubusercontent.com",
-    "raw.githubusercontent.com",
-    "api.github.com",
-    "objects.githubusercontent.com",
-    "release-assets.githubusercontent.com",
-    "zalo.me",
+    *PROTECTED_SUBTREE_SUFFIXES,
+    "vcbdigibank.vietcombank.com.vn", "smartbanking.bidv.com.vn",
+    "ipay.vietinbank.vn", "ebank.tpb.vn", "neo.vpbank.com.vn", "isacombank.com.vn",
+    "vneid.gov.vn", "dichvucong.gov.vn", "baohiemxahoi.gov.vn",
+    "gdt.gov.vn", "thuedientu.gdt.gov.vn", "bocongan.gov.vn", "moh.gov.vn",
     "zaloapp.com",
-    "telegram.org",
-    "t.me",
-    "whatsapp.com",
-    "whatsapp.net",
-    "signal.org",
-    "shopee.vn",
-    "tiki.vn",
-    "lazada.vn",
-    "grab.com",
-    "binance.com",
-    "coinbase.com",
-    "cloudflare.com",
-    "1.1.1.1",
-    "login.microsoftonline.com",
-    "login.live.com",
+    "accounts.google.com", "play.google.com", "play.googleapis.com",
+    "android.clients.google.com", "mtalk.google.com", "fcm.googleapis.com",
+    "mail.google.com", "drive.google.com",
+    "apple.com", "icloud.com",
+    "account.xiaomi.com", "api.account.xiaomi.com", "i.mi.com",
+    "global.market.xiaomi.com", "update.intl.miui.com",
+    "cdnorg.d.miui.com", "bn.d.miui.com", "bigota.d.miui.com",
+    "hugeota.d.miui.com", "ultimateota.d.miui.com",
+    "raw.githubusercontent.com", "api.github.com", "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com", "cdn.jsdelivr.net", "fastly.jsdelivr.net",
+    "cloudflare.com", "1.1.1.1", "login.microsoftonline.com", "login.live.com",
+    "outlook.com", "live.com",
 )
 
 URL_RULES: tuple[tuple[int, str, str], ...] = (
@@ -684,6 +373,8 @@ URL_RULES: tuple[tuple[int, str, str], ...] = (
     (URL_FLAG_EMPTY_JS,    "", "/ads/floating"),
     (URL_FLAG_EMPTY_JS,    "", "/ads/catfish"),
     (URL_FLAG_EMPTY_JS,    "", "/catfish.js"),
+    (URL_FLAG_EMPTY_JS,    "", "/catfish_"),
+    (URL_FLAG_EMPTY_JS,    "", "/popup-ads"),
     (URL_FLAG_EMPTY_JS,    "", "/admicro"),
     (URL_FLAG_EMPTY_JS,    "", "/eclick"),
     (URL_FLAG_EMPTY_JS,    "", "/prebid.js"),
@@ -695,7 +386,9 @@ URL_RULES: tuple[tuple[int, str, str], ...] = (
     (URL_FLAG_EMPTY_PIXEL, "", "/quangcao/"),
     (URL_FLAG_EMPTY_PIXEL, "", "/quang-cao/"),
     (URL_FLAG_EMPTY_PIXEL, "", "/catfish-banner"),
+    (URL_FLAG_EMPTY_PIXEL, "", "/floating-banner"),
     (URL_FLAG_EMPTY_PIXEL, "", "/banner-nha-cai"),
+    (URL_FLAG_EMPTY_PIXEL, "", "/banner_nhacai"),
     (URL_FLAG_EMPTY_PIXEL, "", "/ads/preroll"),
     (URL_FLAG_EMPTY_PIXEL, "", "/ads/midroll"),
     (URL_FLAG_EMPTY_JSON,  "", "/vast.xml"),
@@ -775,8 +468,13 @@ COSMETIC_CSS = (
     'div[id^="google_ads_iframe"],'
     '.adsbygoogle,.ad-container,.ad-wrapper,.ad-slot,.ad-banner,.ads-banner,'
     '.banner-ads,.banner-ad,.popup-ads,.popup-ad,.floating-ads,.floating-ad,'
-    '.catfish-ad,.catfish-ads,.catfish-banner,.sticky-ad,.sticky-ads,'
-    '.sticky-footer-ad,.fixed-bottom-ad,.balloon-ad,.ad-overlay,.ads-overlay,.ad-popup,'
+    '.catfish,.catfish-ad,.catfish-ads,.catfish-banner,.catfish_bottom,.catfish_top,'
+    '#catfish,#catfish-banner,#balloon-ad,#popup-banner,.popup-banner,.banner-floating,'
+    '.banner-catfish,.banner-fixed,.quangcao,.quang-cao,.qc-box,.qc-banner,'
+    '.ad-catfish,.ads-catfish,.ads-popup,.ads-floating,.ads-sticky,'
+    '.sticky-ad,.sticky-ads,.sticky-footer-ad,.fixed-bottom-ad,.balloon-ad,'
+    '.ad-overlay,.ads-overlay,.ad-popup,'
+    '[id^="catfish"],[class*="catfish-ad"],[class*="quangcao"],[class*="quang-cao"],'
     '[id^="admicro"],[class*="admicro"],[id^="admzone"],[class*="admzone"],'
     '[id^="eclick"],[class*="eclick"],[id^="ants_"],[class*="ants-ad"],'
     '[data-ad-slot],[data-google-query-id],[data-mgid],[id*="ScriptRoot"],'
@@ -789,7 +487,12 @@ COSMETIC_CSS = (
     'ytm-promoted-sparkles-web-renderer,ytm-promoted-sparkles-text-search-renderer,'
     'ytm-companion-ad-renderer,ytm-ad-slot-renderer,#masthead-ad,#player-ads,'
     'a[href*="doubleclick.net"],a[href*="admicro.vn"],a[href*="eclick.vn"],'
-    'a[href*="popads.net"],a[href*="exoclick.com"],a[href*="mgid.com"]'
+    'a[href*="popads.net"],a[href*="exoclick.com"],a[href*="mgid.com"],'
+    'a[href*="bet88"],a[href*="kubet"],a[href*="jun88"],a[href*="hi88"],'
+    'a[href*="789bet"],a[href*="new88"],a[href*="shbet"],a[href*="f8bet"],'
+    'a[href*="okvip"],a[href*="go88"],a[href*="sunwin"],a[href*="rikvip"],'
+    'a[href*="hitclub"],a[href*="b52club"],a[href*="fb88"],a[href*="mb66"],'
+    'a[href*="88clb"],a[href*="8xbet"],a[href*="thabet"]'
     '{display:none!important;visibility:hidden!important;height:0!important;'
     'min-height:0!important;max-height:0!important;opacity:0!important;'
     'pointer-events:none!important;overflow:hidden!important}'
@@ -797,157 +500,213 @@ COSMETIC_CSS = (
 
 SCRIPTLET_JS = (
     "(function(){try{"
-    "if(window.__ns_v1)return;window.__ns_v1=1;"
+    "if(window.__ns_v2)return;window.__ns_v2=1;window.__ns_v1=1;"
     "var f=function(){return false};"
     "var bab={on:function(){return this},onDetected:function(){return this},"
     "onNotDetected:function(cb){try{if(typeof cb==='function')cb()}catch(e){}return this},check:f};"
     "try{window.canRunAds=true;window.isAdBlockActive=false;window.adblock=false;"
     "window.adblockDetected=false;window.noAdBlock=true;window.blockAdBlock=bab;"
+    "window.fuckAdBlock=bab;window.sniffAdBlock=bab;"
     "if(!window.adsbygoogle)window.adsbygoogle={loaded:true,push:function(){return 0}};}catch(e){}"
-    "var origOpen=window.open,lastEl=null,lastTs=0;"
-    "var adRe=/(popads|popcash|exoclick|adsterra|propellerads|mgid|clickadu|hilltopads|admaven|monetag|bet88|kubet|jun88|hi88|fb88|w88|789bet|new88|shbet|f8bet|okvip|go88|sunwin|rikvip|hitclub)/i;"
-    "document.addEventListener('pointerdown',function(ev){lastEl=ev.target;lastTs=Date.now()},true);"
-    "window.open=function(u,t,s){try{"
-    "var url=u?String(u):'';var ua=navigator.userActivation;"
-    "if(adRe.test(url))return null;"
-    "if(ua&&!ua.isActive)return null;"
-    "var same=false;try{if(!url||url==='about:blank')same=false;"
-    "else same=(new URL(url,location.href).origin===location.origin)}catch(e){}"
-    "if(!same){"
-    "var ok=false,el=lastEl;if(Date.now()-lastTs<1200&&el){"
-    "for(var i=0;i<5&&el;i++,el=el.parentElement){"
-    "var tag=el.tagName;if(tag==='A'||tag==='BUTTON'||tag==='INPUT'||el.getAttribute&&el.getAttribute('role')==='button'){ok=true;break}}}"
-    "if(!ok)return null}"
-    "}catch(e){}return origOpen.apply(this,arguments)};"
-    "var host=location.hostname||'';"
+    "var host=(location.hostname||'').toLowerCase();"
     "if(/(^|\\.)youtube\\.com$/i.test(host)){"
     "var wasMuted=null;"
     "var ytTick=function(){try{"
-    "var b=document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button-slot button');"
+    "var b=document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button-slot button,.ytp-ad-overlay-close-button');"
     "if(b&&b.offsetParent!==null)b.click();"
     "var p=document.querySelector('.html5-video-player');"
-    "var v=document.querySelector('video.html5-main-video');"
+    "var v=document.querySelector('video.html5-main-video,video.video-stream');"
     "if(p&&v&&p.classList.contains('ad-showing')){"
     "if(wasMuted===null)wasMuted=v.muted;v.muted=true;"
     "if(isFinite(v.duration)&&v.duration>0&&v.currentTime<v.duration-0.2)v.currentTime=v.duration-0.1;"
     "}else if(wasMuted!==null&&v){v.muted=wasMuted;wasMuted=null}"
     "}catch(e){}};"
-    "setInterval(ytTick,400)}"
-    "var sel='.catfish-ad,.catfish-ads,.catfish-banner,.popup-ads,.floating-ads,.sticky-ad,.ad-overlay,[id^=\"admzone\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
-    "var clean=function(){try{"
-    "var ns=document.querySelectorAll(sel);"
+    "setInterval(ytTick,350)}"
+    "var SAFE_HOSTS=/(^|\\.)(gov\\.vn|edu\\.vn|gov|edu|vietcombank\\.com\\.vn|techcombank\\.com(\\.vn)?|mbbank\\.com\\.vn|bidv\\.com\\.vn|vietinbank\\.vn|acb\\.com\\.vn|acb\\.vn|tpb\\.vn|vpbank\\.com\\.vn|sacombank\\.com\\.vn|vib\\.com\\.vn|hdbank\\.com\\.vn|shb\\.com\\.vn|msb\\.com\\.vn|ocb\\.com\\.vn|agribank\\.com\\.vn|eximbank\\.com\\.vn|seabank\\.com\\.vn|lpbank\\.com\\.vn|abbank\\.vn|namabank\\.com\\.vn|bacabank\\.com\\.vn|kienlongbank\\.com|bvbank\\.net\\.vn|ncb-bank\\.vn|pvcombank\\.com\\.vn|scb\\.com\\.vn|shinhan\\.com\\.vn|hsbc\\.com\\.vn|standardchartered\\.com\\.vn|uob\\.com\\.vn|woori\\.com\\.vn|cake\\.vn|timo\\.vn|tnex\\.com\\.vn|liobank\\.vn|vikki\\.vn|momo\\.vn|mservice\\.com\\.vn|zalopay\\.vn|vnpay\\.vn|vnpayment\\.vn|shopeepay\\.vn|viettelmoney\\.vn|viettelpay\\.vn|vnptpay\\.vn|napas\\.com\\.vn|onepay\\.vn|payoo\\.vn|alepay\\.vn|nganluong\\.vn|paypal\\.com|stripe\\.com|ssi\\.com\\.vn|vndirect\\.com\\.vn|tcbs\\.com\\.vn|vps\\.com\\.vn|hsc\\.com\\.vn|mbs\\.com\\.vn|vcbs\\.com\\.vn|fpts\\.com\\.vn|dnse\\.com\\.vn|binance\\.com|okx\\.com|bybit\\.com|coinbase\\.com|evn\\.com\\.vn|evnhanoi\\.vn|evnhcmc\\.vn|epass-vdtc\\.com\\.vn|vetc\\.com\\.vn|viettel\\.vn|vietteltelecom\\.vn|vnpt\\.com\\.vn|mobifone\\.vn|fpt\\.vn|vietnamairlines\\.com|vietjetair\\.com|bambooairways\\.com|dsvn\\.vn|vexere\\.com|ghn\\.vn|ghtk\\.vn|giaohangtietkiem\\.vn|viettelpost\\.com\\.vn|vnpost\\.vn|jtexpress\\.vn|shopee\\.vn|lazada\\.vn|tiki\\.vn|sendo\\.vn|thegioididong\\.com|dienmayxanh\\.com|bachhoaxanh\\.com|fptshop\\.com\\.vn|cellphones\\.com\\.vn|hasaki\\.vn|nhathuoclongchau\\.com\\.vn|pharmacity\\.vn|grab\\.com|be\\.com\\.vn|xanhsm\\.com|traveloka\\.com|agoda\\.com|booking\\.com|airbnb\\.com|klook\\.com|cgv\\.vn|lottecinemavn\\.com|galaxycine\\.vn|google\\.com|youtube\\.com|youtu\\.be|facebook\\.com|messenger\\.com|instagram\\.com|threads\\.net|tiktok\\.com|x\\.com|twitter\\.com|reddit\\.com|linkedin\\.com|zalo\\.me|zaloapp\\.com|telegram\\.org|t\\.me|whatsapp\\.com|discord\\.com|slack\\.com|zoom\\.us|github\\.com|gitlab\\.com|stackoverflow\\.com|microsoft\\.com|live\\.com|outlook\\.com|office\\.com|apple\\.com|icloud\\.com|xiaomi\\.com|mi\\.com|openai\\.com|chatgpt\\.com|claude\\.ai|anthropic\\.com|perplexity\\.ai|notion\\.so|figma\\.com|canva\\.com|dropbox\\.com|wikipedia\\.org|spotify\\.com|netflix\\.com|fptplay\\.vn|vieon\\.vn|tv360\\.vn|vtvgo\\.vn|vnexpress\\.net|tuoitre\\.vn|thanhnien\\.vn|dantri\\.com\\.vn|vietnamnet\\.vn|baomoi\\.com|tinhte\\.vn|voz\\.vn|genk\\.vn|kenh14\\.vn|cafef\\.vn|cafebiz\\.vn|viblo\\.asia|spiderum\\.com|localhost|127\\.0\\.0\\.1)$/i;"
+    "var isSafe=SAFE_HOSTS.test(host);"
+    "var adRe=/(popads|popcash|exoclick|exosrv|realsrv|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav|acscdn|onclickalgo|bet88|kubet|jun88|hi88|fb88|w88|789bet|new88|shbet|mb66|f8bet|okvip|ae888|sv388|go88|sunwin|rikvip|hitclub|b52club|iwin|1xbet|fun88|m88|bk8|k8bet|s666|qh88|mu88|ta88|da88|vb777|rr88|qq88|u888|abc8|j88|88clb|33win|23win|king88|betvisa|v9bet|dabet|sin88|uk88|red88|zbet|five88|lucky88|mibet|debet|sv88|nbet|fabet|oxbet|bong88|sbobet|vnloto|loto188|kuwin|77win|ok9|uu88|ww88|gk88|cm88|nohu|tx88|8xbet|thabet|vn88|11bet|may88|fcb8|lode88|sodo66|nhacai|keonhacai|taixiu|tai-xiu|xoso88|go\\.isclix|accesstrade|s\\.shopee\\.vn|shope\\.ee|s\\.lazada\\.vn|c\\.lazada\\.vn)/i;"
+    "var deepRe=/^(intent:|market:|shopee[a-z0-9]*:|lazada[a-z0-9]*:|tiki[a-z0-9]*:|snssdk[0-9]*:|tg:|zalo:)/i;"
+    "var kwRe=/(nh[aà]\\s*c[aá]i|t[aà]i\\s*x[iỉ]u|n[oổ]\\s*h[uũ]|b[aắ]n\\s*c[aá]|c[aá]\\s*c[uư][oợ]c|k[eè]o\\s*nh[aà]\\s*c[aá]i|l[oô]\\s*[dđ][eề]|x[oổ]\\s*s[oố]\\s*88|khuy[eế]n\\s*m[aã]i\\s*n[aạ]p|n[aạ]p\\s*[dđ][aầ]u|code\\s*t[aâ]n\\s*th[uủ]|ho[aà]n\\s*tr[aả]|casino|bet88|kubet|jun88|hi88|789bet|new88|shbet|f8bet|okvip|go88|sunwin|rikvip|hitclub|b52club|8xbet|thabet)/i;"
+    "var closeTxtRe=/^([x×✕✖╳]|[dđ][oó]ng|t[aắ]t|close|skip|b[oỏ]\\s*qua|hide|[aẩ]n)$/i;"
+    "var closeAttrRe=/(close|dismiss|skip|tat-qc|dong-qc|btn-close|ad-close|catfish-close)/i;"
+    "var sameOrigin=function(u){try{if(!u||u==='about:blank'||/^javascript:/i.test(u))return false;"
+    "return new URL(u,location.href).origin===location.origin}catch(e){return false}};"
+    "var badUrl=function(u){return !!u&&(adRe.test(u)||deepRe.test(u))};"
+    "if(isSafe){"
+    "var sSel='.catfish-ad,.catfish-ads,.catfish-banner,.popup-ads,.floating-ads,.sticky-ad,.ad-overlay,[id^=\"admzone\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
+    "var sClean=function(){try{var ns=document.querySelectorAll(sSel);for(var i=0;i<ns.length;i++)ns[i].remove()}catch(e){}};"
+    "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sClean,{once:true});else sClean();"
+    "return}"
+    "var sRoots=[];"
+    "try{var origAS=Element.prototype.attachShadow;"
+    "if(origAS){Element.prototype.attachShadow=function(init){"
+    "var opt=init?Object.assign({},init,{mode:'open'}):{mode:'open'};"
+    "var sr=origAS.call(this,opt);if(sRoots.length<64)sRoots.push(sr);return sr}}}catch(e){}"
+    "var origOpen=window.open,lastEl=null,lastTs=0;"
+    "document.addEventListener('pointerdown',function(ev){if(ev.isTrusted){lastEl=ev.target;lastTs=Date.now()}},true);"
+    "var guardedOpen=function(u,t,s){try{"
+    "var url=u?String(u):'';var ua=navigator.userActivation;"
+    "if(!url||url==='about:blank'||badUrl(url))return null;"
+    "if(ua&&!ua.isActive)return null;"
+    "if(!sameOrigin(url)){"
+    "var ok=false,el=lastEl;if(Date.now()-lastTs<900&&el){"
+    "for(var i=0;i<4&&el;i++,el=el.parentElement){"
+    "if(el.tagName==='A'&&el.href&&el.href===url&&!badUrl(el.href)){ok=true;break}}}"
+    "if(!ok)return null}"
+    "}catch(e){}return origOpen.apply(this,arguments)};"
+    "window.open=guardedOpen;"
+    "try{Object.defineProperty(window,'open',{value:guardedOpen,writable:false,configurable:false})}catch(e){}"
+    "try{var origAClick=HTMLAnchorElement.prototype.click;"
+    "HTMLAnchorElement.prototype.click=function(){try{"
+    "var h=this.getAttribute('href')||this.href||'';"
+    "if(badUrl(h)||(!sameOrigin(h)&&(this.target==='_blank'||!navigator.userActivation||!navigator.userActivation.isActive)))return;"
+    "}catch(e){}return origAClick.apply(this,arguments)}}catch(e){}"
+    "try{var origFSub=HTMLFormElement.prototype.submit;"
+    "HTMLFormElement.prototype.submit=function(){try{"
+    "var act=this.getAttribute('action')||'';"
+    "if(badUrl(act)||((this.target==='_blank'||this.target==='_new')&&act&&!sameOrigin(act)))return;"
+    "}catch(e){}return origFSub.apply(this,arguments)}}catch(e){}"
+    "try{var origDE=EventTarget.prototype.dispatchEvent;"
+    "EventTarget.prototype.dispatchEvent=function(ev){try{"
+    "if(ev&&!ev.isTrusted&&ev.type==='click'&&this&&this.tagName==='A'){"
+    "var h=this.getAttribute('href')||this.href||'';"
+    "if(badUrl(h)||!sameOrigin(h))return false}"
+    "}catch(e){}return origDE.apply(this,arguments)}}catch(e){}"
+    "var findBannerBox=function(el){"
+    "var cur=el,best=el;"
+    "for(var i=0;i<7&&cur&&cur!==document.body&&cur!==document.documentElement;i++,cur=cur.parentElement){"
+    "var cs=getComputedStyle(cur);var idc=(cur.id||'')+' '+(cur.className||'');"
+    "if(cs.position==='fixed'||cs.position==='sticky'||/(catfish|popup|modal|banner|float|ad-|ads-|quangcao|overlay)/i.test(idc)){best=cur}}"
+    "return best};"
+    "var onClickTrap=function(ev){try{"
+    "var t=ev.target;if(!t||!t.nodeType)return;"
+    "var txt=((t.textContent||'').trim());"
+    "var tidc=((t.id||'')+' '+(typeof t.className==='string'?t.className:''));"
+    "var looksClose=(txt.length>0&&txt.length<=12&&closeTxtRe.test(txt))||(txt.length<=16&&closeAttrRe.test(tidc));"
+    "var ancA=null,cur=t;"
+    "for(var i=0;i<6&&cur&&cur!==document.body;i++,cur=cur.parentElement){"
+    "if(!ancA&&cur.tagName==='A')ancA=cur;"
+    "if(!looksClose&&i<3){var ctxt=(cur.textContent||'').trim();"
+    "var cid=(cur.id||'')+' '+(typeof cur.className==='string'?cur.className:'');"
+    "if((ctxt.length>0&&ctxt.length<=12&&closeTxtRe.test(ctxt))||(ctxt.length<=16&&closeAttrRe.test(cid)))looksClose=true}}"
+    "if(ancA){"
+    "var href=ancA.getAttribute('href')||ancA.href||'';"
+    "var xOrig=href&&!sameOrigin(href);"
+    "if(badUrl(href)){"
+    "ev.preventDefault();ev.stopImmediatePropagation();findBannerBox(ancA).remove();return}"
+    "if(looksClose&&xOrig){"
+    "ev.preventDefault();ev.stopImmediatePropagation();findBannerBox(ancA).remove();return}"
+    "if(xOrig){"
+    "var r=ancA.getBoundingClientRect();var vw=window.innerWidth||1,vh=window.innerHeight||1;"
+    "var csA=getComputedStyle(ancA);"
+    "var isShield=(r.width>=vw*0.55&&r.height>=vh*0.55&&(parseFloat(csA.opacity)<=0.15||csA.backgroundColor==='rgba(0, 0, 0, 0)'||csA.backgroundColor==='transparent'));"
+    "var hasMedia=!!ancA.querySelector('img,video,canvas,picture');"
+    "var isImgGif=false;"
+    "if(hasMedia){var im=ancA.querySelector('img');var sr=im?(im.currentSrc||im.src||''):'';"
+    "if(/\\.(gif|webp)(\\?|$)/i.test(sr)||kwRe.test((im&&im.alt||'')+' '+(ancA.title||'')+' '+href))isImgGif=true}"
+    "if(isShield||isImgGif||csA.position==='fixed'||csA.position==='sticky'){"
+    "ev.preventDefault();ev.stopImmediatePropagation();findBannerBox(ancA).remove();return}}}"
+    "if(looksClose){"
+    "var box=findBannerBox(t);if(box&&box!==document.body){"
+    "var hasXAd=false,ls=box.querySelectorAll('a[href]');"
+    "for(var k=0;k<ls.length;k++){var lh=ls[k].getAttribute('href')||'';if(lh&&!sameOrigin(lh)){hasXAd=true;break}}"
+    "if(hasXAd&&(box.textContent||'').trim().length<220){"
+    "ev.preventDefault();ev.stopImmediatePropagation();box.remove();"
+    "document.documentElement.style.overflow='';if(document.body)document.body.style.overflow=''}}}"
+    "}catch(e){}};"
+    "window.addEventListener('click',onClickTrap,true);"
+    "window.addEventListener('auxclick',onClickTrap,true);"
+    "try{var origPS=history.pushState,psCnt=0,psWin=0;"
+    "history.pushState=function(st,ti,url){try{"
+    "var now=Date.now();if(now-psWin>2500){psWin=now;psCnt=0}"
+    "var us=url?String(url):'';"
+    "if(badUrl(us)||++psCnt>3)return;"
+    "}catch(e){}return origPS.apply(this,arguments)}}catch(e){}"
+    "try{if(window.Notification){Notification.requestPermission=function(){return Promise.resolve('denied')}}}catch(e){}"
+    "try{if(navigator.serviceWorker&&navigator.serviceWorker.register){"
+    "var origSW=navigator.serviceWorker.register;"
+    "navigator.serviceWorker.register=function(u){try{"
+    "var s=u?String(u):'';"
+    "if(adRe.test(s)||/(sw-push|push-sw|onesignal|propeller|monetag|galaksion|evadav|pushground|richpush|notix|izooto)/i.test(s))"
+    "return Promise.reject(new Error('blocked'));"
+    "}catch(e){}return origSW.apply(this,arguments)}}}catch(e){}"
+    "try{var origDW=document.write;"
+    "document.write=function(s){try{"
+    "var t=s?String(s):'';if(adRe.test(t)||/<meta[^>]+http-equiv\\s*=\\s*['\"]?refresh/i.test(t))return;"
+    "}catch(e){}return origDW.apply(this,arguments)}}catch(e){}"
+    "var sel='.catfish,.catfish-ad,.catfish-ads,.catfish-banner,.catfish_bottom,.catfish_top,#catfish,#catfish-banner,#balloon-ad,#popup-banner,.popup-banner,.popup-ads,.floating-ads,.banner-floating,.banner-catfish,.sticky-ad,.ad-overlay,.quangcao,.quang-cao,[id^=\"admzone\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
+    "var unlockScroll=function(){try{"
+    "var de=document.documentElement,db=document.body;"
+    "if(de&&getComputedStyle(de).overflow==='hidden')de.style.setProperty('overflow','auto','important');"
+    "if(db&&getComputedStyle(db).overflow==='hidden')db.style.setProperty('overflow','auto','important');"
+    "}catch(e){}};"
+    "var sweepRoot=function(root){try{"
+    "var ns=root.querySelectorAll(sel);"
     "for(var i=0;i<ns.length;i++)ns[i].remove();"
     "var vw=window.innerWidth||0,vh=window.innerHeight||0;"
-    "if(vw>0&&vh>0){"
-    "var cand=document.querySelectorAll('a[style*=\"fixed\"],div[style*=\"fixed\"]');"
-    "for(var j=0;j<cand.length&&j<40;j++){"
-    "var c=cand[j];if(c.getAttribute('role')==='dialog'||c.querySelector('form,input,video'))continue;"
-    "var cs=getComputedStyle(c);if(cs.position!=='fixed')continue;"
-    "var zi=parseInt(cs.zIndex,10)||0;if(zi<9999)continue;"
-    "var r=c.getBoundingClientRect();"
-    "if(r.width>=vw*0.7&&r.height>=vh*0.7){"
+    "if(vw<=0||vh<=0)return;"
+    "var removedModal=false;"
+    "var cand=root.querySelectorAll('div,section,aside,a,iframe,ins');"
+    "var lim=Math.min(cand.length,160);"
+    "for(var j=0;j<lim;j++){"
+    "var c=cand[j];if(!c||!c.isConnected)continue;"
+    "if(c.tagName==='HEADER'||c.tagName==='NAV'||c.getAttribute('role')==='navigation')continue;"
+    "if(c.querySelector('input[type=\"search\"],input[type=\"password\"]'))continue;"
+    "var cs=getComputedStyle(c);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;"
+    "var zi=parseInt(cs.zIndex,10)||0;var r=c.getBoundingClientRect();"
+    "if(r.width<20||r.height<20)continue;"
     "var op=parseFloat(cs.opacity);var bg=cs.backgroundColor||'';"
-    "if(op<=0.05||bg==='transparent'||bg==='rgba(0, 0, 0, 0)')c.remove()}}}"
+    "if(zi>=999&&r.width>=vw*0.6&&r.height>=vh*0.6&&(op<=0.1||bg==='transparent'||bg==='rgba(0, 0, 0, 0)')&&!c.querySelector('video')){"
+    "c.remove();removedModal=true;continue}"
+    "var xa=null,links=c.tagName==='A'?[c]:c.querySelectorAll('a[href]');"
+    "for(var li=0;li<links.length&&li<6;li++){"
+    "var lh=links[li].getAttribute('href')||'';if(lh&&(badUrl(lh)||!sameOrigin(lh))){xa=links[li];break}}"
+    "if(!xa)continue;"
+    "var xh=xa.getAttribute('href')||'';"
+    "var hasAdMedia=!!xa.querySelector('img,video,canvas,picture')||!!c.querySelector('iframe');"
+    "var tlen=(c.textContent||'').trim().length;"
+    "if(badUrl(xh)||(hasAdMedia&&tlen<180&&(zi>=50||r.bottom>=vh-24||r.top<=24||(r.width>=vw*0.5&&r.height>=vh*0.35)))){"
+    "c.remove();removedModal=true}}"
+    "var xLinks=root.querySelectorAll('a[href]');"
+    "var xLim=Math.min(xLinks.length,120);"
+    "for(var k=0;k<xLim;k++){"
+    "var a=xLinks[k];if(!a||!a.isConnected)continue;"
+    "var ah=a.getAttribute('href')||'';if(!ah||sameOrigin(ah))continue;"
+    "if(badUrl(ah)){a.remove();continue}"
+    "var img=a.querySelector('img');if(!img)continue;"
+    "var isrc=img.currentSrc||img.src||'';"
+    "var ir=img.getBoundingClientRect();"
+    "var isGifBanner=/\\.(gif|webp)(\\?|$)/i.test(isrc)&&ir.width>=200&&ir.height>=35&&ir.height<=320;"
+    "var isKwBanner=kwRe.test((img.alt||'')+' '+(a.title||'')+' '+ah+' '+(a.textContent||''));"
+    "if(isGifBanner||isKwBanner){a.remove()}}"
+    "if(removedModal)unlockScroll()"
     "}catch(e){}};"
-    "var tmr=0,sched=function(){if(tmr)return;tmr=setTimeout(function(){tmr=0;clean()},250)};"
+    "var clean=function(){sweepRoot(document);for(var i=0;i<sRoots.length;i++)sweepRoot(sRoots[i])};"
+    "var tmr=0,sched=function(){if(tmr)return;tmr=setTimeout(function(){tmr=0;clean()},200)};"
     "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();"
     "if(typeof MutationObserver==='function'){"
-    "var root=document.documentElement||document.body;"
-    "if(root)new MutationObserver(sched).observe(root,{childList:true,subtree:true})}"
+    "var rootEl=document.documentElement||document.body;"
+    "if(rootEl)new MutationObserver(sched).observe(rootEl,{childList:true,subtree:true})}"
+    "var scTmr=0;window.addEventListener('scroll',function(){if(scTmr)return;scTmr=setTimeout(function(){scTmr=0;clean()},800)},{passive:true});"
     "}catch(e){}})();"
 )
 
 M3U8_AD_PATTERNS: tuple[str, ...] = (
-    "adsegment",
-    "ad_segment",
-    "ad-segment",
-    "ad_break",
-    "adbreak",
-    "ad-break",
-    "stitched-ad",
-    "/ads/",
-    "doubleclick",
-    "googlesyndication",
-    "dai.google.com",
-    "vast",
-    "vmap",
-    "preroll",
-    "midroll",
-    "postroll",
-    "quangcao",
-    "nhacai",
-    "keonhacai",
-    "bet88",
-    "kubet",
-    "jun88",
-    "hi88",
-    "fb88",
-    "w88.",
-    "/w88/",
-    "789bet",
-    "new88",
-    "shbet",
-    "mb66",
-    "f8bet",
-    "okvip",
-    "ae888",
-    "sv388",
-    "go88",
-    "sunwin",
-    "rikvip",
-    "hitclub",
-    "b52club",
-    "iwin",
-    "1xbet",
-    "fun88",
-    "m88.",
-    "bk8.",
-    "k8bet",
-    "/k8/",
-    ".k8.",
-    "s666",
-    "qh88",
-    "mu88",
-    "ta88",
-    "da88",
-    "vb777",
-    "rr88",
-    "qq88",
-    "u888",
-    "abc8",
-    "j88.",
-    "88clb",
-    "33win",
-    "23win",
-    "king88",
-    "betvisa",
-    "v9bet",
-    "dabet",
-    "sin88",
-    "uk88",
-    "red88",
-    "zbet",
-    "five88",
-    "lucky88",
-    "mibet",
-    "debet",
-    "sv88",
-    "nbet",
-    "fabet",
-    "oxbet",
-    "bong88",
-    "sbobet",
-    "vnloto",
-    "loto188",
-    "kuwin",
-    "77win",
-    "ok9.",
-    "uu88",
-    "ww88",
-    "gk88",
-    "cm88",
-    "nohu",
-    "tx88",
+    "adsegment", "ad_segment", "ad-segment", "ad_break", "adbreak", "ad-break",
+    "stitched-ad", "/ads/", "doubleclick", "googlesyndication", "dai.google.com",
+    "vast", "vmap", "preroll", "midroll", "postroll",
+    "quangcao", "nhacai", "keonhacai",
+    "bet88", "kubet", "jun88", "hi88", "fb88", "w88.", "/w88/",
+    "789bet", "new88", "shbet", "mb66", "f8bet", "okvip", "ae888", "sv388",
+    "go88", "sunwin", "rikvip", "hitclub", "b52club", "iwin", "1xbet", "fun88",
+    "m88.", "bk8.", "k8bet", "/k8/", ".k8.", "s666", "qh88", "mu88", "ta88", "da88",
+    "vb777", "rr88", "qq88", "u888", "abc8", "j88.", "88clb", "33win", "23win",
+    "king88", "betvisa", "v9bet", "dabet", "sin88", "uk88", "red88", "zbet",
+    "five88", "lucky88", "mibet", "debet", "sv88", "nbet", "fabet", "oxbet",
+    "bong88", "sbobet", "vnloto", "loto188", "kuwin", "77win", "ok9.",
+    "uu88", "ww88", "gk88", "cm88", "nohu", "tx88",
+    "8xbet", "thabet", "vn88.", "/vn88/", "11bet", "may88", "fcb8.",
+    "lode88", "sodo66", "d9bet", "sv66.", "w388", "ku11.", "jbovn",
 )
 
 # ---------------------------------------------------------------------------
@@ -979,6 +738,10 @@ def fnv1a_domain_hash(domain: str) -> int:
         h ^= c
         h = (h * FNV1A_64_PRIME) & UINT64_MASK
     return h
+
+
+def fnv1a_domain_hash40(domain: str) -> int:
+    return fnv1a_domain_hash(domain) >> 24
 
 
 def crc32_ieee(data: bytes | bytearray | memoryview) -> int:
@@ -1218,16 +981,9 @@ def _pad_to_8(buf: bytearray) -> None:
         buf.extend(b"\x00" * (8 - rem))
 
 
-def pack_nsfl_body(artifacts: BuildArtifacts) -> tuple[bytes, dict[str, int]]:
-    body = bytearray()
-
+def _append_common_sections(body: bytearray, artifacts: BuildArtifacts) -> dict[str, int]:
     def cur_off() -> int:
         return NSFL_HEADER_SIZE + len(body)
-
-    _pad_to_8(body)
-    domain_off = cur_off()
-    if artifacts.domain_hashes:
-        body.extend(struct.pack(f"<{len(artifacts.domain_hashes)}Q", *artifacts.domain_hashes))
 
     _pad_to_8(body)
     allow_off = cur_off()
@@ -1263,11 +1019,7 @@ def pack_nsfl_body(artifacts: BuildArtifacts) -> tuple[bytes, dict[str, int]]:
         body.extend(pb)
     m3u8_rule_len = cur_off() - m3u8_rule_off
 
-    body_bytes = bytes(body)
-    return body_bytes, {
-        "body_crc32": crc32_ieee(body_bytes),
-        "domain_count": len(artifacts.domain_hashes),
-        "domain_off": domain_off,
+    return {
         "allow_count": len(artifacts.allow_hashes),
         "allow_off": allow_off,
         "sni_bypass_count": len(artifacts.sni_bypass_hashes),
@@ -1285,10 +1037,65 @@ def pack_nsfl_body(artifacts: BuildArtifacts) -> tuple[bytes, dict[str, int]]:
     }
 
 
+def pack_nsfl_body(artifacts: BuildArtifacts) -> tuple[bytes, dict[str, int]]:
+    body = bytearray()
+    _pad_to_8(body)
+    domain_off = NSFL_HEADER_SIZE + len(body)
+    if artifacts.domain_hashes:
+        body.extend(struct.pack(f"<{len(artifacts.domain_hashes)}Q", *artifacts.domain_hashes))
+    common = _append_common_sections(body, artifacts)
+    body_bytes = bytes(body)
+    return body_bytes, {
+        "version": NSFL_VERSION,
+        "body_crc32": crc32_ieee(body_bytes),
+        "domain_count": len(artifacts.domain_hashes),
+        "domain_off": domain_off,
+        "reserved0": 0,
+        "reserved1": 0,
+        **common,
+    }
+
+
+def pack_nsfl_body_v2(artifacts: BuildArtifacts) -> tuple[bytes, dict[str, int]]:
+    body = bytearray()
+    domain_off = NSFL_HEADER_SIZE + len(body)
+    d40 = sorted({h >> 24 for h in artifacts.domain_hashes})
+    acc = 0
+    for h40 in d40:
+        delta = h40 - acc
+        acc = h40
+        while True:
+            b = delta & 0x7F
+            delta >>= 7
+            if delta:
+                body.append(b | 0x80)
+            else:
+                body.append(b)
+                break
+    common = _append_common_sections(body, artifacts)
+    unpacked_body = bytes(body)
+    compressed_body = lzma.compress(
+        unpacked_body, format=lzma.FORMAT_RAW, filters=[NSFL_V2_LZMA_FILTER]
+    )
+    if lzma.decompress(
+        compressed_body, format=lzma.FORMAT_RAW, filters=[NSFL_V2_LZMA_FILTER]
+    ) != unpacked_body:
+        raise RuntimeError("NSFL v2 LZMA1 round-trip verification failed")
+    return compressed_body, {
+        "version": NSFL_VERSION_V2,
+        "body_crc32": crc32_ieee(compressed_body),
+        "domain_count": len(d40),
+        "domain_off": domain_off,
+        "reserved0": len(unpacked_body),
+        "reserved1": NSFL_V2_LZMA_PROPS,
+        **common,
+    }
+
+
 def pack_nsfl_header(layout: dict[str, int], *, filter_rev: int, timestamp: int) -> bytes:
     return HEADER_STRUCT.pack(
         NSFL_MAGIC,
-        NSFL_VERSION,
+        int(layout.get("version", NSFL_VERSION)),
         int(timestamp),
         int(filter_rev),
         layout["body_crc32"],
@@ -1308,8 +1115,8 @@ def pack_nsfl_header(layout: dict[str, int], *, filter_rev: int, timestamp: int)
         layout["m3u8_rule_count"],
         layout["m3u8_rule_off"],
         layout["m3u8_rule_len"],
-        0,
-        0,
+        int(layout.get("reserved0", 0)),
+        int(layout.get("reserved1", 0)),
     )
 
 
@@ -1319,7 +1126,7 @@ def _bsearch(sorted_arr: tuple[int, ...], target: int) -> bool:
 
 
 def verify_nsfl_strict(data: bytes, *, offline: bool = False) -> None:
-    """Strict structural, cryptographic, policy, and forbidden-string verification."""
+    """Strict structural, cryptographic, policy, and forbidden-string verification for v1 & v2."""
     if len(data) < NSFL_HEADER_SIZE:
         raise ValueError("NSFL truncated")
     vals = HEADER_STRUCT.unpack_from(data, 0)
@@ -1330,71 +1137,115 @@ def verify_nsfl_strict(data: bytes, *, offline: bool = False) -> None:
         m3u8_n, m3u8_off, m3u8_len, res0, res1,
     ) = vals
 
-    if magic != NSFL_MAGIC or version != NSFL_VERSION or filter_rev < 1 or res0 != 0 or res1 != 0:
+    if magic != NSFL_MAGIC or version not in (NSFL_VERSION, NSFL_VERSION_V2) or filter_rev < 1:
         raise ValueError("Invalid NSFL header fields")
     if crc32_ieee(memoryview(data)[NSFL_HEADER_SIZE:]) != body_crc32:
         raise ValueError("NSFL CRC32 mismatch")
 
+    if version == NSFL_VERSION:
+        if res0 != 0 or res1 != 0:
+            raise ValueError("Non-zero reserved fields in v1")
+        logical = data
+    else:
+        if res0 == 0 or res0 > 32 * 1024 * 1024 or res1 > 224:
+            raise ValueError("Invalid NSFL v2 reserved metadata")
+        lc, lp, pb = res1 % 9, (res1 // 9) % 5, res1 // 45
+        unpacked = lzma.decompress(
+            data[NSFL_HEADER_SIZE:],
+            format=lzma.FORMAT_RAW,
+            filters=[{"id": lzma.FILTER_LZMA1, "dict_size": 1 << 22, "lc": lc, "lp": lp, "pb": pb}],
+        )
+        if len(unpacked) != res0:
+            raise ValueError("NSFL v2 unpacked size mismatch")
+        logical = data[:NSFL_HEADER_SIZE] + unpacked
+
     def read_sorted_u64(off: int, count: int, name: str) -> tuple[int, ...]:
-        if off % 8 != 0 or off < NSFL_HEADER_SIZE or off + count * 8 > len(data):
+        if off % 8 != 0 or off < NSFL_HEADER_SIZE or off + count * 8 > len(logical):
             raise ValueError(f"{name} offset/bounds invalid")
-        arr = struct.unpack_from(f"<{count}Q", data, off) if count else ()
+        arr = struct.unpack_from(f"<{count}Q", logical, off) if count else ()
         for i in range(1, len(arr)):
             if arr[i - 1] >= arr[i]:
                 raise ValueError(f"{name} unsorted/duplicate at {i}")
         return arr
 
-    doms = read_sorted_u64(dom_off, dom_n, "domains")
+    if version == NSFL_VERSION:
+        doms = read_sorted_u64(dom_off, dom_n, "domains")
+        doms40: tuple[int, ...] = ()
+    else:
+        if dom_off < NSFL_HEADER_SIZE or dom_off > len(logical):
+            raise ValueError("v2 domain_off invalid")
+        pos, end, acc = dom_off, len(logical), 0
+        d40_list: list[int] = []
+        for idx in range(dom_n):
+            delta, shift, ok_v = 0, 0, False
+            while pos < end and shift < 64:
+                b = logical[pos]
+                pos += 1
+                delta |= (b & 0x7F) << shift
+                if (b & 0x80) == 0:
+                    ok_v = True
+                    break
+                shift += 7
+            if not ok_v or (idx > 0 and delta == 0):
+                raise ValueError(f"v2 domain varint invalid at {idx}")
+            acc += delta
+            if acc >= (1 << 40):
+                raise ValueError(f"v2 domain hash40 overflow at {idx}")
+            d40_list.append(acc)
+        doms = ()
+        doms40 = tuple(d40_list)
+
     allows = read_sorted_u64(allow_off, allow_n, "allow")
     snis = read_sorted_u64(sni_off, sni_n, "sni_bypass")
 
     min_domains = 100 if offline else 100_000
     if dom_n < min_domains:
         raise ValueError(f"Suspiciously low domain_count={dom_n} (< {min_domains})")
-    if allow_n < len(UNTOUCHABLE_ALLOW_DOMAINS):
+    if allow_n < len(set(UNTOUCHABLE_ALLOW_DOMAINS)):
         raise ValueError(f"allow_count too small: {allow_n}")
-    if sni_n < len(SNI_BYPASS_DOMAINS):
+    if sni_n < len(set(SNI_BYPASS_DOMAINS)):
         raise ValueError(f"sni_bypass_count too small: {sni_n}")
     if url_n < 60 or css_len < 300 or js_len < 600 or m3u8_n < 60:
         raise ValueError("URL/CSS/JS/M3U8 section count/length below safety threshold")
 
-    # Walk URL rules & M3U8 rules to guarantee exact length integrity
-    pos = url_off
-    end = url_off + url_len
-    if url_off < NSFL_HEADER_SIZE or end > len(data):
+    pos, end = url_off, url_off + url_len
+    if url_off < NSFL_HEADER_SIZE or end > len(logical):
         raise ValueError("url_rule bounds invalid")
     for _ in range(url_n):
         if pos + 6 > end:
             raise ValueError("Truncated UrlRuleHeader")
-        _flags, hlen, plen = URL_RULE_HEADER_STRUCT.unpack_from(data, pos)
+        _flags, hlen, plen = URL_RULE_HEADER_STRUCT.unpack_from(logical, pos)
         pos += 6 + hlen + plen
     if pos != end:
         raise ValueError("url_rule trailing bytes")
 
-    if css_off + css_len > len(data) or js_off + js_len > len(data):
+    if css_off + css_len > len(logical) or js_off + js_len > len(logical):
         raise ValueError("CSS/JS bounds invalid")
-    data[css_off : css_off + css_len].decode("utf-8")
-    data[js_off : js_off + js_len].decode("utf-8")
+    logical[css_off : css_off + css_len].decode("utf-8")
+    logical[js_off : js_off + js_len].decode("utf-8")
 
-    pos = m3u8_off
-    end = m3u8_off + m3u8_len
-    if m3u8_off < NSFL_HEADER_SIZE or end > len(data):
+    pos, end = m3u8_off, m3u8_off + m3u8_len
+    if m3u8_off < NSFL_HEADER_SIZE or end > len(logical):
         raise ValueError("m3u8_rule bounds invalid")
     for _ in range(m3u8_n):
         if pos + 2 > end:
             raise ValueError("Truncated m3u8 length")
-        (plen,) = M3U8_LEN_STRUCT.unpack_from(data, pos)
+        (plen,) = M3U8_LEN_STRUCT.unpack_from(logical, pos)
         pos += 2 + plen
     if pos != end:
         raise ValueError("m3u8_rule trailing bytes")
 
-    # Policy checks: ad domains blocked, critical domains protected, banks in SNI bypass
+    def dom_blocked(d: str) -> bool:
+        if version == NSFL_VERSION:
+            return _bsearch(doms, fnv1a_domain_hash(d))
+        return _bsearch(doms40, fnv1a_domain_hash40(d))
+
     for ad_dom in ("doubleclick.net", "ad.xiaomi.com", "admicro.vn", "eclick.vn"):
-        if not _bsearch(doms, fnv1a_domain_hash(ad_dom)):
+        if not dom_blocked(ad_dom):
             raise ValueError(f"Expected ad domain missing: {ad_dom}")
     for safe_dom in UNTOUCHABLE_ALLOW_DOMAINS:
         h = fnv1a_domain_hash(safe_dom)
-        if _bsearch(doms, h):
+        if dom_blocked(safe_dom):
             raise ValueError(f"Untouchable domain leaked into blocklist: {safe_dom}")
         if not _bsearch(allows, h):
             raise ValueError(f"Untouchable domain missing from allowlist: {safe_dom}")
@@ -1402,11 +1253,11 @@ def verify_nsfl_strict(data: bytes, *, offline: bool = False) -> None:
         if not _bsearch(snis, fnv1a_domain_hash(bank)):
             raise ValueError(f"SNI bypass missing critical domain: {bank}")
 
-    # Forbidden strings check (0/17)
-    low = data.lower()
-    for tok in _FORBIDDEN_AUDIT_TOKENS:
-        if tok in low:
-            raise ValueError("Forbidden token detected inside NSFL binary")
+    for raw_buf in (data, logical):
+        low = raw_buf.lower()
+        for tok in _FORBIDDEN_AUDIT_TOKENS:
+            if tok in low:
+                raise ValueError("Forbidden token detected inside NSFL binary")
 
 
 # ---------------------------------------------------------------------------
@@ -1463,7 +1314,6 @@ def is_payload_unchanged(
     body_bytes: bytes,
     layout: dict[str, int],
 ) -> bool:
-    """Detect zero-diff filter builds without adding extra metadata fields to manifest.json."""
     if not isinstance(existing_filters, dict):
         return False
     old_sha = str(existing_filters.get("sha256", "")).strip().upper()
@@ -1482,8 +1332,9 @@ def apply_filters_to_manifest(
     info: dict[str, Any],
     repo: str,
     release_tag: str,
+    info_v2: dict[str, Any] | None = None,
 ) -> None:
-    """Update ONLY manifest['netshield']['filters'], preserving default_mode & daemon."""
+    """Update ONLY manifest['netshield']['filters'] (and ['filters_v2']), preserving default_mode & daemon."""
     ns = manifest.get("netshield")
     if not isinstance(ns, dict):
         ns = {"default_mode": 2}
@@ -1503,6 +1354,19 @@ def apply_filters_to_manifest(
         "url_rule_count": info["url_rule_count"],
         "m3u8_rule_count": info["m3u8_rule_count"],
     }
+    if info_v2 is not None:
+        ns["filters_v2"] = {
+            "url": f"https://github.com/{repo}/releases/download/{release_tag}/{NSFL_V2_ASSET_NAME}",
+            "sha256": info_v2["sha256"],
+            "filter_rev": info_v2["filter_rev"],
+            "size": info_v2["size"],
+            "timestamp": info_v2["timestamp"],
+            "domain_count": info_v2["domain_count"],
+            "allow_count": info_v2["allow_count"],
+            "sni_bypass_count": info_v2["sni_bypass_count"],
+            "url_rule_count": info_v2["url_rule_count"],
+            "m3u8_rule_count": info_v2["m3u8_rule_count"],
+        }
 
 
 def upload_release_asset(asset_path: Path, *, repo: str, release_tag: str) -> None:
@@ -1541,6 +1405,7 @@ def build_and_verify_nsfl(
     offline: bool = False,
     timeout: int = DEFAULT_TIMEOUT_SECONDS,
     timestamp: int | None = None,
+    out_v2_path: Path | None = None,
 ) -> dict[str, Any]:
     src_results = [] if offline else fetch_all_online_sources(timeout=timeout)
     if not offline:
@@ -1555,7 +1420,7 @@ def build_and_verify_nsfl(
     blob = pack_nsfl_header(layout, filter_rev=filter_rev, timestamp=ts) + body_bytes
     verify_nsfl_strict(blob, offline=offline)
     write_bytes_atomic(out_path, blob)
-    return {
+    res: dict[str, Any] = {
         "path": str(out_path),
         "size": len(blob),
         "sha256": hashlib.sha256(blob).hexdigest().upper(),
@@ -1568,6 +1433,25 @@ def build_and_verify_nsfl(
         "url_rule_count": layout["url_rule_count"],
         "m3u8_rule_count": layout["m3u8_rule_count"],
     }
+    if out_v2_path is not None:
+        body_v2, layout_v2 = pack_nsfl_body_v2(artifacts)
+        blob_v2 = pack_nsfl_header(layout_v2, filter_rev=filter_rev, timestamp=ts) + body_v2
+        verify_nsfl_strict(blob_v2, offline=offline)
+        write_bytes_atomic(out_v2_path, blob_v2)
+        res["v2"] = {
+            "path": str(out_v2_path),
+            "size": len(blob_v2),
+            "sha256": hashlib.sha256(blob_v2).hexdigest().upper(),
+            "filter_rev": filter_rev,
+            "timestamp": ts,
+            "body_crc32": layout_v2["body_crc32"],
+            "domain_count": layout_v2["domain_count"],
+            "allow_count": layout_v2["allow_count"],
+            "sni_bypass_count": layout_v2["sni_bypass_count"],
+            "url_rule_count": layout_v2["url_rule_count"],
+            "m3u8_rule_count": layout_v2["m3u8_rule_count"],
+        }
+    return res
 
 
 def write_step_summary(markdown: str) -> None:
@@ -1581,12 +1465,13 @@ def write_step_summary(markdown: str) -> None:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Build, verify, and sync NetShield Filter List (netshield_filters.nsfl)."
+        description="Build, verify, and sync NetShield Filter Lists (NSFL v1 + v2)."
     )
     parser.add_argument("--manifest", default="manifest.json", help="Path to manifest.json")
     parser.add_argument("--out", default="", help="Optional output path for netshield_filters.nsfl")
+    parser.add_argument("--out-v2", default="", help="Optional output path for netshield_filters_v2.nsfl")
     parser.add_argument("--dry-run", action="store_true", help="Build & verify only; do not upload or modify manifest.json")
-    parser.add_argument("--upload-release", action="store_true", help="Upload netshield_filters.nsfl to GitHub Release & update manifest.json")
+    parser.add_argument("--upload-release", action="store_true", help="Upload v1 + v2 assets to GitHub Release & update manifest.json")
     parser.add_argument("--release-tag", default=DEFAULT_RELEASE_TAG, help=f"GitHub Release tag (default: {DEFAULT_RELEASE_TAG})")
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPO, help="GitHub owner/repo")
     parser.add_argument("--branch", default=os.environ.get("GITHUB_REF_NAME") or DEFAULT_BRANCH, help="Branch for jsDelivr purge")
@@ -1615,9 +1500,9 @@ def main(argv: list[str] | None = None) -> int:
     manifest = load_manifest(manifest_path)
     existing_ns = manifest.get("netshield") if isinstance(manifest.get("netshield"), dict) else {}
     existing_filters = existing_ns.get("filters") if isinstance(existing_ns.get("filters"), dict) else {}
+    existing_filters_v2 = existing_ns.get("filters_v2") if isinstance(existing_ns.get("filters_v2"), dict) else {}
     old_rev = int(existing_filters.get("filter_rev", 0) or 0)
 
-    # 1. Fetch online lists & pack payload
     if args.offline:
         src_results: list[SourceFetchResult] = []
     else:
@@ -1634,9 +1519,13 @@ def main(argv: list[str] | None = None) -> int:
 
     artifacts = merge_filter_sets(src_results)
     body_bytes, layout = pack_nsfl_body(artifacts)
+    body_v2_bytes, layout_v2 = pack_nsfl_body_v2(artifacts)
 
-    # 2. Check if filter content changed vs manifest.json
-    if not args.force and is_payload_unchanged(existing_filters, body_bytes, layout):
+    if (
+        not args.force
+        and is_payload_unchanged(existing_filters, body_bytes, layout)
+        and is_payload_unchanged(existing_filters_v2, body_v2_bytes, layout_v2)
+    ):
         old_sha = str(existing_filters.get("sha256", ""))
         print(
             f"[UNCHANGED] NetShield filters identical to manifest.json "
@@ -1650,15 +1539,17 @@ def main(argv: list[str] | None = None) -> int:
     new_rev = max(1, old_rev + 1)
     new_ts = int(time.time())
     blob = pack_nsfl_header(layout, filter_rev=new_rev, timestamp=new_ts) + body_bytes
+    blob_v2 = pack_nsfl_header(layout_v2, filter_rev=new_rev, timestamp=new_ts) + body_v2_bytes
 
-    # 3. Strict verification before writing/uploading
     try:
         verify_nsfl_strict(blob, offline=args.offline)
+        verify_nsfl_strict(blob_v2, offline=args.offline)
     except Exception as exc:
         print(f"[ERROR] NSFL strict verification failed: {exc}", file=sys.stderr)
         return 1
 
     sha256_hex = hashlib.sha256(blob).hexdigest().upper()
+    sha256_v2_hex = hashlib.sha256(blob_v2).hexdigest().upper()
     info = {
         "size": len(blob),
         "sha256": sha256_hex,
@@ -1671,25 +1562,43 @@ def main(argv: list[str] | None = None) -> int:
         "url_rule_count": layout["url_rule_count"],
         "m3u8_rule_count": layout["m3u8_rule_count"],
     }
+    info_v2 = {
+        "size": len(blob_v2),
+        "sha256": sha256_v2_hex,
+        "filter_rev": new_rev,
+        "timestamp": new_ts,
+        "body_crc32": layout_v2["body_crc32"],
+        "domain_count": layout_v2["domain_count"],
+        "allow_count": layout_v2["allow_count"],
+        "sni_bypass_count": layout_v2["sni_bypass_count"],
+        "url_rule_count": layout_v2["url_rule_count"],
+        "m3u8_rule_count": layout_v2["m3u8_rule_count"],
+    }
 
     temp_dir: Path | None = None
     try:
         if args.out:
             out_path = Path(args.out).resolve()
+            out_v2_path = Path(args.out_v2).resolve() if args.out_v2 else out_path.with_name(NSFL_V2_ASSET_NAME)
         else:
             temp_dir = Path(tempfile.mkdtemp(prefix="sync_adblock_filters_"))
             out_path = temp_dir / NSFL_ASSET_NAME
+            out_v2_path = Path(args.out_v2).resolve() if args.out_v2 else (temp_dir / NSFL_V2_ASSET_NAME)
 
         write_bytes_atomic(out_path, blob)
+        write_bytes_atomic(out_v2_path, blob_v2)
         status_label = "DRY-RUN" if args.dry_run else "VERIFIED"
 
         if args.upload_release and not args.dry_run:
             upload_release_asset(out_path, repo=args.repo, release_tag=args.release_tag)
+            upload_release_asset(out_v2_path, repo=args.repo, release_tag=args.release_tag)
             apply_filters_to_manifest(
-                manifest, info=info, repo=args.repo, release_tag=args.release_tag
+                manifest, info=info, info_v2=info_v2, repo=args.repo, release_tag=args.release_tag
             )
             save_manifest_atomic(manifest_path, manifest)
-            print(f"[MANIFEST] Updated netshield.filters -> rev={new_rev} sha256={sha256_hex[:16]}")
+            print(
+                f"[MANIFEST] Updated filters (rev={new_rev}, v1={sha256_hex[:16]}, v2={sha256_v2_hex[:16]})"
+            )
             status_label = "UPDATED"
             if args.purge_jsdelivr:
                 purge_jsdelivr_manifest(repo=args.repo, branch=args.branch)
@@ -1700,10 +1609,9 @@ def main(argv: list[str] | None = None) -> int:
             "| Field | Value |",
             "|---|---|",
             f"| `filter_rev` | `{new_rev}` (prev `{old_rev}`) |",
-            f"| `size` | `{len(blob):,}` bytes |",
-            f"| `sha256` | `{sha256_hex}` |",
-            f"| `body_crc32` | `{layout['body_crc32']:#010x}` |",
-            f"| `domain_count` | `{layout['domain_count']:,}` |",
+            f"| `v1 size` | `{len(blob):,}` bytes (`{sha256_hex[:16]}`) |",
+            f"| `v2 size` | `{len(blob_v2):,}` bytes (`{sha256_v2_hex[:16]}`) |",
+            f"| `domain_count` | `{layout['domain_count']:,}` (v2 40-bit: `{layout_v2['domain_count']:,}`) |",
             f"| `allow_count` | `{layout['allow_count']:,}` |",
             f"| `sni_bypass_count` | `{layout['sni_bypass_count']:,}` |",
             f"| `url_rule_count` | `{layout['url_rule_count']:,}` |",
