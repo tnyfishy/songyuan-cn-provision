@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "wifi_only": true,
   "show_progress_notification": true,
   "apps": [
@@ -69,15 +69,31 @@
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Photos.apk",
       "sha256": "0D77E8B1954209CB03F99185BE0D8E88FA0976FFC7F8174B968B2BF5684A1A73",
       "min_version_code": 52137100
+    },
+    {
+      "package": "com.google.android.apps.bard",
+      "label": "Google Gemini",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Gemini_arm64.apk",
+      "sha256": "17C74DFC177E7EBE98390531A35FEB012A1CA03B87A193AC36BD79A889A4CE4D",
+      "min_version_code": 317,
+      "added_in_rev": 5
+    },
+    {
+      "package": "com.google.android.tts",
+      "label": "Nhận dạng và tổng hợp giọng nói Google",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/SpeechServicesByGoogle.apk",
+      "sha256": "119BD7E1AF36BFC87B099F241030393100F552E20F3B02DABE8ECBEE4C516161",
+      "min_version_code": 210654105,
+      "added_in_rev": 5
     }
   ],
   "global_apps": [
     {
       "package": "com.miui.gallery",
       "label": "Thư viện",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIUIGalleryGlobal_5.4.3.6.apk",
-      "sha256": "1937BE8AD6A9C7D0CB99248BAE18B569F64725D512D9F64CEA003E911F21E054",
-      "min_version_code": 5040306,
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIUIGalleryGlobal_5.4.3.12.apk",
+      "sha256": "39345E1F709D43183822EAEA3F4A2D3BEA811EE4E490B46D9DB1C9E45A374356",
+      "min_version_code": 5040312,
       "version_marker": "-global"
     },
     {
@@ -108,17 +124,17 @@
     {
       "package": "com.hyper.gallery.plugin",
       "label": "Thành phần Thư viện",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/HyperGalleryPluginGlobal_5.4.2.8.apk",
-      "sha256": "7A1942E57444067E19A2B593C4A1BDEA0D53F38B304F770C538A4358F09AB206",
-      "min_version_code": 5040208,
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/HyperGalleryPluginGlobal_5.4.2.9.apk",
+      "sha256": "CEAEDFBFBB5E631C2FDDC9FD59EEA0E2512F73C1C3A0A23694305270E7FD66CB",
+      "min_version_code": 5040209,
       "version_marker": "-global"
     },
     {
       "package": "com.miui.mediaeditor",
       "label": "Chỉnh sửa Thư viện",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIMediaEditorGlobal_2.10.43.1.1.apk",
-      "sha256": "723B6F2124219F4D438D06D03A9E99EF6F397319F744184DCF6C7DFE1C6D77F0",
-      "min_version_code": 210994311,
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIMediaEditorGlobal_2.10.43.3.6.apk",
+      "sha256": "B4BCD5BFEDF891FE2A5B808CE095C050EE0E82ABBC7005E97854CA51413101C2",
+      "min_version_code": 210994336,
       "version_marker": "-global"
     },
     {
@@ -129,6 +145,30 @@
       "min_version_code": 260701106,
       "version_marker": "^26.",
       "clean_replace": true
+    },
+    {
+      "package": "com.xiaomi.aiservice",
+      "label": "Dịch vụ HyperAI",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/AIServiceGlobal_4.2.16_exp.apk",
+      "sha256": "8BB4C88A62C08FB9245513DB6C45A626E5EAED35987FA1919CC91952B145C085",
+      "min_version_code": 402016,
+      "version_marker": "_exp"
+    },
+    {
+      "package": "com.xiaomi.aiasst.vision",
+      "label": "Phụ đề & Phiên dịch AI",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/AiAsstVisionGlobal_5.14.4.60.apk",
+      "sha256": "0F65310361B0F1A5AE6B9A319D555F7EB3D8AE7CBCCA7D1BC45E667C7E43D4ED",
+      "min_version_code": 540140460,
+      "version_marker": "5.14.4."
+    },
+    {
+      "package": "com.miui.extraphoto",
+      "label": "Tính năng ảnh AI mở rộng",
+      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/ExtraPhotoGlobal_2.2.0.6.0.apk",
+      "sha256": "D3A1D6B61BBA5ED5EECA3E1ABDA7CC70230CAEECA92E18C7EB47AB611EAEF50E",
+      "min_version_code": 202000600,
+      "version_marker": "-global"
     }
   ],
   "grant_permissions": [
@@ -257,18 +297,8 @@
   },
   "disable_packages": [
     "com.miui.voiceassist",
-    "com.miui.voiceassistProxy",
-    "com.xiaomi.mibrain.speech",
     "com.miui.voicetrigger",
     "com.xiaomi.aiasst.service",
-    "com.xiaomi.aiasst.vision",
-    "com.xiaomi.aiservice",
-    "com.xiaomi.youpin",
-    "com.miui.newhome",
-    "cn.wps.moffice_eng.xiaomi.lite",
-    "com.miui.huanji",
-    "com.miui.newmidrive",
-    "com.miui.personalassistant",
     "com.miui.carlink",
     "com.xiaomi.gamecenter.sdk.service",
     "com.xiaomi.minigame",

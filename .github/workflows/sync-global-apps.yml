@@ -1,0 +1,135 @@
+name: Sync Global System Apps
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only check official Xiaomi servers without uploading or modifying manifest.json'
+        required: false
+        type: boolean
+        default: false
+      source:
+        description: 'Official Xiaomi source (auto = Market + Recovery OTA, market = Market only, ota = Recovery OTA only)'
+        required: false
+        type: choice
+        options:
+          - auto
+          - market
+          - ota
+        default: auto
+      packages:
+        description: 'Optional comma-separated package filter (empty = all global_apps)'
+        required: false
+        type: string
+        default: ''
+      release_tag:
+        description: 'Target GitHub Release tag'
+        required: false
+        type: string
+        default: 'v1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-global-apps
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Locate Android build-tools (aapt2 & apksigner)
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT_DIR=""
+          while IFS= read -r cand; do
+            if [ -x "${cand}/aapt2" ] && [ -x "${cand}/apksigner" ]; then
+              BT_DIR="${cand}"
+              break
+            fi
+          done < <(find "${SDK_ROOT}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -Vr)
+          if [ -z "${BT_DIR}" ]; then
+            echo "::error::Could not find executable aapt2 and apksigner under ${SDK_ROOT}/build-tools"
+            exit 1
+          fi
+          echo "Using Android build-tools: ${BT_DIR}"
+          "${BT_DIR}/aapt2" version
+          "${BT_DIR}/apksigner" --version
+          echo "${BT_DIR}" >> "${GITHUB_PATH}"
+
+      - name: Sync Global APKs from Official Xiaomi Servers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_SOURCE: ${{ inputs.source }}
+          INPUT_PACKAGES: ${{ inputs.packages }}
+          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          TAG="${INPUT_RELEASE_TAG:-v1}"
+          SRC="${INPUT_SOURCE:-auto}"
+          ARGS=(--manifest=manifest.json "--release-tag=${TAG}" "--source=${SRC}")
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            ARGS+=(--dry-run)
+          else
+            ARGS+=(--upload-release)
+          fi
+          if [ -n "${INPUT_PACKAGES}" ]; then
+            ARGS+=("--packages=${INPUT_PACKAGES}")
+          fi
+          set +e
+          python3 scripts/sync_global_apps.py "${ARGS[@]}"
+          SYNC_RC=$?
+          set -e
+          echo "SYNC_RC=${SYNC_RC}" >> "${GITHUB_ENV}"
+
+      - name: Commit and push manifest.json if updated
+        env:
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            echo "Dry-run mode enabled; skipping commit."
+            exit 0
+          fi
+          if git diff --quiet -- manifest.json; then
+            echo "No changes in manifest.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "chore: sync global apps manifest from official Xiaomi servers"
+          BRANCH="${GITHUB_REF_NAME}"
+          PUSHED=false
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin "${BRANCH}" && git push origin "HEAD:${BRANCH}"; then
+              PUSHED=true
+              break
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "git push attempt ${attempt} failed; retrying..."
+            sleep 2
+          done
+          if [ "${PUSHED}" != "true" ]; then
+            echo "::error::Failed to push updated manifest.json after 3 attempts"
+            exit 1
+          fi
+
+      - name: Propagate sync exit status
+        run: |
+          set -euo pipefail
+          if [ "${SYNC_RC:-0}" -ne 0 ]; then
+            echo "::error::sync_global_apps.py exited with status ${SYNC_RC}"
+            exit "${SYNC_RC}"
+          fi
