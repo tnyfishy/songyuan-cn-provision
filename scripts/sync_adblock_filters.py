@@ -641,7 +641,9 @@ COSMETIC_CSS = (
     '[id*="banner-ad"],[id*="ad-banner"],.ads-bottom,.ads-top,.ads-center,'
     '[class*="banner-nhacai"],[class*="banner_nhacai"],'
     '[class*="quangcao"]:not(html):not(body):not(main),[class*="quang-cao"]:not(html):not(body):not(main),'
-    '[id^="admicro"],[class*="admicro"],[id^="admzone"],[class*="admzone"],'
+    '[id^="admicro"],[class*="admicro"]:not(a):not(.footer-admicro),[id^="admzone"],[class*="admzone"],'
+    '[id^="adm_zone"],[id^="ban-top-site"],[data-admssprqid],[data-ssp^="sspbid_"],[adslot],[data-adslot],[revenue="cpm"],'
+    '#banner_top,#TOP_BANNER,.ads_content,[id^="sis_masthead"],[id^="sis_breakpage"],[id^="sis_large"],[id^="sis_b"],'
     '[id^="adnzone"],[class*="adm-slot"],[id^="ADS_"][id$="_container"],[class^="ADS_"][class*="_15s"],'
     '[id^="eclick"],[class^="eclick"],[class*=" eclick"],[id^="ants_"],[class*="ants-ad"],'
     '[data-ad-slot],[data-google-query-id],[data-mgid],[id*="ScriptRoot"],'
@@ -658,7 +660,7 @@ COSMETIC_CSS = (
     'ytd-banner-promo-renderer,ytd-statement-banner-renderer,'
     'ytm-promoted-sparkles-web-renderer,ytm-promoted-sparkles-text-search-renderer,'
     'ytm-companion-ad-renderer,ytm-ad-slot-renderer,#masthead-ad,#player-ads,'
-    'a[href*="doubleclick.net"],a[href*="admicro.vn"],a[href*="eclick.vn"],'
+    'a[href*="doubleclick.net"],a[href*="admicro.vn"]:not(.footer-admicro):not(.footer-email),a[href*="eclick.vn"]:not(.guitoasoan_btn),'
     'a[href*="popads.net"],a[href*="exoclick.com"],a[href*="mgid.com"],'
     'a[href*="kubet"],a[href*="8xbet"],a[href*="789bet"],a[href*="okvip"],'
     'a[href*="rikvip"],a[href*="hitclub"],a[href*="b52club"],a[href*="bong88"],'
@@ -748,9 +750,10 @@ SCRIPTLET_JS = (
     "if(!sameOrigin(h))return true;if(redirRe.test(h))return true;"
     "return !!(el&&(el.target==='_blank'||/nofollow|sponsored/i.test(el.rel||'')))};"
     "if(isSafe){"
-    "var sSel='.catfish-ad,.catfish-ads,.catfish-banner,.popup-ads,.floating-ads,.sticky-ad,.ad-overlay,[id^=\"admzone\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
+    "var sSel='.catfish-ad,.catfish-ads,.catfish-banner,.popup-ads,.floating-ads,.sticky-ad,.ad-overlay,[id^=\"admzone\"],[id^=\"adm_zone\"],[id^=\"ban-top-site\"],[data-admssprqid],[data-ssp^=\"sspbid_\"],[adslot],[data-adslot],[revenue=\"cpm\"],#banner_top,#TOP_BANNER,.ads_content,[id^=\"sis_masthead\"],[id^=\"sis_breakpage\"],[id^=\"ADS_\"][id$=\"_container\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
     "var sClean=function(){try{var ns=document.querySelectorAll(sSel);for(var i=0;i<ns.length;i++)ns[i].remove()}catch(e){}};"
     "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sClean,{once:true});else sClean();"
+    "setTimeout(sClean,900);setTimeout(sClean,2400);"
     "return}"
     "var nsCssTxt='';try{var s0=document.getElementById('__ns_s');if(s0)nsCssTxt=s0.textContent||''}catch(e){}"
     "var ensureCss=function(){try{if(!nsCssTxt)return;"
