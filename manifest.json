@@ -386,31 +386,31 @@
                       "default_mode":  2,
                       "daemon":  {
                                      "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/net_shield_arm64",
-                                     "sha256":  "dd37bde0795504dbd29867c4622deb6fc207b967225df1f6767bd49e74cd93f0",
-                                     "size":  971400
+                                     "sha256":  "1b15c099500df9fe22ecdb27fbb1fead570d867f6144e4d6f9eba7c38fee426d",
+                                     "size":  972872
                                  },
                       "filters":  {
                                       "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters.nsfl",
-                                      "sha256":  "d37e229ea715941fca0c166d2617ee52a90af6c122a61aa54d46bdda50f3c12d",
-                                      "filter_rev":  5,
-                                      "size":  3302298,
-                                      "timestamp":  1798449829,
+                                      "sha256":  "3d08c36e2fbb6585d235af20c26b72753aa989c96d08d66e78cfa5adb955f6d9",
+                                      "filter_rev":  6,
+                                      "size":  3305593,
+                                      "timestamp":  1798452266,
                                       "domain_count":  408832,
                                       "allow_count":  381,
                                       "sni_bypass_count":  281,
-                                      "url_rule_count":  96,
+                                      "url_rule_count":  112,
                                       "m3u8_rule_count":  108
                                   },
                       "filters_v2":  {
                                          "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters_v2.nsfl",
-                                         "sha256":  "940a6f281bcecc899f7459e9211a4daa36fdf7d45a12be54fe4017171061e9f1",
-                                         "filter_rev":  5,
-                                         "size":  1308394,
-                                         "timestamp":  1798449829,
+                                         "sha256":  "3997792e253fe910ce6eb0add43fe9594ca98a2fe311dc365af96871702baee4",
+                                         "filter_rev":  6,
+                                         "size":  1309325,
+                                         "timestamp":  1798452266,
                                          "domain_count":  408832,
                                          "allow_count":  381,
                                          "sni_bypass_count":  281,
-                                         "url_rule_count":  96,
+                                         "url_rule_count":  112,
                                          "m3u8_rule_count":  108
                                      }
                   }
