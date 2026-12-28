@@ -644,7 +644,7 @@ COSMETIC_CSS = (
     '[id^="admicro"],[class*="admicro"]:not(a):not(.footer-admicro),[id^="admzone"],[class*="admzone"],'
     '[id^="adm_zone"],[id^="ban-top-site"],[data-admssprqid],[data-ssp^="sspbid_"],[adslot],[data-adslot],[revenue="cpm"],'
     '#banner_top,#TOP_BANNER,.ads_content,[id^="sis_masthead"],[id^="sis_breakpage"],[id^="sis_large"],[id^="sis_b"],'
-    '[id^="adnzone"],[class*="adm-slot"],[id^="ADS_"][id$="_container"],[class^="ADS_"][class*="_15s"],'
+    '[id^="adnzone"],[id^="adm-slot"],[class*="adm-slot"],.adv-box,[id^="ADS_"][id$="_container"],[class^="ADS_"][class*="_15s"],'
     '[id^="eclick"],[class^="eclick"],[class*=" eclick"],[id^="ants_"],[class*="ants-ad"],'
     '[data-ad-slot],[data-google-query-id],[data-mgid],[id*="ScriptRoot"],'
     '[id^="__clb-spot"],[class*="__clb-"],[data-cl-spot-id],[data-spot-id],'
@@ -750,7 +750,7 @@ SCRIPTLET_JS = (
     "if(!sameOrigin(h))return true;if(redirRe.test(h))return true;"
     "return !!(el&&(el.target==='_blank'||/nofollow|sponsored/i.test(el.rel||'')))};"
     "if(isSafe){"
-    "var sSel='.catfish-ad,.catfish-ads,.catfish-banner,.popup-ads,.floating-ads,.sticky-ad,.ad-overlay,[id^=\"admzone\"],[id^=\"adm_zone\"],[id^=\"ban-top-site\"],[data-admssprqid],[data-ssp^=\"sspbid_\"],[adslot],[data-adslot],[revenue=\"cpm\"],#banner_top,#TOP_BANNER,.ads_content,[id^=\"sis_masthead\"],[id^=\"sis_breakpage\"],[id^=\"ADS_\"][id$=\"_container\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
+    "var sSel='.catfish-ad,.catfish-ads,.catfish-banner,.popup-ads,.floating-ads,.sticky-ad,.ad-overlay,[id^=\"admzone\"],[id^=\"adm_zone\"],[id^=\"adm-slot\"],.adv-box,[id^=\"ban-top-site\"],[data-admssprqid],[data-ssp^=\"sspbid_\"],[adslot],[data-adslot],[revenue=\"cpm\"],#banner_top,#TOP_BANNER,.ads_content,[id^=\"sis_masthead\"],[id^=\"sis_breakpage\"],[id^=\"ADS_\"][id$=\"_container\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
     "var sClean=function(){try{var ns=document.querySelectorAll(sSel);for(var i=0;i<ns.length;i++)ns[i].remove()}catch(e){}};"
     "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sClean,{once:true});else sClean();"
     "setTimeout(sClean,900);setTimeout(sClean,2400);"
