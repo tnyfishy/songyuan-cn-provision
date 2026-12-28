@@ -274,7 +274,7 @@ BUILTIN_BLOCKED_DOMAINS: tuple[str, ...] = (
     "mibet.com", "sv88.com", "nbet.com", "fabet.com", "oxbet.com", "bong88.com",
     "sbobet.com", "loto188.com", "betvisa.com", "v9bet.com", "lucky88.com",
     "bet88.com", "k8bet.com", "kuwin.com", "77win.com", "33win.com", "23win.com",
-    "king88.com", "tx88.com", "uu88.com", "ww88.com", "gk88.com", "cm88.com",
+    "king88.com", "tx88.com", "uu88.com", "ww88.com", "gk88.com", "cm88.com", "mm88.com", "mm88.vip",
     "rr88.com", "qq88.com", "u888.com", "abc8.com", "lode88.com", "haywin.com",
     "fo88.com", "vic88.com", "rik88.com", "88bet.com",
 )
@@ -568,7 +568,7 @@ COSMETIC_CSS = (
     'a[href*="://sin88"],a[href*="://uk88"],a[href*="://red88"],a[href*="://zbet"],'
     'a[href*="://five88"],a[href*="://mibet"],a[href*="://sv88"],a[href*="://oxbet"],'
     'a[href*="://kuwin"],a[href*="://77win"],a[href*="://uu88"],a[href*="://ww88"],'
-    'a[href*="://gk88"],a[href*="://cm88"],a[href*="://rr88"],a[href*="://qq88"],'
+    'a[href*="://gk88"],a[href*="://cm88"],a[href*="://mm88"],a[href*="://rr88"],a[href*="://qq88"],'
     'a[href*="://u888"],a[href*="://abc8"],a[href*="://33win"],a[href*="://23win"],'
     'a[href*="://tx88"],a[href*="://vn88"],a[href*="://11bet"],a[href*="://fcb8"],'
     'a[href*="://sodo66"],a[href*="://qh88"],a[href*="://mu88"],a[href*="://ta88"],'
@@ -587,7 +587,7 @@ COSMETIC_CSS = (
     'img[alt="F8BET"],img[alt="NEW88"],img[alt="789BET"],img[alt="FB88"],'
     'img[alt="GO88"],img[alt="SUNWIN"],img[alt="HITCLUB"],img[alt="RIKVIP"],'
     'img[alt="ZOWIN"],img[alt="FO88"],img[alt="VIC88"],img[alt="RIK88"],'
-    'img[alt="88BET"],img[src*="may-logo"]'
+    'img[alt="MM88"],img[alt="CM88"],img[alt="88BET"],img[src*="may-logo"]'
     '{display:none!important;visibility:hidden!important;height:0!important;'
     'min-height:0!important;max-height:0!important;opacity:0!important;'
     'pointer-events:none!important;overflow:hidden!important}'
@@ -621,14 +621,14 @@ SCRIPTLET_JS = (
     "var isSafe=SAFE_HOSTS.test(host);"
     "var adPathRe=/(popads|popcash|exoclick|exosrv|realsrv|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav|acscdn|onclickalgo|kubet|8xbet|may88|789bet|okvip|hitclub|rikvip|b52club|1xbet|ae888|sv388|sbobet|bong88|loto188|sodo66|may-logo|may88-logo|debet-logo|8xbet-logo|c-asyncjs|c-asyncspc|c-cl\\.php|c-lg\\.php|nhacai|keonhacai|taixiu|tai-xiu|xoso88)/i;"
     "var adHostLongRe=/(kubet|8xbet|may88|jun88|shbet|f8bet|new88|789bet|okvip|hitclub|rikvip|b52club|fun88|sin88|five88|bong88|sbobet|loto188|kuwin|77win|33win|23win|11bet|sodo66|thabet|1xbet|ae888|sv388|88clb|zowin|haywin|vic88|rik88|88bet|nhacai|keonhacai|taixiu|lode88|betvisa|v9bet|lucky88|bet88|k8bet|popads|popcash|exoclick|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav)/i;"
-    "var adHostBoundRe=/(?:^|[-_])(sunwin|debet|king88|go88|hi88|fb88|dabet|fabet|mibet|oxbet|zbet|nbet|uk88|red88|sv88|ta88|da88|mu88|qh88|fo88|tx88|vn88|uu88|ww88|gk88|cm88|rr88|qq88|u888|s666|mb66|fcb8|abc8|nohu|iwin)\\d*(?:$|[-_]|(?:vn|vip|bet|win|club)(?:$|[-_]))/i;"
+    "var adHostBoundRe=/(?:^|[-_])(sunwin|debet|king88|go88|hi88|fb88|dabet|fabet|mibet|oxbet|zbet|nbet|uk88|red88|sv88|ta88|da88|mu88|qh88|fo88|tx88|vn88|uu88|ww88|gk88|cm88|mm88|rr88|qq88|u888|s666|mb66|fcb8|abc8|nohu|iwin)\\d*(?:$|[-_]|(?:vn|vip|bet|win|club)(?:$|[-_]))/i;"
     "var adHost3Re=/(?:^|[-_])(w88|m88|bk8|j88|ok9)(?:$|[-_]|(?:vn|vip|bet|club)(?:$|[-_]))/i;"
     "var euDebitRe=/\\.(nl|de|be|at|ch|cz|sk|pl|se|no|dk)$/i;"
-    "var brandAltRe=/(^|[\\s\\-_])(kubet|8xbet|may88|debet|go88|sunwin|hitclub|rikvip|b52club|jun88|hi88|shbet|f8bet|new88|789bet|okvip|fb88|fun88|w88|1xbet|bk8|sv388|thabet|mb66|88clb|zowin|haywin|fo88|vic88|rik88|88bet|nhacai|nohu|taixiu)\\d*($|[\\s\\-_])/i;"
+    "var brandAltRe=/(^|[\\s\\-_])(kubet|8xbet|may88|debet|go88|sunwin|hitclub|rikvip|b52club|jun88|hi88|shbet|f8bet|new88|789bet|okvip|fb88|fun88|w88|1xbet|bk8|sv388|thabet|mb66|88clb|zowin|haywin|fo88|vic88|rik88|cm88|mm88|88bet|nhacai|nohu|taixiu)\\d*($|[\\s\\-_])/i;"
     "var affRe=/(go\\.isclix|accesstrade|s\\.shopee\\.vn|shope\\.ee|s\\.lazada\\.vn|c\\.lazada\\.vn)/i;"
     "var deepRe=/^(intent:|market:|shopee[a-z0-9]*:|lazada[a-z0-9]*:|tiki[a-z0-9]*:|snssdk[0-9]*:|tg:|zalo:)/i;"
     "var redirRe=/\\/(go|out|click|link|redirect|ref|r|qc|ads|ad|banner|promo|aff|track|jump|c-cl\\.php|ck\\.php)(\\/|\\?|$)/i;"
-    "var kwRe=/(nh[aà]\\s*c[aá]i|t[aà]i\\s*x[iỉ]u|n[oổ]\\s*h[uũ]|b[aắ]n\\s*c[aá]|c[aá]\\s*c[uư][oợ]c|k[eè]o\\s*nh[aà]\\s*c[aá]i|l[oô]\\s*[dđ][eề]|x[oổ]\\s*s[oố]\\s*88|khuy[eế]n\\s*m[aã]i\\s*n[aạ]p|n[aạ]p\\s*[dđ][aầ]u|code\\s*t[aâ]n\\s*th[uủ]|ho[aà]n\\s*tr[aả]|casino|bet88|kubet|jun88|hi88|789bet|new88|shbet|f8bet|okvip|go88|sunwin|rikvip|hitclub|b52club|8xbet|thabet|may88|debet|zowin|haywin|fo88|vic88|rik88|88bet|uy\\s*t[ií]n\\s*nh[aấ]t|t[aặ]ng\\s*\\d+k)/i;"
+    "var kwRe=/(nh[aà]\\s*c[aá]i|t[aà]i\\s*x[iỉ]u|n[oổ]\\s*h[uũ]|b[aắ]n\\s*c[aá]|c[aá]\\s*c[uư][oợ]c|k[eè]o\\s*nh[aà]\\s*c[aá]i|l[oô]\\s*[dđ][eề]|x[oổ]\\s*s[oố]\\s*88|khuy[eế]n\\s*m[aã]i\\s*n[aạ]p|n[aạ]p\\s*[dđ][aầ]u|code\\s*t[aâ]n\\s*th[uủ]|ho[aà]n\\s*tr[aả]|casino|bet88|kubet|jun88|hi88|789bet|new88|shbet|f8bet|okvip|go88|sunwin|rikvip|hitclub|b52club|8xbet|thabet|may88|debet|zowin|haywin|fo88|vic88|rik88|cm88|mm88|88bet|uy\\s*t[ií]n\\s*nh[aấ]t|t[aặ]ng\\s*\\d+k)/i;"
     "var closeTxtRe=/^([x×✕✖╳]|[dđ][oó]ng|t[aắ]t|close|skip|b[oỏ]\\s*qua|hide|[aẩ]n|t[aắ]t\\s*qc|[dđ][oó]ng\\s*qc|t[aắ]t\\s*qu[aả]ng\\s*c[aá]o|[dđ][oó]ng\\s*qu[aả]ng\\s*c[aá]o)$/i;"
     "var closeAttrRe=/(close|dismiss|skip|tat-qc|dong-qc|btn-close|ad-close|catfish-close)/i;"
     "var sameOrigin=function(u){try{if(!u||u==='about:blank'||/^javascript:/i.test(u))return false;"
@@ -777,12 +777,71 @@ SCRIPTLET_JS = (
     "if(db&&getComputedStyle(db).overflow==='hidden')db.style.setProperty('overflow','auto','important');"
     "}catch(e){}};"
     "var inNav=function(el){return !!(el&&el.closest&&el.closest('header,nav,[role=\"navigation\"]'))};"
-    "var hasCloseBtn=function(el){"
+    "var hasCloseBtn=function(el,br,mr){try{"
+    "var refs=[];if(br&&br.width>=80&&br.height>=40)refs.push(br);"
+    "else{var er=el.getBoundingClientRect();if(er.width>=80&&er.height>=40)refs.push(er)}"
+    "if(mr&&mr.width>=80&&mr.height>=40)refs.push(mr);"
+    "else{var fm=el.querySelector('img,picture,canvas,iframe');if(fm){var fr=fm.getBoundingClientRect();if(fr.width>=80&&fr.height>=40)refs.push(fr)}}"
     "var bs=el.querySelectorAll('a,button,span,div,i');"
-    "for(var i=0;i<bs.length&&i<30;i++){"
-    "var b=bs[i],bt=(b.textContent||'').trim(),bi=(b.id||'')+' '+(typeof b.className==='string'?b.className:'');"
-    "if((bt.length>0&&bt.length<=12&&closeTxtRe.test(bt))||(bt.length<=16&&closeAttrRe.test(bi)))return true}"
-    "return false};"
+    "for(var i=0;i<bs.length&&i<36;i++){"
+    "var b=bs[i];if(b===el)continue;"
+    "var bt=(b.textContent||'').trim();"
+    "var bi=(b.id||'')+' '+(typeof b.className==='string'?b.className:'')+' '+(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'');"
+    "if((bt.length>0&&bt.length<=12&&closeTxtRe.test(bt))||(bt.length<=16&&closeAttrRe.test(bi)))return true;"
+    "if(bt.length===0&&refs.length>0&&b.querySelector('svg')&&!b.querySelector('img,video,iframe,input')){"
+    "var r=b.getBoundingClientRect();"
+    "if(r.width>=14&&r.width<=52&&r.height>=14&&r.height<=52&&r.width/r.height>=0.65&&r.width/r.height<=1.55){"
+    "var bcs=getComputedStyle(b);"
+    "var isAct=(b.tagName==='BUTTON'||b.tagName==='A'||bcs.cursor==='pointer'||bcs.position==='absolute'||bcs.position==='fixed'||parseFloat(bcs.borderRadius)>=8);"
+    "if(isAct){for(var ri=0;ri<refs.length;ri++){var rf=refs[ri];"
+    "if(r.top>=rf.top-22&&r.top<=rf.top+44&&r.right>=rf.right-44&&r.right<=rf.right+22)return true}}}}}"
+    "}catch(e){}return false};"
+    "var isPlayerUi=function(el){"
+    "var idc=(el.id||'')+' '+(typeof el.className==='string'?el.className:'');"
+    "if(/(control|seek|progress|scrub|timeline|time-|volume|mute|caption|subtitle|setting|quality|speed|playlist|episode|chapter|buffer|spinner|loader)/i.test(idc))return true;"
+    "return !!el.querySelector('input[type=\"range\"],select,textarea,input[type=\"password\"]')};"
+    "var sweepPlayerAds=function(root){try{"
+    "var vids=root.querySelectorAll('video');"
+    "for(var vi=0;vi<vids.length&&vi<8;vi++){"
+    "var v=vids[vi];if(!v||!v.isConnected)continue;"
+    "if(!v.__nsV){v.__nsV=1;v.addEventListener('play',sched,{passive:true});v.addEventListener('pause',sched,{passive:true});v.addEventListener('loadedmetadata',sched,{passive:true})}"
+    "var vr=v.getBoundingClientRect();if(vr.width<160||vr.height<90)continue;"
+    "var wrap=v.parentElement,bestWrap=wrap;"
+    "for(var up=0;up<5&&wrap&&wrap!==document.body&&wrap!==document.documentElement;up++,wrap=wrap.parentElement){"
+    "var wr=wrap.getBoundingClientRect();if(wr.width<=vr.width+60&&wr.height<=vr.height+160)bestWrap=wrap;else break}"
+    "if(!bestWrap)continue;"
+    "var nodes=bestWrap.querySelectorAll('div,section,aside,a,figure,iframe');"
+    "for(var ni=0;ni<nodes.length&&ni<140;ni++){"
+    "var el=nodes[ni];if(!el||!el.isConnected||el===v||el.contains(v))continue;"
+    "var cs=getComputedStyle(el);"
+    "if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0)continue;"
+    "if(cs.position!=='absolute'&&cs.position!=='fixed')continue;"
+    "var er=el.getBoundingClientRect();if(er.width<80||er.height<50)continue;"
+    "var ox=Math.max(0,Math.min(vr.right,er.right)-Math.max(vr.left,er.left));"
+    "var oy=Math.max(0,Math.min(vr.bottom,er.bottom)-Math.max(vr.top,er.top));"
+    "if(ox<60||oy<40)continue;"
+    "if(er.height<=68&&(er.bottom>=vr.bottom-20||er.top<=vr.top+20)&&!el.querySelector('img,iframe'))continue;"
+    "if(isPlayerUi(el))continue;"
+    "var idc=(el.id||'')+' '+(typeof el.className==='string'?el.className:'');"
+    "var hasAdName=/(\\bad\\b|\\bads\\b|ad-|ads-|ad_|ads_|qc|quang|banner|sponsor|promo|vast|preroll|midroll|pause-?ad|player-?ad|overlay-?ad)/i.test(idc);"
+    "var media=el.tagName==='IFRAME'?el:el.querySelector('img,picture,canvas,iframe');"
+    "var mr=media?media.getBoundingClientRect():null;"
+    "var links=el.tagName==='A'?[el]:el.querySelectorAll('a[href],[onclick]');"
+    "var hasBad=false,hasSusp=false;"
+    "for(var li=0;li<links.length&&li<6;li++){"
+    "var lh=links[li].getAttribute('href')||'',loc=links[li].getAttribute('onclick')||'';"
+    "if(popBadUrl(lh)||popBadUrl(loc)){hasBad=true;break}"
+    "if(suspHref(lh,links[li])||loc)hasSusp=true}"
+    "var closeB=hasCloseBtn(el,er,mr);"
+    "var tlen=(el.textContent||'').trim().length;"
+    "var isAdOverlay=hasBad||(!!media&&tlen<220&&(hasSusp||closeB||hasAdName))||(hasAdName&&!el.querySelector('button[aria-label*=\"play\" i]')&&tlen<180);"
+    "if(isAdOverlay){"
+    "var target=el,par=el.parentElement;"
+    "while(par&&par!==bestWrap&&!par.contains(v)){"
+    "var pcs=getComputedStyle(par);"
+    "if((pcs.position==='absolute'||pcs.position==='fixed')&&par.children.length<=2&&(par.textContent||'').trim().length<=24){target=par;par=par.parentElement}else break}"
+    "target.remove()}}}"
+    "}catch(e){}};"
     "var sweepRoot=function(root){try{"
     "var ns=root.querySelectorAll(sel);"
     "for(var i=0;i<ns.length;i++)dropBanner(ns[i]);"
@@ -821,8 +880,8 @@ SCRIPTLET_JS = (
     "if(hasBad){c.remove();removedModal=true;return}"
     "var hasMedia=!!c.querySelector('img,video,canvas,picture,iframe');"
     "var tlen=(c.textContent||'').trim().length;"
-    "var closeB=hasCloseBtn(c);"
-    "var isEdgeBar=(r.width>=vw*0.60&&r.height>=28&&r.height<=190&&(r.bottom>=vh-36||r.top<=36));"
+    "var closeB=hasCloseBtn(c,r);"
+    "var isEdgeBar=(r.width>=vw*0.60&&r.height>=28&&r.height<=Math.max(260,vh*0.35)&&(r.bottom>=vh-36||r.top<=36));"
     "var isSideFloat=(r.width>=48&&r.width<=220&&r.height>=180&&(r.left<=24||r.right>=vw-24));"
     "var isCenterPop=(zi>=50&&r.width>=vw*0.42&&r.height>=100&&r.height<=vh*0.88&&(closeB||hasSusp));"
     "if(hasMedia&&tlen<220&&(hasSusp||closeB)&&(isEdgeBar||isSideFloat||isCenterPop||zi>=99)){"
@@ -872,6 +931,7 @@ SCRIPTLET_JS = (
     "if(isSusp&&w>=vw*0.62&&h>=28&&h<=210&&ratio>=1.95&&a.parentElement){"
     "var pe=a.parentElement;var arr=stackParents.get(pe)||[];arr.push(a);stackParents.set(pe,arr)}}"
     "stackParents.forEach(function(arr){if(arr.length>=2){for(var i=0;i<arr.length;i++)dropBanner(arr[i])}});"
+    "sweepPlayerAds(root);"
     "if(removedModal)unlockScroll()"
     "}catch(e){}};"
     "var clean=function(){ensureCss();sweepRoot(document);for(var i=0;i<sRoots.length;i++)sweepRoot(sRoots[i])};"
@@ -879,6 +939,7 @@ SCRIPTLET_JS = (
     "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();"
     "window.addEventListener('load',clean,{once:true});"
     "setTimeout(clean,900);"
+    "setTimeout(clean,2200);"
     "document.addEventListener('load',function(ev){if(ev.target&&ev.target.tagName==='IMG')sched()},true);"
     "document.addEventListener('error',function(ev){if(ev.target&&ev.target.tagName==='IMG')sched()},true);"
     "if(typeof MutationObserver==='function'){"
@@ -901,7 +962,7 @@ M3U8_AD_PATTERNS: tuple[str, ...] = (
     "king88", "betvisa", "v9bet", "dabet", "sin88", "uk88", "red88", "zbet",
     "five88", "lucky88", "mibet", "debet", "sv88", "nbet", "fabet", "oxbet",
     "bong88", "sbobet", "vnloto", "loto188", "kuwin", "77win", "ok9.",
-    "uu88", "ww88", "gk88", "cm88", "nohu", "tx88",
+    "uu88", "ww88", "gk88", "cm88", "mm88", "nohu", "tx88",
     "8xbet", "thabet", "vn88.", "/vn88/", "11bet", "may88", "fcb8.",
     "lode88", "sodo66", "d9bet", "sv66.", "w388", "ku11.", "jbovn",
 )
