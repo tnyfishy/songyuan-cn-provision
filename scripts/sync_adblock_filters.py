@@ -163,6 +163,13 @@ ONLINE_SOURCES: tuple[tuple[str, tuple[str, ...]], ...] = (
             "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
         ),
     ),
+    (
+        "hagezi_gambling",
+        (
+            "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/gambling.mini-onlydomains.txt",
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.mini-onlydomains.txt",
+        ),
+    ),
 )
 
 BUILTIN_BLOCKED_DOMAINS: tuple[str, ...] = (
@@ -241,10 +248,35 @@ BUILTIN_BLOCKED_DOMAINS: tuple[str, ...] = (
     "adx.vn", "adtimaserver.vn", "adtima.vn", "ad.zing.vn",
     "adnetwork.vn", "polyad.net", "blueseed.tv", "yomedia.vn",
     "adbro.me", "adflex.vn", "adpia.vn", "clk.adpia.vn",
-    "accesstrade.vn", "go.isclix.com", "fast.accesstrade.vn",
     "masoffer.com", "qc.coccoc.com", "ads.coccoc.com",
     "quangcao.24h.com.vn", "ad-hn.24hstatic.com", "ad-hcm.24hstatic.com",
     "stc.za.zaloapp.com",
+    "kubet.com", "kubet.net", "kubet.vip",
+    "8xbet.com", "8xbet.net", "8xbet.vip",
+    "may88.com", "may88.vip", "may88.bet",
+    "debet.com", "debet.vip", "debet.win",
+    "go88.com", "go88.vin", "go88.club",
+    "sunwin.com", "sunwin.club", "sunwin.win",
+    "hitclub.com", "hitclub.win", "hitclub.club",
+    "rikvip.com", "rikvip.win",
+    "b52club.com", "b52club.win",
+    "jun88.com", "jun88.vip",
+    "hi88.com", "hi88.vip",
+    "shbet.com", "shbet.vip",
+    "f8bet.com", "f8bet.vip",
+    "new88.com", "new88.vip",
+    "789bet.com", "789bet.vip",
+    "okvip.com", "okvip.vip",
+    "fb88.com", "fun88.com", "w88.com", "1xbet.com", "bk8.com", "sv388.com",
+    "thabet.com", "mb66.com", "88clb.com", "zowin.com", "ta88.com", "da88.com",
+    "qh88.com", "s666.com", "sodo66.com", "fcb8.com", "vn88.com", "11bet.com",
+    "dabet.com", "sin88.com", "uk88.com", "red88.com", "zbet.com", "five88.com",
+    "mibet.com", "sv88.com", "nbet.com", "fabet.com", "oxbet.com", "bong88.com",
+    "sbobet.com", "loto188.com", "betvisa.com", "v9bet.com", "lucky88.com",
+    "bet88.com", "k8bet.com", "kuwin.com", "77win.com", "33win.com", "23win.com",
+    "king88.com", "tx88.com", "uu88.com", "ww88.com", "gk88.com", "cm88.com",
+    "rr88.com", "qq88.com", "u888.com", "abc8.com", "lode88.com", "haywin.com",
+    "fo88.com", "vic88.com", "rik88.com", "88bet.com",
 )
 
 PROTECTED_SUBTREE_SUFFIXES: tuple[str, ...] = (
@@ -303,6 +335,13 @@ PROTECTED_SUBTREE_SUFFIXES: tuple[str, ...] = (
     "wikipedia.org", "wikimedia.org", "spotify.com", "netflix.com",
     "nflxvideo.net", "nflxso.net", "fptplay.vn", "vieon.vn", "tv360.vn",
     "vtvgo.vn", "kplus.vn", "galaxyplay.vn", "vnecdn.net",
+    "vcb.com.vn", "tpbank.vn", "vpbank.com", "mbbank.com", "acb.com",
+    "msb.com", "vib.com", "hdbank.com", "sacombank.com", "shb.com", "ocb.com",
+    "mservice.io", "zalopay.com.vn", "vnpay.com.vn", "napas.vn", "payoo.com.vn",
+    "epass.com.vn", "vneid.vn", "dichvucong.vn", "baohiemxahoi.vn",
+    "shopee.com.vn", "tiki.com.vn", "lazada.com.vn", "sendo.com.vn",
+    "grabtaxi.com", "grab.vn", "be.xyz", "shopeefood.vn", "foody.vn",
+    "vietlott.vn", "sy-svc-node.workers.dev",
 )
 
 UNTOUCHABLE_ALLOW_DOMAINS: tuple[str, ...] = (
@@ -341,7 +380,8 @@ UNTOUCHABLE_ALLOW_DOMAINS: tuple[str, ...] = (
     "t.co", "bit.ly", "tinyurl.com", "goo.gl", "g.co", "youtu.be", "fb.me", "m.me", "t.me", "wa.me",
     "l.facebook.com", "lm.facebook.com", "l.messenger.com", "l.instagram.com", "out.reddit.com",
     "vt.tiktok.com", "vm.tiktok.com", "discord.gg", "linktr.ee", "amzn.to", "a.co", "avast.com", "vast.ai",
-    "sy-svc-node.workers.dev",
+    "go.isclix.com", "accesstrade.vn", "fast.accesstrade.vn",
+    "s.shopee.vn", "shope.ee", "s.lazada.vn", "c.lazada.vn",
 )
 
 SNI_BYPASS_DOMAINS: tuple[str, ...] = (
@@ -361,7 +401,6 @@ SNI_BYPASS_DOMAINS: tuple[str, ...] = (
     "hugeota.d.miui.com", "ultimateota.d.miui.com",
     "raw.githubusercontent.com", "api.github.com", "objects.githubusercontent.com",
     "release-assets.githubusercontent.com", "cdn.jsdelivr.net", "fastly.jsdelivr.net",
-    "sy-svc-node.workers.dev",
     "cloudflare.com", "1.1.1.1", "login.microsoftonline.com", "login.live.com",
     "outlook.com", "live.com",
 )
@@ -577,9 +616,10 @@ SCRIPTLET_JS = (
     "}else if(wasMuted!==null&&v){v.muted=wasMuted;wasMuted=null}"
     "}catch(e){}};"
     "setInterval(ytTick,350)}"
-    "var SAFE_HOSTS=/(^|\\.)(gov\\.vn|edu\\.vn|gov|edu|vietcombank\\.com\\.vn|techcombank\\.com(\\.vn)?|mbbank\\.com\\.vn|bidv\\.com\\.vn|vietinbank\\.vn|acb\\.com\\.vn|acb\\.vn|tpb\\.vn|vpbank\\.com\\.vn|sacombank\\.com\\.vn|vib\\.com\\.vn|hdbank\\.com\\.vn|shb\\.com\\.vn|msb\\.com\\.vn|ocb\\.com\\.vn|agribank\\.com\\.vn|eximbank\\.com\\.vn|seabank\\.com\\.vn|lpbank\\.com\\.vn|abbank\\.vn|namabank\\.com\\.vn|bacabank\\.com\\.vn|kienlongbank\\.com|bvbank\\.net\\.vn|ncb-bank\\.vn|pvcombank\\.com\\.vn|scb\\.com\\.vn|shinhan\\.com\\.vn|hsbc\\.com\\.vn|standardchartered\\.com\\.vn|uob\\.com\\.vn|woori\\.com\\.vn|cake\\.vn|timo\\.vn|tnex\\.com\\.vn|liobank\\.vn|vikki\\.vn|momo\\.vn|mservice\\.com\\.vn|zalopay\\.vn|vnpay\\.vn|vnpayment\\.vn|shopeepay\\.vn|viettelmoney\\.vn|viettelpay\\.vn|vnptpay\\.vn|napas\\.com\\.vn|onepay\\.vn|payoo\\.vn|alepay\\.vn|nganluong\\.vn|paypal\\.com|stripe\\.com|ssi\\.com\\.vn|vndirect\\.com\\.vn|tcbs\\.com\\.vn|vps\\.com\\.vn|hsc\\.com\\.vn|mbs\\.com\\.vn|vcbs\\.com\\.vn|fpts\\.com\\.vn|dnse\\.com\\.vn|binance\\.com|okx\\.com|bybit\\.com|coinbase\\.com|evn\\.com\\.vn|evnhanoi\\.vn|evnhcmc\\.vn|epass-vdtc\\.com\\.vn|vetc\\.com\\.vn|viettel\\.vn|vietteltelecom\\.vn|vnpt\\.com\\.vn|mobifone\\.vn|fpt\\.vn|vietnamairlines\\.com|vietjetair\\.com|bambooairways\\.com|dsvn\\.vn|vexere\\.com|ghn\\.vn|ghtk\\.vn|giaohangtietkiem\\.vn|viettelpost\\.com\\.vn|vnpost\\.com\\.vn|vnpost\\.vn|jtexpress\\.vn|shopee\\.vn|lazada\\.vn|tiki\\.vn|sendo\\.vn|thegioididong\\.com|dienmayxanh\\.com|bachhoaxanh\\.com|fptshop\\.com\\.vn|cellphones\\.com\\.vn|hasaki\\.vn|nhathuoclongchau\\.com\\.vn|pharmacity\\.vn|grab\\.com|be\\.com\\.vn|xanhsm\\.com|traveloka\\.com|agoda\\.com|booking\\.com|airbnb\\.com|klook\\.com|cgv\\.vn|lottecinemavn\\.com|galaxycine\\.vn|google\\.com|youtube\\.com|youtu\\.be|facebook\\.com|messenger\\.com|instagram\\.com|threads\\.net|tiktok\\.com|x\\.com|twitter\\.com|reddit\\.com|linkedin\\.com|zalo\\.me|zaloapp\\.com|telegram\\.org|t\\.me|whatsapp\\.com|discord\\.com|slack\\.com|zoom\\.us|github\\.com|gitlab\\.com|stackoverflow\\.com|microsoft\\.com|live\\.com|outlook\\.com|office\\.com|apple\\.com|icloud\\.com|xiaomi\\.com|mi\\.com|openai\\.com|chatgpt\\.com|claude\\.ai|anthropic\\.com|perplexity\\.ai|notion\\.so|figma\\.com|canva\\.com|dropbox\\.com|wikipedia\\.org|spotify\\.com|netflix\\.com|fptplay\\.vn|vieon\\.vn|tv360\\.vn|vtvgo\\.vn|vnexpress\\.net|tuoitre\\.vn|thanhnien\\.vn|dantri\\.com\\.vn|vietnamnet\\.vn|baomoi\\.com|tinhte\\.vn|voz\\.vn|genk\\.vn|kenh14\\.vn|cafef\\.vn|cafebiz\\.vn|viblo\\.asia|spiderum\\.com|localhost|127\\.0\\.0\\.1)$/i;"
+    "var SAFE_HOSTS=/(^|\\.)(gov\\.vn|edu\\.vn|gov|edu|vietcombank\\.com\\.vn|vcb\\.com\\.vn|techcombank\\.com(\\.vn)?|mbbank\\.com(\\.vn)?|bidv\\.com\\.vn|vietinbank\\.vn|acb\\.com(\\.vn)?|acb\\.vn|tpb\\.vn|tpbank\\.vn|vpbank\\.com(\\.vn)?|sacombank\\.com(\\.vn)?|vib\\.com(\\.vn)?|hdbank\\.com(\\.vn)?|shb\\.com(\\.vn)?|msb\\.com(\\.vn)?|ocb\\.com(\\.vn)?|agribank\\.com\\.vn|eximbank\\.com\\.vn|seabank\\.com\\.vn|lpbank\\.com\\.vn|abbank\\.vn|namabank\\.com\\.vn|bacabank\\.com\\.vn|kienlongbank\\.com|bvbank\\.net\\.vn|ncb-bank\\.vn|pvcombank\\.com\\.vn|scb\\.com\\.vn|shinhan\\.com\\.vn|hsbc\\.com\\.vn|standardchartered\\.com\\.vn|uob\\.com\\.vn|woori\\.com\\.vn|cake\\.vn|timo\\.vn|tnex\\.com\\.vn|liobank\\.vn|vikki\\.vn|momo\\.vn|mservice\\.com\\.vn|mservice\\.io|zalopay\\.vn|zalopay\\.com\\.vn|vnpay\\.vn|vnpay\\.com\\.vn|vnpayment\\.vn|shopeepay\\.vn|viettelmoney\\.vn|viettelpay\\.vn|vnptpay\\.vn|napas\\.com\\.vn|napas\\.vn|onepay\\.vn|payoo\\.vn|payoo\\.com\\.vn|alepay\\.vn|nganluong\\.vn|paypal\\.com|stripe\\.com|ssi\\.com\\.vn|vndirect\\.com\\.vn|tcbs\\.com\\.vn|vps\\.com\\.vn|hsc\\.com\\.vn|mbs\\.com\\.vn|vcbs\\.com\\.vn|fpts\\.com\\.vn|dnse\\.com\\.vn|binance\\.com|okx\\.com|bybit\\.com|coinbase\\.com|evn\\.com\\.vn|evnhanoi\\.vn|evnhcmc\\.vn|epass-vdtc\\.com\\.vn|epass\\.com\\.vn|vetc\\.com\\.vn|vneid\\.vn|dichvucong\\.vn|baohiemxahoi\\.vn|vietlott\\.vn|sy-svc-node\\.workers\\.dev|viettel\\.vn|vietteltelecom\\.vn|vnpt\\.com\\.vn|mobifone\\.vn|fpt\\.vn|vietnamairlines\\.com|vietjetair\\.com|bambooairways\\.com|dsvn\\.vn|vexere\\.com|ghn\\.vn|ghtk\\.vn|giaohangtietkiem\\.vn|viettelpost\\.com\\.vn|vnpost\\.com\\.vn|vnpost\\.vn|jtexpress\\.vn|shopee\\.vn|shopee\\.com\\.vn|shopeefood\\.vn|foody\\.vn|lazada\\.vn|lazada\\.com\\.vn|tiki\\.vn|tiki\\.com\\.vn|sendo\\.vn|sendo\\.com\\.vn|thegioididong\\.com|dienmayxanh\\.com|bachhoaxanh\\.com|fptshop\\.com\\.vn|cellphones\\.com\\.vn|hasaki\\.vn|nhathuoclongchau\\.com\\.vn|pharmacity\\.vn|grab\\.com|grab\\.vn|grabtaxi\\.com|be\\.com\\.vn|be\\.xyz|xanhsm\\.com|traveloka\\.com|agoda\\.com|booking\\.com|airbnb\\.com|klook\\.com|cgv\\.vn|lottecinemavn\\.com|galaxycine\\.vn|google\\.com|youtube\\.com|youtu\\.be|facebook\\.com|messenger\\.com|instagram\\.com|threads\\.net|tiktok\\.com|x\\.com|twitter\\.com|reddit\\.com|linkedin\\.com|zalo\\.me|zaloapp\\.com|telegram\\.org|t\\.me|whatsapp\\.com|discord\\.com|slack\\.com|zoom\\.us|github\\.com|gitlab\\.com|stackoverflow\\.com|microsoft\\.com|live\\.com|outlook\\.com|office\\.com|apple\\.com|icloud\\.com|xiaomi\\.com|mi\\.com|openai\\.com|chatgpt\\.com|claude\\.ai|anthropic\\.com|perplexity\\.ai|notion\\.so|figma\\.com|canva\\.com|dropbox\\.com|wikipedia\\.org|spotify\\.com|netflix\\.com|fptplay\\.vn|vieon\\.vn|tv360\\.vn|vtvgo\\.vn|vnexpress\\.net|tuoitre\\.vn|thanhnien\\.vn|dantri\\.com\\.vn|vietnamnet\\.vn|baomoi\\.com|tinhte\\.vn|voz\\.vn|genk\\.vn|kenh14\\.vn|cafef\\.vn|cafebiz\\.vn|viblo\\.asia|spiderum\\.com|localhost|127\\.0\\.0\\.1)$/i;"
     "var isSafe=SAFE_HOSTS.test(host);"
-    "var adRe=/(popads|popcash|exoclick|exosrv|realsrv|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav|acscdn|onclickalgo|bet88|kubet|jun88|hi88|fb88|w88|789bet|new88|shbet|mb66|f8bet|okvip|ae888|sv388|go88|sunwin|rikvip|hitclub|b52club|iwin|1xbet|fun88|m88|bk8|k8bet|s666|qh88|mu88|ta88|da88|vb777|rr88|qq88|u888|abc8|j88|88clb|33win|23win|king88|betvisa|v9bet|dabet|sin88|uk88|red88|zbet|five88|lucky88|mibet|debet|sv88|nbet|fabet|oxbet|bong88|sbobet|vnloto|loto188|kuwin|77win|ok9|uu88|ww88|gk88|cm88|nohu|tx88|8xbet|thabet|vn88|11bet|may88|fcb8|lode88|sodo66|zowin|haywin|fo88|vic88|rik88|88bet|may-logo|c-asyncjs|c-asyncspc|c-cl\\.php|c-lg\\.php|nhacai|keonhacai|taixiu|tai-xiu|xoso88|go\\.isclix|accesstrade|s\\.shopee\\.vn|shope\\.ee|s\\.lazada\\.vn|c\\.lazada\\.vn)/i;"
+    "var adRe=/(popads|popcash|exoclick|exosrv|realsrv|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav|acscdn|onclickalgo|bet88|kubet|jun88|hi88|fb88|w88|789bet|new88|shbet|mb66|f8bet|okvip|ae888|sv388|go88|sunwin|rikvip|hitclub|b52club|iwin|1xbet|fun88|m88|bk8|k8bet|s666|qh88|mu88|ta88|da88|vb777|rr88|qq88|u888|abc8|j88|88clb|33win|23win|king88|betvisa|v9bet|dabet|sin88|uk88|red88|zbet|five88|lucky88|mibet|debet|sv88|nbet|fabet|oxbet|bong88|sbobet|vnloto|loto188|kuwin|77win|ok9|uu88|ww88|gk88|cm88|nohu|tx88|8xbet|thabet|vn88|11bet|may88|fcb8|lode88|sodo66|zowin|haywin|fo88|vic88|rik88|88bet|may-logo|c-asyncjs|c-asyncspc|c-cl\\.php|c-lg\\.php|nhacai|keonhacai|taixiu|tai-xiu|xoso88)/i;"
+    "var affRe=/(go\\.isclix|accesstrade|s\\.shopee\\.vn|shope\\.ee|s\\.lazada\\.vn|c\\.lazada\\.vn)/i;"
     "var deepRe=/^(intent:|market:|shopee[a-z0-9]*:|lazada[a-z0-9]*:|tiki[a-z0-9]*:|snssdk[0-9]*:|tg:|zalo:)/i;"
     "var redirRe=/\\/(go|out|click|link|redirect|ref|r|qc|ads|ad|banner|promo|aff|track|jump|c-cl\\.php|ck\\.php)(\\/|\\?|$)/i;"
     "var kwRe=/(nh[aà]\\s*c[aá]i|t[aà]i\\s*x[iỉ]u|n[oổ]\\s*h[uũ]|b[aắ]n\\s*c[aá]|c[aá]\\s*c[uư][oợ]c|k[eè]o\\s*nh[aà]\\s*c[aá]i|l[oô]\\s*[dđ][eề]|x[oổ]\\s*s[oố]\\s*88|khuy[eế]n\\s*m[aã]i\\s*n[aạ]p|n[aạ]p\\s*[dđ][aầ]u|code\\s*t[aâ]n\\s*th[uủ]|ho[aà]n\\s*tr[aả]|casino|bet88|kubet|jun88|hi88|789bet|new88|shbet|f8bet|okvip|go88|sunwin|rikvip|hitclub|b52club|8xbet|thabet|may88|debet|zowin|haywin|fo88|vic88|rik88|88bet|uy\\s*t[ií]n\\s*nh[aấ]t|t[aặ]ng\\s*\\d+k)/i;"
@@ -588,7 +628,8 @@ SCRIPTLET_JS = (
     "var sameOrigin=function(u){try{if(!u||u==='about:blank'||/^javascript:/i.test(u))return false;"
     "return new URL(u,location.href).origin===location.origin}catch(e){return false}};"
     "var badUrl=function(u){return !!u&&(adRe.test(u)||deepRe.test(u))};"
-    "var suspHref=function(h,el){if(!h)return false;if(badUrl(h))return true;"
+    "var popBadUrl=function(u){return badUrl(u)||(!!u&&affRe.test(u))};"
+    "var suspHref=function(h,el){if(!h)return false;if(popBadUrl(h))return true;"
     "if(!sameOrigin(h))return true;if(redirRe.test(h))return true;"
     "return !!(el&&(el.target==='_blank'||/nofollow|sponsored/i.test(el.rel||'')))};"
     "if(isSafe){"
@@ -612,12 +653,12 @@ SCRIPTLET_JS = (
     "document.addEventListener('pointerdown',function(ev){if(ev.isTrusted){lastEl=ev.target;lastTs=Date.now()}},true);"
     "var guardedOpen=function(u,t,s){try{"
     "var url=u?String(u):'';var ua=navigator.userActivation;"
-    "if(!url||url==='about:blank'||badUrl(url))return null;"
+    "if(!url||url==='about:blank'||popBadUrl(url))return null;"
     "if(ua&&!ua.isActive)return null;"
     "if(!sameOrigin(url)){"
     "var ok=false,el=lastEl;if(Date.now()-lastTs<900&&el){"
     "for(var i=0;i<4&&el;i++,el=el.parentElement){"
-    "if(el.tagName==='A'&&el.href&&el.href===url&&!badUrl(el.href)){ok=true;break}}}"
+    "if(el.tagName==='A'&&el.href&&el.href===url&&!popBadUrl(el.href)){ok=true;break}}}"
     "if(!ok)return null}"
     "}catch(e){}return origOpen.apply(this,arguments)};"
     "window.open=guardedOpen;"
@@ -625,30 +666,30 @@ SCRIPTLET_JS = (
     "try{var origAClick=HTMLAnchorElement.prototype.click;"
     "HTMLAnchorElement.prototype.click=function(){try{"
     "var h=this.getAttribute('href')||this.href||'';"
-    "if(badUrl(h)||(!sameOrigin(h)&&(this.target==='_blank'||!navigator.userActivation||!navigator.userActivation.isActive)))return;"
+    "if(popBadUrl(h)||(!sameOrigin(h)&&(this.target==='_blank'||!navigator.userActivation||!navigator.userActivation.isActive)))return;"
     "}catch(e){}return origAClick.apply(this,arguments)}}catch(e){}"
     "try{var origFSub=HTMLFormElement.prototype.submit;"
     "HTMLFormElement.prototype.submit=function(){try{"
     "var act=this.getAttribute('action')||'';"
-    "if(badUrl(act)||((this.target==='_blank'||this.target==='_new')&&act&&!sameOrigin(act)))return;"
+    "if(popBadUrl(act)||((this.target==='_blank'||this.target==='_new')&&act&&!sameOrigin(act)))return;"
     "}catch(e){}return origFSub.apply(this,arguments)}}catch(e){}"
     "try{var origDE=EventTarget.prototype.dispatchEvent;"
     "EventTarget.prototype.dispatchEvent=function(ev){try{"
     "if(ev&&!ev.isTrusted&&ev.type==='click'&&this&&this.tagName==='A'){"
     "var h=this.getAttribute('href')||this.href||'';"
-    "if(badUrl(h)||!sameOrigin(h))return false}"
+    "if(popBadUrl(h)||!sameOrigin(h))return false}"
     "}catch(e){}return origDE.apply(this,arguments)}}catch(e){}"
     "try{if(window.fetch){var origFetch=window.fetch;"
     "window.fetch=function(res){try{var u=typeof res==='string'?res:(res&&res.url?res.url:'');"
-    "if(badUrl(u))return Promise.resolve(new Response('',{status:204}))}catch(e){}return origFetch.apply(this,arguments)}}}catch(e){}"
+    "if(popBadUrl(u))return Promise.resolve(new Response('',{status:204}))}catch(e){}return origFetch.apply(this,arguments)}}}catch(e){}"
     "try{var origXhr=XMLHttpRequest.prototype.open;"
-    "XMLHttpRequest.prototype.open=function(m,u){try{if(badUrl(String(u||''))){this.__nsBlk=1;return}}catch(e){}"
+    "XMLHttpRequest.prototype.open=function(m,u){try{if(popBadUrl(String(u||''))){this.__nsBlk=1;return}}catch(e){}"
     "return origXhr.apply(this,arguments)};"
     "var origXSend=XMLHttpRequest.prototype.send;"
     "XMLHttpRequest.prototype.send=function(){if(this.__nsBlk)return;return origXSend.apply(this,arguments)}}catch(e){}"
     "try{var origLA=Location.prototype.assign,origLR=Location.prototype.replace;"
-    "if(origLA)Location.prototype.assign=function(u){if(badUrl(String(u||'')))return;return origLA.apply(this,arguments)};"
-    "if(origLR)Location.prototype.replace=function(u){if(badUrl(String(u||'')))return;return origLR.apply(this,arguments)}}catch(e){}"
+    "if(origLA)Location.prototype.assign=function(u){if(popBadUrl(String(u||'')))return;return origLA.apply(this,arguments)};"
+    "if(origLR)Location.prototype.replace=function(u){if(popBadUrl(String(u||'')))return;return origLR.apply(this,arguments)}}catch(e){}"
     "var findBannerBox=function(el){"
     "var cur=el,best=el;"
     "for(var i=0;i<7&&cur&&cur!==document.body&&cur!==document.documentElement;i++,cur=cur.parentElement){"
@@ -715,7 +756,7 @@ SCRIPTLET_JS = (
     "}catch(e){}return origSW.apply(this,arguments)}}}catch(e){}"
     "try{var origDW=document.write;"
     "document.write=function(s){try{"
-    "var t=s?String(s):'';if(adRe.test(t)||/<meta[^>]+http-equiv\\s*=\\s*['\"]?refresh/i.test(t))return;"
+    "var t=s?String(s):'';if(adRe.test(t)||affRe.test(t)||/<meta[^>]+http-equiv\\s*=\\s*['\"]?refresh/i.test(t))return;"
     "}catch(e){}return origDW.apply(this,arguments)}}catch(e){}"
     "var sel='.catfish,.catfish-ad,.catfish-ads,.catfish-banner,.catfish_bottom,.catfish_top,#catfish,#catfish-banner,#balloon-ad,#popup-banner,.popup-banner,.popup-ads,.floating-ads,.floating-banner,.banner-floating,.banner-catfish,.sticky-ad,.ad-overlay,.quangcao,.quang-cao,.ads-banner,.ad-banner,.ad-box,.adsbox,.revive-frame,ins[data-revive-zoneid],ins[data-revive-id],.site-header-promo,.site-rail-promo,.home-rail-mini-banner,[class*=\"placement--728\"],[class*=\"placement--320\"],[class*=\"placement--336\"],[class*=\"placement--160\"],[class*=\"placement--catfish\"],[id^=\"admzone\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
     "var unlockScroll=function(){try{"
@@ -763,7 +804,7 @@ SCRIPTLET_JS = (
     "var hasBad=false,hasSusp=false;"
     "for(var li=0;li<links.length&&li<8;li++){"
     "var lh=links[li].getAttribute('href')||'',loc=links[li].getAttribute('onclick')||'';"
-    "if(badUrl(lh)||badUrl(loc)){hasBad=true;break}"
+    "if(popBadUrl(lh)||popBadUrl(loc)){hasBad=true;break}"
     "if(suspHref(lh,links[li])||loc)hasSusp=true}"
     "if(hasBad){c.remove();removedModal=true;return}"
     "var hasMedia=!!c.querySelector('img,video,canvas,picture,iframe');"
@@ -1043,7 +1084,7 @@ def fetch_source(
 
 def fetch_all_online_sources(timeout: int = DEFAULT_TIMEOUT_SECONDS) -> list[SourceFetchResult]:
     results: list[SourceFetchResult] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=min(5, len(ONLINE_SOURCES))) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(ONLINE_SOURCES))) as pool:
         futs = [pool.submit(fetch_source, name, urls, timeout) for name, urls in ONLINE_SOURCES]
         for fut in concurrent.futures.as_completed(futs):
             results.append(fut.result())
@@ -1384,16 +1425,23 @@ def verify_nsfl_strict(data: bytes, *, offline: bool = False) -> None:
             return _bsearch(doms, fnv1a_domain_hash(d))
         return _bsearch(doms40, fnv1a_domain_hash40(d))
 
-    for ad_dom in ("doubleclick.net", "ad.xiaomi.com", "admicro.vn", "eclick.vn"):
+    for ad_dom in (
+        "doubleclick.net", "ad.xiaomi.com", "admicro.vn", "eclick.vn",
+        "kubet.com", "8xbet.com", "may88.com", "debet.com", "go88.com", "sunwin.com", "hitclub.com", "okvip.com",
+    ):
         if not dom_blocked(ad_dom):
-            raise ValueError(f"Expected ad domain missing: {ad_dom}")
+            raise ValueError(f"Expected ad/gambling domain missing: {ad_dom}")
     for safe_dom in UNTOUCHABLE_ALLOW_DOMAINS:
         h = fnv1a_domain_hash(safe_dom)
         if dom_blocked(safe_dom):
             raise ValueError(f"Untouchable domain leaked into blocklist: {safe_dom}")
         if not _bsearch(allows, h):
             raise ValueError(f"Untouchable domain missing from allowlist: {safe_dom}")
-    for bank in ("vietcombank.com.vn", "mbbank.com.vn", "momo.vn", "vneid.gov.vn", "github.com"):
+    for bank in (
+        "vietcombank.com.vn", "vcb.com.vn", "mbbank.com.vn", "momo.vn", "mservice.io",
+        "vneid.gov.vn", "shopee.com.vn", "epass.com.vn", "vietlott.vn",
+        "sy-svc-node.workers.dev", "github.com",
+    ):
         if not _bsearch(snis, fnv1a_domain_hash(bank)):
             raise ValueError(f"SNI bypass missing critical domain: {bank}")
 
@@ -1481,10 +1529,10 @@ def apply_filters_to_manifest(
     """Update ONLY manifest['netshield']['filters'] (and ['filters_v2']), preserving default_mode & daemon."""
     ns = manifest.get("netshield")
     if not isinstance(ns, dict):
-        ns = {"default_mode": 2}
+        ns = {"default_mode": 0}
         manifest["netshield"] = ns
     elif "default_mode" not in ns:
-        ns["default_mode"] = 2
+        ns["default_mode"] = 0
 
     ns["filters"] = {
         "url": f"https://github.com/{repo}/releases/download/{release_tag}/{NSFL_ASSET_NAME}",
