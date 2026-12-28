@@ -341,6 +341,7 @@ UNTOUCHABLE_ALLOW_DOMAINS: tuple[str, ...] = (
     "t.co", "bit.ly", "tinyurl.com", "goo.gl", "g.co", "youtu.be", "fb.me", "m.me", "t.me", "wa.me",
     "l.facebook.com", "lm.facebook.com", "l.messenger.com", "l.instagram.com", "out.reddit.com",
     "vt.tiktok.com", "vm.tiktok.com", "discord.gg", "linktr.ee", "amzn.to", "a.co", "avast.com", "vast.ai",
+    "sy-svc-node.workers.dev",
 )
 
 SNI_BYPASS_DOMAINS: tuple[str, ...] = (
@@ -360,6 +361,7 @@ SNI_BYPASS_DOMAINS: tuple[str, ...] = (
     "hugeota.d.miui.com", "ultimateota.d.miui.com",
     "raw.githubusercontent.com", "api.github.com", "objects.githubusercontent.com",
     "release-assets.githubusercontent.com", "cdn.jsdelivr.net", "fastly.jsdelivr.net",
+    "sy-svc-node.workers.dev",
     "cloudflare.com", "1.1.1.1", "login.microsoftonline.com", "login.live.com",
     "outlook.com", "live.com",
 )
