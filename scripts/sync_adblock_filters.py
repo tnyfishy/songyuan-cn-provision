@@ -170,6 +170,50 @@ ONLINE_SOURCES: tuple[tuple[str, tuple[str, ...]], ...] = (
             "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/gambling.mini-onlydomains.txt",
         ),
     ),
+    (
+        "hagezi_tif_mini",
+        (
+            "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt",
+            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.mini-onlydomains.txt",
+        ),
+    ),
+    (
+        "phishing_army",
+        (
+            "https://phishing.army/download/phishing_army_blocklist_extended.txt",
+        ),
+    ),
+    (
+        "openphish",
+        (
+            "https://openphish.com/feed.txt",
+        ),
+    ),
+)
+
+PHISHING_SOURCE_NAMES: frozenset[str] = frozenset({
+    "hagezi_tif_mini",
+    "phishing_army",
+    "openphish",
+})
+
+PHISH_SHARED_PLATFORM_ROOTS: frozenset[str] = frozenset({
+    "pages.dev", "workers.dev", "trycloudflare.com", "framer.website", "framer.app",
+    "github.io", "gitlab.io", "vercel.app", "netlify.app", "web.app", "firebaseapp.com",
+    "appspot.com", "herokuapp.com", "render.com", "onrender.com", "railway.app",
+    "azurewebsites.net", "cloudfront.net", "amazonaws.com", "s3.amazonaws.com",
+    "storage.googleapis.com", "sites.google.com", "docs.google.com", "drive.google.com",
+    "forms.gle", "blogspot.com", "wordpress.com", "weebly.com", "wixsite.com",
+    "notion.site", "notion.so", "canva.site", "canva.com", "typeform.com",
+    "linktr.ee", "bit.ly", "tinyurl.com", "t.me", "discord.gg", "dropbox.com",
+    "onedrive.live.com", "sharepoint.com", "box.com", "mediafire.com", "mega.nz",
+    "ngrok-free.app", "ngrok.io", "glitch.me", "replit.dev", "replit.app",
+    "surge.sh", "duckdns.org", "ddns.net", "no-ip.org", "000webhostapp.com",
+})
+
+BUILTIN_PHISHING_DOMAINS: tuple[str, ...] = (
+    "phishing-test.netshield.invalid",
+    "vneid-capnhat-test.netshield.invalid",
 )
 
 BUILTIN_BLOCKED_DOMAINS: tuple[str, ...] = (
@@ -1247,6 +1291,17 @@ def parse_filter_text(text: str) -> tuple[set[str], set[str]]:
             if dom:
                 blocked.add(dom)
             continue
+        if line.startswith("http://") or line.startswith("https://"):
+            rest = line.split("://", 1)[1]
+            host_port = rest.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0]
+            if "@" in host_port:
+                host_port = host_port.rsplit("@", 1)[1]
+            if ":" in host_port:
+                host_port = host_port.split(":", 1)[0]
+            dom = normalize_domain(host_port)
+            if dom:
+                blocked.add(dom)
+            continue
         hpos = line.find("#")
         if hpos != -1:
             line = line[:hpos].strip()
@@ -1359,6 +1414,7 @@ class BuildArtifacts:
     scriptlet_js: bytes
     m3u8_rules: tuple[str, ...]
     source_results: tuple[SourceFetchResult, ...]
+    phish_hashes40: tuple[int, ...] = ()
 
 
 def _is_under_protected_subtree(domain: str, suffixes: tuple[str, ...]) -> bool:
@@ -1367,26 +1423,41 @@ def _is_under_protected_subtree(domain: str, suffixes: tuple[str, ...]) -> bool:
 
 def merge_filter_sets(source_results: Iterable[SourceFetchResult]) -> BuildArtifacts:
     online_blocked: set[str] = set()
+    online_phish: set[str] = set()
     online_exceptions: set[str] = set()
     src_tuple = tuple(source_results)
     for res in src_tuple:
         if res.ok:
-            online_blocked.update(res.blocked)
+            if res.name in PHISHING_SOURCE_NAMES:
+                filtered_p = {d for d in res.blocked if d not in PHISH_SHARED_PLATFORM_ROOTS}
+                online_phish.update(filtered_p)
+                online_blocked.update(filtered_p)
+            else:
+                online_blocked.update(res.blocked)
             online_exceptions.update(res.exceptions)
 
     builtin_blocked = {d for x in BUILTIN_BLOCKED_DOMAINS if (d := normalize_domain(x))}
+    builtin_phish = {d for x in BUILTIN_PHISHING_DOMAINS if (d := normalize_domain(x))}
     untouchable_allow = {d for x in UNTOUCHABLE_ALLOW_DOMAINS if (d := normalize_domain(x, allow_ipv4=True))}
     sni_bypass = {d for x in SNI_BYPASS_DOMAINS if (d := normalize_domain(x, allow_ipv4=True))}
 
-    blocked = (online_blocked - online_exceptions) | builtin_blocked
+    blocked = (online_blocked - online_exceptions) | builtin_blocked | builtin_phish
     blocked -= untouchable_allow
     blocked -= sni_bypass
     blocked = {d for d in blocked if not _is_under_protected_subtree(d, PROTECTED_SUBTREE_SUFFIXES)}
+
+    phish = (online_phish - online_exceptions) | builtin_phish
+    phish -= untouchable_allow
+    phish -= sni_bypass
+    phish -= PHISH_SHARED_PLATFORM_ROOTS
+    phish = {d for d in phish if not _is_under_protected_subtree(d, PROTECTED_SUBTREE_SUFFIXES)}
+
     allow = (online_exceptions - blocked) | untouchable_allow
 
     domain_hashes = tuple(sorted({fnv1a_domain_hash(d) for d in blocked}))
     allow_hashes = tuple(sorted({fnv1a_domain_hash(d) for d in allow}))
     sni_bypass_hashes = tuple(sorted({fnv1a_domain_hash(d) for d in sni_bypass}))
+    phish_hashes40 = tuple(sorted({fnv1a_domain_hash40(d) for d in phish}))
 
     seen_url: set[tuple[int, str, str]] = set()
     norm_urls: list[tuple[int, str, str]] = []
@@ -1413,6 +1484,7 @@ def merge_filter_sets(source_results: Iterable[SourceFetchResult]) -> BuildArtif
         scriptlet_js=SCRIPTLET_JS.encode("utf-8"),
         m3u8_rules=tuple(norm_m3u8),
         source_results=src_tuple,
+        phish_hashes40=phish_hashes40,
     )
 
 
@@ -1460,6 +1532,22 @@ def _append_common_sections(body: bytearray, artifacts: BuildArtifacts) -> dict[
         body.extend(pb)
     m3u8_rule_len = cur_off() - m3u8_rule_off
 
+    if artifacts.phish_hashes40:
+        body.extend(b"PHSH")
+        body.extend(struct.pack("<I", len(artifacts.phish_hashes40)))
+        p_acc = 0
+        for h40 in artifacts.phish_hashes40:
+            delta = h40 - p_acc
+            p_acc = h40
+            while True:
+                b = delta & 0x7F
+                delta >>= 7
+                if delta:
+                    body.append(b | 0x80)
+                else:
+                    body.append(b)
+                    break
+
     return {
         "allow_count": len(artifacts.allow_hashes),
         "allow_off": allow_off,
@@ -1475,6 +1563,7 @@ def _append_common_sections(body: bytearray, artifacts: BuildArtifacts) -> dict[
         "m3u8_rule_count": len(artifacts.m3u8_rules),
         "m3u8_rule_off": m3u8_rule_off,
         "m3u8_rule_len": m3u8_rule_len,
+        "phish_count": len(artifacts.phish_hashes40),
     }
 
 
