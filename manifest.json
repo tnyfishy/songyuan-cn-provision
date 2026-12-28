@@ -386,8 +386,8 @@
     "default_mode": 0,
     "daemon": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/net_shield_arm64",
-      "sha256": "b42a309c4eb633ffec18c84eb62e316dc8bae1b90177e2409d293efd7f4aa4a4",
-      "size": 981448
+      "sha256": "1f149d276fe65ae4e0fa4964c33595575a943b54b57d61c8b4c2640b6304c898",
+      "size": 984016
     },
     "filters": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters.nsfl",
