@@ -338,6 +338,9 @@ UNTOUCHABLE_ALLOW_DOMAINS: tuple[str, ...] = (
     "dns.adguard-dns.com", "time.cloudflare.com",
     "apple.com", "icloud.com", "microsoft.com", "live.com", "outlook.com",
     "login.microsoftonline.com", "login.live.com",
+    "t.co", "bit.ly", "tinyurl.com", "goo.gl", "g.co", "youtu.be", "fb.me", "m.me", "t.me", "wa.me",
+    "l.facebook.com", "lm.facebook.com", "l.messenger.com", "l.instagram.com", "out.reddit.com",
+    "vt.tiktok.com", "vm.tiktok.com", "discord.gg", "linktr.ee", "amzn.to", "a.co", "avast.com", "vast.ai",
 )
 
 SNI_BYPASS_DOMAINS: tuple[str, ...] = (
@@ -775,7 +778,7 @@ SCRIPTLET_JS = (
 M3U8_AD_PATTERNS: tuple[str, ...] = (
     "adsegment", "ad_segment", "ad-segment", "ad_break", "adbreak", "ad-break",
     "stitched-ad", "/ads/", "doubleclick", "googlesyndication", "dai.google.com",
-    "vast", "vmap", "preroll", "midroll", "postroll",
+    "/vast/", "/vast.xml", "vast_", "/vmap/", "/vmap.xml", "vmap_", "preroll", "midroll", "postroll",
     "quangcao", "nhacai", "keonhacai",
     "bet88", "kubet", "jun88", "hi88", "fb88", "w88.", "/w88/",
     "789bet", "new88", "shbet", "mb66", "f8bet", "okvip", "ae888", "sv388",
