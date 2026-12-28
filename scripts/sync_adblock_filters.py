@@ -348,7 +348,66 @@ PROTECTED_SUBTREE_SUFFIXES: tuple[str, ...] = (
     "epass.com.vn", "vneid.vn", "dichvucong.vn", "baohiemxahoi.vn",
     "shopee.com.vn", "tiki.com.vn", "lazada.com.vn", "sendo.com.vn",
     "grabtaxi.com", "grab.vn", "be.xyz", "shopeefood.vn", "foody.vn",
-    "vietlott.vn", "sy-svc-node.workers.dev",
+    "vietlott.vn", "sy-svc-node.workers.dev", "fishyrom.com",
+    "vietcombank.com", "bidv.com", "vietinbank.com.vn", "agribank.com", "mb.com.vn",
+    "seabank.com", "lpbank.vn", "hdsaison.com.vn", "mcredit.com.vn",
+    "shinhanfinance.com.vn", "mafc.com.vn", "f88.vn",
+    "baoviet.com.vn", "pvi.com.vn", "prudential.com.vn", "manulife.com.vn",
+    "aia.com.vn", "dai-ichi-life.com.vn", "generali.vn", "sunlife.com.vn",
+    "fwd.com.vn", "chubb.com", "pti.com.vn", "mic.vn", "bic.vn",
+    "meinvoice.vn", "misa.vn", "amis.vn", "kiotviet.vn", "sapo.vn",
+    "haravan.com", "pancake.vn", "nhanh.vn", "base.vn", "fast.com.vn",
+    "bkav.com.vn", "ehoadon.vn", "sinvoice.viettel.vn", "vnpt-invoice.com.vn",
+    "fireant.vn", "simplize.vn", "wichart.vn", "sjc.com.vn", "pnj.com.vn",
+    "doji.vn", "btmc.vn", "vinfastauto.com", "vingroup.net", "vinhomes.vn",
+    "vinmec.com", "vinpearl.com", "vinid.net", "onehousing.vn",
+    "batdongsan.com.vn", "chotot.com", "bonbanh.com",
+    "topcv.vn", "vietnamworks.com", "itviec.com", "careerviet.vn", "jobsgo.vn",
+    "medlatec.vn", "medpro.vn", "bookingcare.vn", "youmed.vn",
+    "tamanhhospital.vn", "benhvien108.vn", "choray.vn", "nhidong.org.vn",
+    "nhathuocankhang.com", "tiemchunglongchau.com.vn", "vnvc.vn",
+    "hoanghamobile.com", "didongviet.vn", "phongvu.vn", "gearvn.com",
+    "hacom.vn", "anphatpc.com.vn", "nguyenkim.com", "mediamart.vn", "pico.vn",
+    "concung.com", "kidsplaza.vn", "bibomart.com.vn", "guardian.com.vn",
+    "watsons.vn", "coolmate.me", "canifa.com", "uniqlo.com", "decathlon.vn",
+    "aeon.com.vn", "winmart.vn", "coopmart.vn", "lotte.vn", "mmvietnam.com",
+    "kingfoodmart.com", "highlandscoffee.com.vn", "phuclong.com.vn",
+    "thecoffeehouse.com", "katinat.vn", "golden-gate.com.vn", "pizzahut.vn",
+    "dominos.vn", "kfcvietnam.com.vn", "lotteria.vn", "jollibee.com.vn",
+    "starbucks.vn", "ticketbox.vn", "bhdstar.vn", "cinestar.com.vn",
+    "betacinemas.vn", "fshare.vn",
+    "google.com.vn", "grok.com", "x.ai", "deepseek.com", "mistral.ai",
+    "huggingface.co", "poe.com", "cursor.com", "vercel.com", "netlify.com",
+    "railway.app", "render.com", "supabase.com", "digitalocean.com",
+    "linode.com", "vultr.com", "hetzner.com", "ovh.com", "namecheap.com",
+    "godaddy.com", "porkbun.com", "pavietnam.vn", "matbao.net", "tenten.vn",
+    "inet.vn", "azdigi.com", "vietnix.vn", "npmjs.com", "pypi.org",
+    "maven.org", "mvnrepository.com", "gradle.org", "docker.com", "docker.io",
+    "ghcr.io", "rust-lang.org", "crates.io", "go.dev", "python.org",
+    "nodejs.org", "mozilla.org", "w3.org", "medium.com", "substack.com",
+    "dev.to", "leetcode.com", "hackerrank.com", "codeforces.com",
+    "coursera.org", "udemy.com", "edx.org", "duolingo.com", "khanacademy.org",
+    "quizlet.com", "trello.com", "asana.com", "linear.app", "atlassian.com",
+    "atlassian.net", "miro.com", "airtable.com", "clickup.com", "monday.com",
+    "larksuite.com", "feishu.cn", "dingtalk.com", "wechat.com", "weixin.qq.com",
+    "line.me", "kakao.com", "webex.com", "calendly.com", "mega.nz",
+    "mediafire.com", "box.com", "pcloud.com", "wetransfer.com", "unsplash.com",
+    "pexels.com", "adobe.com", "behance.net", "dribbble.com", "pinterest.com",
+    "steampowered.com", "steamcommunity.com", "steamstatic.com", "epicgames.com",
+    "riotgames.com", "leagueoflegends.com", "valorant.com", "garena.vn",
+    "garena.com", "vnggames.com", "zingmp3.vn", "nhaccuatui.com",
+    "soundcloud.com", "tidal.com", "deezer.com", "twitch.tv", "vimeo.com",
+    "bilibili.com", "xbox.com", "playstation.com", "nintendo.com", "ea.com",
+    "ubisoft.com", "blizzard.com", "battle.net", "hoyoverse.com", "mihoyo.com",
+    "roblox.com", "minecraft.net", "supercell.com", "amazon.com", "ebay.com",
+    "aliexpress.com", "temu.com", "shein.com", "etsy.com", "ikea.com",
+    "nike.com", "adidas.com", "adidas.com.vn", "samsung.com", "sony.com",
+    "lg.com", "asus.com", "dell.com", "hp.com", "lenovo.com", "acer.com",
+    "msi.com", "gigabyte.com", "nvidia.com", "amd.com", "intel.com",
+    "qualcomm.com", "oppo.com", "vivo.com", "realme.com", "oneplus.com",
+    "huawei.com", "honor.com", "shopify.com", "wordpress.org", "wordpress.com",
+    "webflow.com", "adyen.com", "checkout.com", "squareup.com", "klarna.com",
+    "revolut.com",
 )
 
 UNTOUCHABLE_ALLOW_DOMAINS: tuple[str, ...] = (
@@ -365,6 +424,14 @@ UNTOUCHABLE_ALLOW_DOMAINS: tuple[str, ...] = (
     "vnexpress.net", "tuoitre.vn", "thanhnien.vn", "dantri.com.vn", "vietnamnet.vn",
     "baomoi.com", "tinhte.vn", "voz.vn", "genk.vn", "kenh14.vn",
     "cafef.vn", "cafebiz.vn", "viblo.asia", "spiderum.com", "24h.com.vn",
+    "laodong.vn", "tienphong.vn", "sggp.org.vn", "nld.com.vn", "soha.vn",
+    "vtv.vn", "vov.vn", "baochinhphu.vn", "vneconomy.vn", "znews.vn",
+    "zingnews.vn", "bongdaplus.vn", "thethao247.vn", "gamek.vn", "eva.vn",
+    "afamily.vn", "suckhoedoisong.vn", "plo.vn", "phunuonline.com.vn",
+    "nguoiduatin.vn", "vietstock.vn", "tinnhanhchungkhoan.vn",
+    "thesaigontimes.vn", "techrum.vn", "stackoverflow.com", "quora.com",
+    "bbc.com", "reuters.com", "theverge.com", "techcrunch.com",
+    "gsmarena.com", "xda-developers.com", "notebookcheck.net",
     "google.com", "www.google.com", "accounts.google.com", "mail.google.com",
     "drive.google.com", "docs.google.com", "maps.google.com", "photos.google.com",
     "gemini.google.com", "translate.google.com", "googleapis.com", "www.googleapis.com",
@@ -646,7 +713,7 @@ SCRIPTLET_JS = (
     "}else if(wasMuted!==null&&v){v.muted=wasMuted;wasMuted=null}"
     "}catch(e){}};"
     "setInterval(ytTick,350)}"
-    "var SAFE_HOSTS=/(^|\\.)(gov\\.vn|edu\\.vn|gov|edu|vietcombank\\.com\\.vn|vcb\\.com\\.vn|techcombank\\.com(\\.vn)?|mbbank\\.com(\\.vn)?|bidv\\.com\\.vn|vietinbank\\.vn|acb\\.com(\\.vn)?|acb\\.vn|tpb\\.vn|tpbank\\.vn|vpbank\\.com(\\.vn)?|sacombank\\.com(\\.vn)?|vib\\.com(\\.vn)?|hdbank\\.com(\\.vn)?|shb\\.com(\\.vn)?|msb\\.com(\\.vn)?|ocb\\.com(\\.vn)?|agribank\\.com\\.vn|eximbank\\.com\\.vn|seabank\\.com\\.vn|lpbank\\.com\\.vn|abbank\\.vn|namabank\\.com\\.vn|bacabank\\.com\\.vn|kienlongbank\\.com|bvbank\\.net\\.vn|ncb-bank\\.vn|pvcombank\\.com\\.vn|scb\\.com\\.vn|shinhan\\.com\\.vn|hsbc\\.com\\.vn|standardchartered\\.com\\.vn|uob\\.com\\.vn|woori\\.com\\.vn|cake\\.vn|timo\\.vn|tnex\\.com\\.vn|liobank\\.vn|vikki\\.vn|momo\\.vn|mservice\\.com\\.vn|mservice\\.io|zalopay\\.vn|zalopay\\.com\\.vn|vnpay\\.vn|vnpay\\.com\\.vn|vnpayment\\.vn|shopeepay\\.vn|viettelmoney\\.vn|viettelpay\\.vn|vnptpay\\.vn|napas\\.com\\.vn|napas\\.vn|onepay\\.vn|payoo\\.vn|payoo\\.com\\.vn|alepay\\.vn|nganluong\\.vn|paypal\\.com|stripe\\.com|ssi\\.com\\.vn|vndirect\\.com\\.vn|tcbs\\.com\\.vn|vps\\.com\\.vn|hsc\\.com\\.vn|mbs\\.com\\.vn|vcbs\\.com\\.vn|fpts\\.com\\.vn|dnse\\.com\\.vn|binance\\.com|okx\\.com|bybit\\.com|coinbase\\.com|evn\\.com\\.vn|evnhanoi\\.vn|evnhcmc\\.vn|epass-vdtc\\.com\\.vn|epass\\.com\\.vn|vetc\\.com\\.vn|vneid\\.vn|dichvucong\\.vn|baohiemxahoi\\.vn|vietlott\\.vn|sy-svc-node\\.workers\\.dev|viettel\\.vn|vietteltelecom\\.vn|vnpt\\.com\\.vn|mobifone\\.vn|fpt\\.vn|vietnamairlines\\.com|vietjetair\\.com|bambooairways\\.com|dsvn\\.vn|vexere\\.com|ghn\\.vn|ghtk\\.vn|giaohangtietkiem\\.vn|viettelpost\\.com\\.vn|vnpost\\.com\\.vn|vnpost\\.vn|jtexpress\\.vn|shopee\\.vn|shopee\\.com\\.vn|shopeefood\\.vn|foody\\.vn|lazada\\.vn|lazada\\.com\\.vn|tiki\\.vn|tiki\\.com\\.vn|sendo\\.vn|sendo\\.com\\.vn|thegioididong\\.com|dienmayxanh\\.com|bachhoaxanh\\.com|fptshop\\.com\\.vn|cellphones\\.com\\.vn|hasaki\\.vn|nhathuoclongchau\\.com\\.vn|pharmacity\\.vn|grab\\.com|grab\\.vn|grabtaxi\\.com|be\\.com\\.vn|be\\.xyz|xanhsm\\.com|traveloka\\.com|agoda\\.com|booking\\.com|airbnb\\.com|klook\\.com|cgv\\.vn|lottecinemavn\\.com|galaxycine\\.vn|google\\.com|youtube\\.com|youtu\\.be|facebook\\.com|messenger\\.com|instagram\\.com|threads\\.net|tiktok\\.com|x\\.com|twitter\\.com|reddit\\.com|linkedin\\.com|zalo\\.me|zaloapp\\.com|telegram\\.org|t\\.me|whatsapp\\.com|discord\\.com|slack\\.com|zoom\\.us|github\\.com|gitlab\\.com|stackoverflow\\.com|microsoft\\.com|live\\.com|outlook\\.com|office\\.com|apple\\.com|icloud\\.com|xiaomi\\.com|mi\\.com|openai\\.com|chatgpt\\.com|claude\\.ai|anthropic\\.com|perplexity\\.ai|notion\\.so|figma\\.com|canva\\.com|dropbox\\.com|wikipedia\\.org|spotify\\.com|netflix\\.com|fptplay\\.vn|vieon\\.vn|tv360\\.vn|vtvgo\\.vn|vnexpress\\.net|tuoitre\\.vn|thanhnien\\.vn|dantri\\.com\\.vn|vietnamnet\\.vn|baomoi\\.com|tinhte\\.vn|voz\\.vn|genk\\.vn|kenh14\\.vn|cafef\\.vn|cafebiz\\.vn|viblo\\.asia|spiderum\\.com|localhost|127\\.0\\.0\\.1)$/i;"
+    "var SAFE_HOSTS=/(^|\\.)(gov\\.vn|edu\\.vn|gov|edu|vietcombank\\.com(\\.vn)?|vcb\\.com\\.vn|techcombank\\.com(\\.vn)?|mbbank\\.com(\\.vn)?|mb\\.com\\.vn|bidv\\.com(\\.vn)?|vietinbank\\.(vn|com\\.vn)|acb\\.com(\\.vn)?|acb\\.vn|tpb\\.vn|tpbank\\.vn|vpbank\\.com(\\.vn)?|sacombank\\.com(\\.vn)?|vib\\.com(\\.vn)?|hdbank\\.com(\\.vn)?|shb\\.com(\\.vn)?|msb\\.com(\\.vn)?|ocb\\.com(\\.vn)?|agribank\\.com(\\.vn)?|eximbank\\.com\\.vn|seabank\\.com(\\.vn)?|lpbank\\.(vn|com\\.vn)|abbank\\.vn|namabank\\.com\\.vn|bacabank\\.com\\.vn|kienlongbank\\.com|bvbank\\.net\\.vn|ncb-bank\\.vn|pvcombank\\.com\\.vn|scb\\.com\\.vn|shinhan\\.com\\.vn|hsbc\\.com\\.vn|standardchartered\\.com\\.vn|uob\\.com\\.vn|woori\\.com\\.vn|cake\\.vn|timo\\.vn|tnex\\.com\\.vn|liobank\\.vn|vikki\\.vn|momo\\.vn|mservice\\.com\\.vn|mservice\\.io|zalopay\\.vn|zalopay\\.com\\.vn|vnpay\\.vn|vnpay\\.com\\.vn|vnpayment\\.vn|shopeepay\\.vn|viettelmoney\\.vn|viettelpay\\.vn|vnptpay\\.vn|napas\\.com\\.vn|napas\\.vn|onepay\\.vn|payoo\\.vn|payoo\\.com\\.vn|alepay\\.vn|nganluong\\.vn|paypal\\.com|stripe\\.com|ssi\\.com\\.vn|vndirect\\.com\\.vn|tcbs\\.com\\.vn|vps\\.com\\.vn|hsc\\.com\\.vn|mbs\\.com\\.vn|vcbs\\.com\\.vn|fpts\\.com\\.vn|dnse\\.com\\.vn|fireant\\.vn|simplize\\.vn|vietstock\\.vn|binance\\.com|okx\\.com|bybit\\.com|coinbase\\.com|evn\\.com\\.vn|evnhanoi\\.vn|evnhcmc\\.vn|epass-vdtc\\.com\\.vn|epass\\.com\\.vn|vetc\\.com\\.vn|vneid\\.vn|dichvucong\\.vn|baohiemxahoi\\.vn|vietlott\\.vn|sy-svc-node\\.workers\\.dev|fishyrom\\.com|viettel\\.vn|vietteltelecom\\.vn|vnpt\\.com\\.vn|mobifone\\.vn|fpt\\.vn|meinvoice\\.vn|misa\\.vn|amis\\.vn|kiotviet\\.vn|sapo\\.vn|haravan\\.com|pancake\\.vn|nhanh\\.vn|base\\.vn|bkav\\.com\\.vn|ehoadon\\.vn|baoviet\\.com\\.vn|pvi\\.com\\.vn|prudential\\.com\\.vn|manulife\\.com\\.vn|aia\\.com\\.vn|generali\\.vn|sjc\\.com\\.vn|pnj\\.com\\.vn|doji\\.vn|vinfastauto\\.com|vingroup\\.net|vinhomes\\.vn|vinmec\\.com|vinpearl\\.com|batdongsan\\.com\\.vn|chotot\\.com|bonbanh\\.com|topcv\\.vn|vietnamworks\\.com|itviec\\.com|careerviet\\.vn|medlatec\\.vn|medpro\\.vn|bookingcare\\.vn|youmed\\.vn|tamanhhospital\\.vn|vnvc\\.vn|vietnamairlines\\.com|vietjetair\\.com|bambooairways\\.com|dsvn\\.vn|vexere\\.com|ghn\\.vn|ghtk\\.vn|giaohangtietkiem\\.vn|viettelpost\\.com\\.vn|vnpost\\.com\\.vn|vnpost\\.vn|jtexpress\\.vn|shopee\\.vn|shopee\\.com\\.vn|shopeefood\\.vn|foody\\.vn|lazada\\.vn|lazada\\.com\\.vn|tiki\\.vn|tiki\\.com\\.vn|sendo\\.vn|sendo\\.com\\.vn|thegioididong\\.com|dienmayxanh\\.com|bachhoaxanh\\.com|fptshop\\.com\\.vn|cellphones\\.com\\.vn|hoanghamobile\\.com|didongviet\\.vn|phongvu\\.vn|gearvn\\.com|hacom\\.vn|anphatpc\\.com\\.vn|nguyenkim\\.com|mediamart\\.vn|concung\\.com|kidsplaza\\.vn|winmart\\.vn|aeon\\.com\\.vn|coolmate\\.me|uniqlo\\.com|hasaki\\.vn|nhathuoclongchau\\.com\\.vn|nhathuocankhang\\.com|pharmacity\\.vn|grab\\.com|grab\\.vn|grabtaxi\\.com|be\\.com\\.vn|be\\.xyz|xanhsm\\.com|traveloka\\.com|agoda\\.com|booking\\.com|airbnb\\.com|klook\\.com|cgv\\.vn|lottecinemavn\\.com|galaxycine\\.vn|bhdstar\\.vn|betacinemas\\.vn|ticketbox\\.vn|google\\.com(\\.vn)?|youtube\\.com|youtu\\.be|facebook\\.com|messenger\\.com|instagram\\.com|threads\\.net|tiktok\\.com|x\\.com|twitter\\.com|reddit\\.com|quora\\.com|linkedin\\.com|zalo\\.me|zaloapp\\.com|telegram\\.org|t\\.me|whatsapp\\.com|discord\\.com|slack\\.com|zoom\\.us|larksuite\\.com|github\\.com|gitlab\\.com|stackoverflow\\.com|npmjs\\.com|pypi\\.org|mozilla\\.org|vercel\\.com|netlify\\.com|supabase\\.com|atlassian\\.(com|net)|trello\\.com|linear\\.app|microsoft\\.com|live\\.com|outlook\\.com|office\\.com|apple\\.com|icloud\\.com|xiaomi\\.com|mi\\.com|samsung\\.com|sony\\.com|asus\\.com|dell\\.com|hp\\.com|lenovo\\.com|nvidia\\.com|amd\\.com|intel\\.com|openai\\.com|chatgpt\\.com|claude\\.ai|anthropic\\.com|perplexity\\.ai|grok\\.com|x\\.ai|deepseek\\.com|mistral\\.ai|huggingface\\.co|cursor\\.com|notion\\.so|figma\\.com|canva\\.com|adobe\\.com|dropbox\\.com|mega\\.nz|wikipedia\\.org|coursera\\.org|udemy\\.com|duolingo\\.com|spotify\\.com|zingmp3\\.vn|nhaccuatui\\.com|soundcloud\\.com|netflix\\.com|twitch\\.tv|vimeo\\.com|bilibili\\.com|fptplay\\.vn|vieon\\.vn|tv360\\.vn|vtvgo\\.vn|steampowered\\.com|steamcommunity\\.com|epicgames\\.com|riotgames\\.com|garena\\.(vn|com)|roblox\\.com|amazon\\.com|ebay\\.com|aliexpress\\.com|vnexpress\\.net|tuoitre\\.vn|thanhnien\\.vn|dantri\\.com\\.vn|vietnamnet\\.vn|baomoi\\.com|laodong\\.vn|tienphong\\.vn|sggp\\.org\\.vn|nld\\.com\\.vn|soha\\.vn|vtv\\.vn|vov\\.vn|baochinhphu\\.vn|vneconomy\\.vn|znews\\.vn|zingnews\\.vn|bongdaplus\\.vn|thethao247\\.vn|tinhte\\.vn|voz\\.vn|genk\\.vn|gamek\\.vn|kenh14\\.vn|cafef\\.vn|cafebiz\\.vn|24h\\.com\\.vn|eva\\.vn|afamily\\.vn|suckhoedoisong\\.vn|plo\\.vn|viblo\\.asia|spiderum\\.com|techrum\\.vn|gsmarena\\.com|xda-developers\\.com|bbc\\.com|reuters\\.com|theverge\\.com|techcrunch\\.com|localhost|127\\.0\\.0\\.1)$/i;"
     "var isSafe=SAFE_HOSTS.test(host);"
     "var adPathRe=/(popads|popcash|exoclick|exosrv|realsrv|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav|acscdn|onclickalgo|kubet|8xbet|may88|789bet|okvip|hitclub|rikvip|b52club|1xbet|ae888|sv388|sbobet|bong88|loto188|sodo66|may-logo|may88-logo|debet-logo|8xbet-logo|c-asyncjs|c-asyncspc|c-cl\\.php|c-lg\\.php|nhacai|keonhacai|taixiu|tai-xiu|xoso88)/i;"
     "var adHostLongRe=/(kubet|8xbet|may88|jun88|shbet|f8bet|new88|789bet|okvip|hitclub|rikvip|b52club|fun88|sin88|five88|bong88|sbobet|loto188|kuwin|77win|33win|23win|11bet|sodo66|thabet|1xbet|ae888|sv388|88clb|zowin|haywin|vic88|rik88|88bet|nhacai|keonhacai|taixiu|lode88|betvisa|v9bet|lucky88|bet88|k8bet|popads|popcash|exoclick|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav)/i;"
@@ -875,8 +942,11 @@ SCRIPTLET_JS = (
     "if(er.height<=68&&(er.bottom>=vr.bottom-20||er.top<=vr.top+20)&&!el.querySelector('img,iframe'))continue;"
     "if(isPlayerUi(el))continue;"
     "var idc=(el.id||'')+' '+(typeof el.className==='string'?el.className:'');"
+    "var safeEmbedRe=/(^|\\.)(youtube\\.com|youtube-nocookie\\.com|youtu\\.be|vimeo\\.com|dailymotion\\.com|twitch\\.tv|tiktok\\.com|facebook\\.com|drive\\.google\\.com|soundcloud\\.com|spotify\\.com)$/i;"
+    "var isSafeIframe=function(f){try{var u=f.getAttribute('src')||'';if(!u||u==='about:blank')return false;return safeEmbedRe.test((new URL(u,location.href).hostname||'').toLowerCase())}catch(e){return false}};"
     "var hasAdName=/(\\bad\\b|\\bads\\b|ad-|ads-|ad_|ads_|qc|quang|banner|sponsor|promo|vast|preroll|midroll|pause-?ad|player-?ad|overlay-?ad|fxpane)/i.test(idc);"
-    "var hasIframe=(el.tagName==='IFRAME'||!!el.querySelector('iframe'));"
+    "var ifrEl=(el.tagName==='IFRAME')?el:el.querySelector('iframe');"
+    "var hasIframe=(!!ifrEl&&!isSafeIframe(ifrEl));"
     "var media=el.tagName==='IFRAME'?el:el.querySelector('img,picture,canvas,iframe');"
     "var hasBgImg=(!media&&cs.backgroundImage&&cs.backgroundImage.indexOf('url(')!==-1);"
     "var mr=media?media.getBoundingClientRect():null;"
@@ -917,7 +987,7 @@ SCRIPTLET_JS = (
     "var av=fd.querySelector('video');if(av&&!av.controls&&(av.autoplay||av.muted||av.loop))kill=true;"
     "if(!kill&&fd.querySelector('[style*=\"cursor:pointer\"],[style*=\"cursor: pointer\"]')&&(w<=360&&h<=280))kill=true"
     "}}catch(e){}"
-    "var isIab=((w>=290&&w<=340&&((h>=45&&h<=110)||(h>=240&&h<=265)))||(w>=715&&w<=740&&h>=80&&h<=105)||(w>=150&&w<=175&&h>=580&&h<=615));"
+    "var isIab=(!f.title&&!/dialog|application|region/i.test(f.getAttribute('role')||'')&&((w>=290&&w<=340&&((h>=45&&h<=110)||(h>=240&&h<=265)))||(w>=715&&w<=740&&h>=80&&h<=105)||(w>=150&&w<=175&&h>=580&&h<=615)));"
     "if(kill||isIab)dropBanner(f)}"
     "}catch(e){}};"
     "var sweepRoot=function(root){try{"
