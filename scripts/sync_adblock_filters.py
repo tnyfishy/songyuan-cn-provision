@@ -545,7 +545,7 @@ COSMETIC_CSS = (
     '[class*="banner-nhacai"],[class*="banner_nhacai"],'
     '[class*="quangcao"]:not(html):not(body):not(main),[class*="quang-cao"]:not(html):not(body):not(main),'
     '[id^="admicro"],[class*="admicro"],[id^="admzone"],[class*="admzone"],'
-    '[id^="eclick"],[class*="eclick"],[id^="ants_"],[class*="ants-ad"],'
+    '[id^="eclick"],[class^="eclick"],[class*=" eclick"],[id^="ants_"],[class*="ants-ad"],'
     '[data-ad-slot],[data-google-query-id],[data-mgid],[id*="ScriptRoot"],'
     '.mgbox,.mgline,.taboola-container,[id^="taboola-"],.OUTBRAIN,.ob-widget,'
     '.ytp-ad-module,.ytp-ad-overlay-container,.ytp-ad-player-overlay,'
@@ -557,23 +557,24 @@ COSMETIC_CSS = (
     'ytm-companion-ad-renderer,ytm-ad-slot-renderer,#masthead-ad,#player-ads,'
     'a[href*="doubleclick.net"],a[href*="admicro.vn"],a[href*="eclick.vn"],'
     'a[href*="popads.net"],a[href*="exoclick.com"],a[href*="mgid.com"],'
-    'a[href*="bet88"],a[href*="kubet"],a[href*="jun88"],a[href*="hi88"],'
-    'a[href*="789bet"],a[href*="new88"],a[href*="shbet"],a[href*="f8bet"],'
-    'a[href*="okvip"],a[href*="go88"],a[href*="sunwin"],a[href*="rikvip"],'
-    'a[href*="hitclub"],a[href*="b52club"],a[href*="fb88"],a[href*="mb66"],'
-    'a[href*="88clb"],a[href*="8xbet"],a[href*="thabet"],a[href*="1xbet"],'
-    'a[href*="fun88"],a[href*="v9bet"],a[href*="dabet"],a[href*="sin88"],'
-    'a[href*="uk88"],a[href*="red88"],a[href*="zbet"],a[href*="five88"],'
-    'a[href*="mibet"],a[href*="debet"],a[href*="sv88"],a[href*="nbet"],'
-    'a[href*="fabet"],a[href*="oxbet"],a[href*="bong88"],a[href*="sbobet"],'
-    'a[href*="loto188"],a[href*="kuwin"],a[href*="77win"],a[href*="uu88"],'
-    'a[href*="ww88"],a[href*="gk88"],a[href*="cm88"],a[href*="rr88"],'
-    'a[href*="qq88"],a[href*="u888"],a[href*="abc8"],a[href*="33win"],'
-    'a[href*="23win"],a[href*="king88"],a[href*="tx88"],a[href*="vn88"],'
-    'a[href*="11bet"],a[href*="may88"],a[href*="fcb8"],a[href*="sodo66"],'
-    'a[href*="qh88"],a[href*="mu88"],a[href*="ta88"],a[href*="da88"],'
-    'a[href*="s666"],a[href*="nhacai"],a[href*="keonhacai"],a[href*="taixiu"],'
-    'a[href*="nohu"],a[href*="/c-cl.php"],a[href*="/delivery/ck.php"],'
+    'a[href*="kubet"],a[href*="8xbet"],a[href*="789bet"],a[href*="okvip"],'
+    'a[href*="rikvip"],a[href*="hitclub"],a[href*="b52club"],a[href*="bong88"],'
+    'a[href*="sbobet"],a[href*="loto188"],a[href*="nhacai"],a[href*="keonhacai"],'
+    'a[href*="taixiu"],a[href*="/c-cl.php"],a[href*="/delivery/ck.php"],'
+    'a[href*="://bet88"],a[href*="://may88"],a[href*="://jun88"],a[href*="://hi88"],'
+    'a[href*="://new88"],a[href*="://shbet"],a[href*="://f8bet"],a[href*="://go88"],'
+    'a[href*="://fb88"],a[href*="://mb66"],a[href*="://88clb"],a[href*="://thabet"],'
+    'a[href*="://1xbet"],a[href*="://fun88"],a[href*="://v9bet"],a[href*="://dabet"],'
+    'a[href*="://sin88"],a[href*="://uk88"],a[href*="://red88"],a[href*="://zbet"],'
+    'a[href*="://five88"],a[href*="://mibet"],a[href*="://sv88"],a[href*="://oxbet"],'
+    'a[href*="://kuwin"],a[href*="://77win"],a[href*="://uu88"],a[href*="://ww88"],'
+    'a[href*="://gk88"],a[href*="://cm88"],a[href*="://rr88"],a[href*="://qq88"],'
+    'a[href*="://u888"],a[href*="://abc8"],a[href*="://33win"],a[href*="://23win"],'
+    'a[href*="://tx88"],a[href*="://vn88"],a[href*="://11bet"],a[href*="://fcb8"],'
+    'a[href*="://sodo66"],a[href*="://qh88"],a[href*="://mu88"],a[href*="://ta88"],'
+    'a[href*="://da88"],a[href*="://s666"],'
+    'a[href*="://sunwin."],a[href*="://debet."],a[href*="://fabet."],'
+    'a[href*="://nbet."],a[href*="://nohu."],a[href*="://king88."],'
     '.revive-frame,ins[data-revive-zoneid],ins[data-revive-id],'
     '.site-header-promo,.site-rail-promo,.home-rail-mini-banner,'
     'html .catfish-banner,html .revive-frame,html .site-header-promo,'
@@ -618,7 +619,12 @@ SCRIPTLET_JS = (
     "setInterval(ytTick,350)}"
     "var SAFE_HOSTS=/(^|\\.)(gov\\.vn|edu\\.vn|gov|edu|vietcombank\\.com\\.vn|vcb\\.com\\.vn|techcombank\\.com(\\.vn)?|mbbank\\.com(\\.vn)?|bidv\\.com\\.vn|vietinbank\\.vn|acb\\.com(\\.vn)?|acb\\.vn|tpb\\.vn|tpbank\\.vn|vpbank\\.com(\\.vn)?|sacombank\\.com(\\.vn)?|vib\\.com(\\.vn)?|hdbank\\.com(\\.vn)?|shb\\.com(\\.vn)?|msb\\.com(\\.vn)?|ocb\\.com(\\.vn)?|agribank\\.com\\.vn|eximbank\\.com\\.vn|seabank\\.com\\.vn|lpbank\\.com\\.vn|abbank\\.vn|namabank\\.com\\.vn|bacabank\\.com\\.vn|kienlongbank\\.com|bvbank\\.net\\.vn|ncb-bank\\.vn|pvcombank\\.com\\.vn|scb\\.com\\.vn|shinhan\\.com\\.vn|hsbc\\.com\\.vn|standardchartered\\.com\\.vn|uob\\.com\\.vn|woori\\.com\\.vn|cake\\.vn|timo\\.vn|tnex\\.com\\.vn|liobank\\.vn|vikki\\.vn|momo\\.vn|mservice\\.com\\.vn|mservice\\.io|zalopay\\.vn|zalopay\\.com\\.vn|vnpay\\.vn|vnpay\\.com\\.vn|vnpayment\\.vn|shopeepay\\.vn|viettelmoney\\.vn|viettelpay\\.vn|vnptpay\\.vn|napas\\.com\\.vn|napas\\.vn|onepay\\.vn|payoo\\.vn|payoo\\.com\\.vn|alepay\\.vn|nganluong\\.vn|paypal\\.com|stripe\\.com|ssi\\.com\\.vn|vndirect\\.com\\.vn|tcbs\\.com\\.vn|vps\\.com\\.vn|hsc\\.com\\.vn|mbs\\.com\\.vn|vcbs\\.com\\.vn|fpts\\.com\\.vn|dnse\\.com\\.vn|binance\\.com|okx\\.com|bybit\\.com|coinbase\\.com|evn\\.com\\.vn|evnhanoi\\.vn|evnhcmc\\.vn|epass-vdtc\\.com\\.vn|epass\\.com\\.vn|vetc\\.com\\.vn|vneid\\.vn|dichvucong\\.vn|baohiemxahoi\\.vn|vietlott\\.vn|sy-svc-node\\.workers\\.dev|viettel\\.vn|vietteltelecom\\.vn|vnpt\\.com\\.vn|mobifone\\.vn|fpt\\.vn|vietnamairlines\\.com|vietjetair\\.com|bambooairways\\.com|dsvn\\.vn|vexere\\.com|ghn\\.vn|ghtk\\.vn|giaohangtietkiem\\.vn|viettelpost\\.com\\.vn|vnpost\\.com\\.vn|vnpost\\.vn|jtexpress\\.vn|shopee\\.vn|shopee\\.com\\.vn|shopeefood\\.vn|foody\\.vn|lazada\\.vn|lazada\\.com\\.vn|tiki\\.vn|tiki\\.com\\.vn|sendo\\.vn|sendo\\.com\\.vn|thegioididong\\.com|dienmayxanh\\.com|bachhoaxanh\\.com|fptshop\\.com\\.vn|cellphones\\.com\\.vn|hasaki\\.vn|nhathuoclongchau\\.com\\.vn|pharmacity\\.vn|grab\\.com|grab\\.vn|grabtaxi\\.com|be\\.com\\.vn|be\\.xyz|xanhsm\\.com|traveloka\\.com|agoda\\.com|booking\\.com|airbnb\\.com|klook\\.com|cgv\\.vn|lottecinemavn\\.com|galaxycine\\.vn|google\\.com|youtube\\.com|youtu\\.be|facebook\\.com|messenger\\.com|instagram\\.com|threads\\.net|tiktok\\.com|x\\.com|twitter\\.com|reddit\\.com|linkedin\\.com|zalo\\.me|zaloapp\\.com|telegram\\.org|t\\.me|whatsapp\\.com|discord\\.com|slack\\.com|zoom\\.us|github\\.com|gitlab\\.com|stackoverflow\\.com|microsoft\\.com|live\\.com|outlook\\.com|office\\.com|apple\\.com|icloud\\.com|xiaomi\\.com|mi\\.com|openai\\.com|chatgpt\\.com|claude\\.ai|anthropic\\.com|perplexity\\.ai|notion\\.so|figma\\.com|canva\\.com|dropbox\\.com|wikipedia\\.org|spotify\\.com|netflix\\.com|fptplay\\.vn|vieon\\.vn|tv360\\.vn|vtvgo\\.vn|vnexpress\\.net|tuoitre\\.vn|thanhnien\\.vn|dantri\\.com\\.vn|vietnamnet\\.vn|baomoi\\.com|tinhte\\.vn|voz\\.vn|genk\\.vn|kenh14\\.vn|cafef\\.vn|cafebiz\\.vn|viblo\\.asia|spiderum\\.com|localhost|127\\.0\\.0\\.1)$/i;"
     "var isSafe=SAFE_HOSTS.test(host);"
-    "var adRe=/(popads|popcash|exoclick|exosrv|realsrv|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav|acscdn|onclickalgo|bet88|kubet|jun88|hi88|fb88|w88|789bet|new88|shbet|mb66|f8bet|okvip|ae888|sv388|go88|sunwin|rikvip|hitclub|b52club|iwin|1xbet|fun88|m88|bk8|k8bet|s666|qh88|mu88|ta88|da88|vb777|rr88|qq88|u888|abc8|j88|88clb|33win|23win|king88|betvisa|v9bet|dabet|sin88|uk88|red88|zbet|five88|lucky88|mibet|debet|sv88|nbet|fabet|oxbet|bong88|sbobet|vnloto|loto188|kuwin|77win|ok9|uu88|ww88|gk88|cm88|nohu|tx88|8xbet|thabet|vn88|11bet|may88|fcb8|lode88|sodo66|zowin|haywin|fo88|vic88|rik88|88bet|may-logo|c-asyncjs|c-asyncspc|c-cl\\.php|c-lg\\.php|nhacai|keonhacai|taixiu|tai-xiu|xoso88)/i;"
+    "var adPathRe=/(popads|popcash|exoclick|exosrv|realsrv|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav|acscdn|onclickalgo|kubet|8xbet|may88|789bet|okvip|hitclub|rikvip|b52club|1xbet|ae888|sv388|sbobet|bong88|loto188|sodo66|may-logo|may88-logo|debet-logo|8xbet-logo|c-asyncjs|c-asyncspc|c-cl\\.php|c-lg\\.php|nhacai|keonhacai|taixiu|tai-xiu|xoso88)/i;"
+    "var adHostLongRe=/(kubet|8xbet|may88|jun88|shbet|f8bet|new88|789bet|okvip|hitclub|rikvip|b52club|fun88|sin88|five88|bong88|sbobet|loto188|kuwin|77win|33win|23win|11bet|sodo66|thabet|1xbet|ae888|sv388|88clb|zowin|haywin|vic88|rik88|88bet|nhacai|keonhacai|taixiu|lode88|betvisa|v9bet|lucky88|bet88|k8bet|popads|popcash|exoclick|adsterra|propellerads|mgid|clickadu|clickaine|hilltopads|admaven|monetag|galaksion|evadav)/i;"
+    "var adHostBoundRe=/(?:^|[-_])(sunwin|debet|king88|go88|hi88|fb88|dabet|fabet|mibet|oxbet|zbet|nbet|uk88|red88|sv88|ta88|da88|mu88|qh88|fo88|tx88|vn88|uu88|ww88|gk88|cm88|rr88|qq88|u888|s666|mb66|fcb8|abc8|nohu|iwin)\\d*(?:$|[-_]|(?:vn|vip|bet|win|club)(?:$|[-_]))/i;"
+    "var adHost3Re=/(?:^|[-_])(w88|m88|bk8|j88|ok9)(?:$|[-_]|(?:vn|vip|bet|club)(?:$|[-_]))/i;"
+    "var euDebitRe=/\\.(nl|de|be|at|ch|cz|sk|pl|se|no|dk)$/i;"
+    "var brandAltRe=/(^|[\\s\\-_])(kubet|8xbet|may88|debet|go88|sunwin|hitclub|rikvip|b52club|jun88|hi88|shbet|f8bet|new88|789bet|okvip|fb88|fun88|w88|1xbet|bk8|sv388|thabet|mb66|88clb|zowin|haywin|fo88|vic88|rik88|88bet|nhacai|nohu|taixiu)\\d*($|[\\s\\-_])/i;"
     "var affRe=/(go\\.isclix|accesstrade|s\\.shopee\\.vn|shope\\.ee|s\\.lazada\\.vn|c\\.lazada\\.vn)/i;"
     "var deepRe=/^(intent:|market:|shopee[a-z0-9]*:|lazada[a-z0-9]*:|tiki[a-z0-9]*:|snssdk[0-9]*:|tg:|zalo:)/i;"
     "var redirRe=/\\/(go|out|click|link|redirect|ref|r|qc|ads|ad|banner|promo|aff|track|jump|c-cl\\.php|ck\\.php)(\\/|\\?|$)/i;"
@@ -627,7 +633,13 @@ SCRIPTLET_JS = (
     "var closeAttrRe=/(close|dismiss|skip|tat-qc|dong-qc|btn-close|ad-close|catfish-close)/i;"
     "var sameOrigin=function(u){try{if(!u||u==='about:blank'||/^javascript:/i.test(u))return false;"
     "return new URL(u,location.href).origin===location.origin}catch(e){return false}};"
-    "var badUrl=function(u){return !!u&&(adRe.test(u)||deepRe.test(u))};"
+    "var badHost=function(h){if(!h||SAFE_HOSTS.test(h))return false;var d=h.lastIndexOf('.');if(d<=0)return false;"
+    "var ls=h.slice(0,d).split('.');for(var i=0;i<ls.length;i++){var lb=ls[i];if(!lb)continue;"
+    "if(adHostLongRe.test(lb))return true;"
+    "if(adHostBoundRe.test(lb)){if(lb==='debet'&&euDebitRe.test(h))continue;return true}"
+    "if(adHost3Re.test(lb))return true}return false};"
+    "var badUrl=function(u){if(!u)return false;if(deepRe.test(u)||adPathRe.test(u))return true;"
+    "try{var p=new URL(u,location.href);if(badHost((p.hostname||'').toLowerCase()))return true}catch(e){}return false};"
     "var popBadUrl=function(u){return badUrl(u)||(!!u&&affRe.test(u))};"
     "var suspHref=function(h,el){if(!h)return false;if(popBadUrl(h))return true;"
     "if(!sameOrigin(h))return true;if(redirRe.test(h))return true;"
@@ -681,7 +693,7 @@ SCRIPTLET_JS = (
     "}catch(e){}return origDE.apply(this,arguments)}}catch(e){}"
     "try{if(window.fetch){var origFetch=window.fetch;"
     "window.fetch=function(res){try{var u=typeof res==='string'?res:(res&&res.url?res.url:'');"
-    "if(popBadUrl(u))return Promise.resolve(new Response('',{status:204}))}catch(e){}return origFetch.apply(this,arguments)}}}catch(e){}"
+    "if(popBadUrl(u))return Promise.resolve(new Response(null,{status:204}))}catch(e){}return origFetch.apply(this,arguments)}}}catch(e){}"
     "try{var origXhr=XMLHttpRequest.prototype.open;"
     "XMLHttpRequest.prototype.open=function(m,u){try{if(popBadUrl(String(u||''))){this.__nsBlk=1;return}}catch(e){}"
     "return origXhr.apply(this,arguments)};"
@@ -751,12 +763,12 @@ SCRIPTLET_JS = (
     "var origSW=navigator.serviceWorker.register;"
     "navigator.serviceWorker.register=function(u){try{"
     "var s=u?String(u):'';"
-    "if(adRe.test(s)||/(sw-push|push-sw|onesignal|propeller|monetag|galaksion|evadav|pushground|richpush|notix|izooto)/i.test(s))"
+    "if(badUrl(s)||/(sw-push|push-sw|onesignal|propeller|monetag|galaksion|evadav|pushground|richpush|notix|izooto)/i.test(s))"
     "return Promise.reject(new Error('blocked'));"
     "}catch(e){}return origSW.apply(this,arguments)}}}catch(e){}"
     "try{var origDW=document.write;"
     "document.write=function(s){try{"
-    "var t=s?String(s):'';if(adRe.test(t)||affRe.test(t)||/<meta[^>]+http-equiv\\s*=\\s*['\"]?refresh/i.test(t))return;"
+    "var t=s?String(s):'';if(adPathRe.test(t)||affRe.test(t)||/<meta[^>]+http-equiv\\s*=\\s*['\"]?refresh/i.test(t))return;"
     "}catch(e){}return origDW.apply(this,arguments)}}catch(e){}"
     "var sel='.catfish,.catfish-ad,.catfish-ads,.catfish-banner,.catfish_bottom,.catfish_top,#catfish,#catfish-banner,#balloon-ad,#popup-banner,.popup-banner,.popup-ads,.floating-ads,.floating-banner,.banner-floating,.banner-catfish,.sticky-ad,.ad-overlay,.quangcao,.quang-cao,.ads-banner,.ad-banner,.ad-box,.adsbox,.revive-frame,ins[data-revive-zoneid],ins[data-revive-id],.site-header-promo,.site-rail-promo,.home-rail-mini-banner,[class*=\"placement--728\"],[class*=\"placement--320\"],[class*=\"placement--336\"],[class*=\"placement--160\"],[class*=\"placement--catfish\"],[id^=\"admzone\"],[id^=\"div-gpt-ad\"],ins.adsbygoogle';"
     "var unlockScroll=function(){try{"
@@ -819,7 +831,7 @@ SCRIPTLET_JS = (
     "for(var si=0;si<spImgs.length&&si<240;si++){"
     "var sim=spImgs[si];if(!sim||!sim.isConnected)continue;"
     "var salt=(sim.alt||'').trim(),ssrc=sim.getAttribute('src')||sim.src||'';"
-    "if((salt&&salt.length<=24&&adRe.test(salt))||/(may-logo|may88-logo|debet-logo|8xbet-logo)/i.test(ssrc)){"
+    "if((salt&&salt.length<=24&&brandAltRe.test(salt))||/(may-logo|may88-logo|debet-logo|8xbet-logo)/i.test(ssrc)){"
     "var sp=sim.parentElement;sim.remove();"
     "if(sp&&sp!==document.body&&sp.tagName!=='A'&&(sp.textContent||'').trim().length<=2&&!sp.querySelector('img,video,a,button,input'))sp.remove()}}"
     "var spSpans=root.querySelectorAll('span,div,p,h2,h3');"
