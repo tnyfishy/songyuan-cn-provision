@@ -386,30 +386,30 @@
     "default_mode": 0,
     "daemon": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/net_shield_arm64",
-      "sha256": "8EB171720319F4AE0ED6E26D43588736E71A215A167A2D7EC5CF2FA43773A337",
-      "size": 984400
+      "sha256": "6BB72717E36DED5EF041552E5D791E80F259DB88A357824BEF395BD01898588F",
+      "size": 986384
     },
     "filters": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters.nsfl",
-      "sha256": "F283FB2201E2416CE4EDB7AE3A5A8385580DFDB984CFD5F8E3EF57B7EE72D9C2",
-      "filter_rev": 14,
-      "size": 3907702,
+      "sha256": "2DBF512349A428242C8A93FFE0AB18710BA62E6A8A8F4B20A7A29BCE4A3C7F30",
+      "filter_rev": 15,
+      "size": 3907853,
       "timestamp": 1798454699,
-      "domain_count": 482682,
-      "allow_count": 419,
-      "sni_bypass_count": 312,
+      "domain_count": 481853,
+      "allow_count": 717,
+      "sni_bypass_count": 577,
       "url_rule_count": 128,
       "m3u8_rule_count": 109
     },
     "filters_v2": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters_v2.nsfl",
-      "sha256": "B04F53D5579B5B97B0545E1088F30F10E3BC07BC1F063ABA7E1A180B36B74A5F",
-      "filter_rev": 14,
-      "size": 1529129,
+      "sha256": "0DF8E0E6B0D6068C04309A42D1B9F432825343CFB29B7F6FF03EFC46CBB913E7",
+      "filter_rev": 15,
+      "size": 1530093,
       "timestamp": 1798454699,
-      "domain_count": 482682,
-      "allow_count": 419,
-      "sni_bypass_count": 312,
+      "domain_count": 481853,
+      "allow_count": 717,
+      "sni_bypass_count": 577,
       "url_rule_count": 128,
       "m3u8_rule_count": 109
     }
