@@ -1,420 +1,417 @@
 {
-  "revision": 5,
-  "wifi_only": true,
-  "show_progress_notification": true,
-  "apps": [
-    {
-      "package": "com.android.vending",
-      "label": "Google Play Store",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Phonesky_55.1.15.apks",
-      "sha256": "1165DF292E7A92AE74C3F2186456BD0843D1EE218B32E9119868651B5C65F768",
-      "min_version_code": 85511540
-    },
-    {
-      "package": "com.google.android.inputmethod.latin",
-      "label": "Gboard",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/LatinImeGoogle.apk",
-      "sha256": "4A498AA14E7074130803447DEC0F76F7C9BA69A74A58BD42B499CE0DF10089D3",
-      "min_version_code": 175894542,
-      "hide_launcher_icon": true,
-      "set_default_ime": "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
-      "disable_after": [
-        "com.sohu.inputmethod.sogou.xiaomi",
-        "com.iflytek.inputmethod.miui",
-        "com.baidu.input_mi",
-        "com.xiaomi.type"
-      ]
-    },
-    {
-      "package": "com.google.android.trichromelibrary",
-      "label": "Trichrome Library",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/TrichromeLibrary64.apk",
-      "sha256": "FC0301444F4D82346106AFF2EEA89E912614A5BC7B0315D049164534446650B0",
-      "min_version_code": 787118633
-    },
-    {
-      "package": "com.android.chrome",
-      "label": "Google Chrome",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Chrome64.apk",
-      "sha256": "CBD9C579F0EC623B5E50CB4C7231DC14F7BC32FB8EA6A81041AA06EABD505D68",
-      "min_version_code": 787118633,
-      "role": "android.app.role.BROWSER",
-      "replace_icon_of": "com.android.browser",
-      "disable_after": [
-        "com.android.browser"
-      ]
-    },
-    {
-      "package": "com.google.android.googlequicksearchbox",
-      "label": "Google App (Circle to Search)",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/VelvetCtS.apk",
-      "sha256": "634CC392194BD7674ED43CD263225F2782AA413AEDADEABA37557BE72BA5C1FF",
-      "min_version_code": 301786722,
-      "role": "android.app.role.ASSISTANT"
-    },
-    {
-      "package": "com.google.android.gm",
-      "label": "Gmail",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Gmail2.apk",
-      "sha256": "33F1A7A29F8581BEA0C848E8CBDF3C5679B48D38AFBED57FA6181E2F72B25BF7",
-      "min_version_code": 65924837,
-      "replace_icon_of": "com.android.email",
-      "disable_after": [
-        "com.android.email"
-      ]
-    },
-    {
-      "package": "com.google.android.apps.photos",
-      "label": "Google Photos",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Photos.apk",
-      "sha256": "0D77E8B1954209CB03F99185BE0D8E88FA0976FFC7F8174B968B2BF5684A1A73",
-      "min_version_code": 52137100
-    },
-    {
-      "package": "com.google.android.apps.bard",
-      "label": "Google Gemini",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Gemini_arm64.apk",
-      "sha256": "17C74DFC177E7EBE98390531A35FEB012A1CA03B87A193AC36BD79A889A4CE4D",
-      "min_version_code": 317,
-      "added_in_rev": 5
-    },
-    {
-      "package": "com.google.android.tts",
-      "label": "Nhận dạng và tổng hợp giọng nói Google",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/SpeechServicesByGoogle.apk",
-      "sha256": "119BD7E1AF36BFC87B099F241030393100F552E20F3B02DABE8ECBEE4C516161",
-      "min_version_code": 210654105,
-      "added_in_rev": 5
-    }
-  ],
-  "global_apps": [
-    {
-      "package": "com.miui.gallery",
-      "label": "Thư viện",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIUIGalleryGlobal_5.4.3.12.apk",
-      "sha256": "39345E1F709D43183822EAEA3F4A2D3BEA811EE4E490B46D9DB1C9E45A374356",
-      "min_version_code": 5040312,
-      "version_marker": "-global"
-    },
-    {
-      "package": "com.miui.weather2",
-      "label": "Thời tiết",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIUIWeatherGlobal_18.0.1.3.apk",
-      "sha256": "498FCB2BF2D1887F64D0255048C3FB98E0317E32F2AF4B52D8E7863C9DDF34A2",
-      "min_version_code": 180001030,
-      "version_marker": "G-"
-    },
-    {
-      "package": "com.xiaomi.calendar",
-      "label": "Lịch",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIUICalendarGlobal_18.0.9.apk",
-      "sha256": "579C7E96A9398456E41425D9C03060D62416F8C96884EB6FA7729C3A9379859E",
-      "min_version_code": 180009000,
-      "version_marker": "G-",
-      "replaces": "com.android.calendar"
-    },
-    {
-      "package": "com.xiaomi.scanner",
-      "label": "Máy quét",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MiuiScannerGlobal_13.2204.30.apk",
-      "sha256": "ECD1A02F66B5F1B2E3212D19FDFD8489EEFA3098C897AAF25F147573C857016B",
-      "min_version_code": 13220300,
-      "version_marker": "13.2204."
-    },
-    {
-      "package": "com.hyper.gallery.plugin",
-      "label": "Thành phần Thư viện",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/HyperGalleryPluginGlobal_5.4.2.9.apk",
-      "sha256": "CEAEDFBFBB5E631C2FDDC9FD59EEA0E2512F73C1C3A0A23694305270E7FD66CB",
-      "min_version_code": 5040209,
-      "version_marker": "-global"
-    },
-    {
-      "package": "com.miui.mediaeditor",
-      "label": "Chỉnh sửa Thư viện",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIMediaEditorGlobal_2.10.43.3.6.apk",
-      "sha256": "B4BCD5BFEDF891FE2A5B808CE095C050EE0E82ABBC7005E97854CA51413101C2",
-      "min_version_code": 210994336,
-      "version_marker": "-global"
-    },
-    {
-      "package": "com.android.providers.downloads.ui",
-      "label": "Tải xuống",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/DownloadProviderUiGlobal_26.07.01.106.apk",
-      "sha256": "BE48C820F34454BABA2F53148815B05A06832D55A0B14820C38264B9EBEBD45F",
-      "min_version_code": 260701106,
-      "version_marker": "^26.",
-      "clean_replace": true
-    },
-    {
-      "package": "com.xiaomi.aiservice",
-      "label": "Dịch vụ HyperAI",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/AIServiceGlobal_4.2.16_exp.apk",
-      "sha256": "8BB4C88A62C08FB9245513DB6C45A626E5EAED35987FA1919CC91952B145C085",
-      "min_version_code": 402016,
-      "version_marker": "_exp"
-    },
-    {
-      "package": "com.xiaomi.aiasst.vision",
-      "label": "Phụ đề & Phiên dịch AI",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/AiAsstVisionGlobal_5.14.4.60.apk",
-      "sha256": "0F65310361B0F1A5AE6B9A319D555F7EB3D8AE7CBCCA7D1BC45E667C7E43D4ED",
-      "min_version_code": 540140460,
-      "version_marker": "5.14.4."
-    },
-    {
-      "package": "com.miui.extraphoto",
-      "label": "Tính năng ảnh AI mở rộng",
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/ExtraPhotoGlobal_2.2.0.6.0.apk",
-      "sha256": "D3A1D6B61BBA5ED5EECA3E1ABDA7CC70230CAEECA92E18C7EB47AB611EAEF50E",
-      "min_version_code": 202000600,
-      "version_marker": "-global"
-    }
-  ],
-  "grant_permissions": [
-    {
-      "package": "com.google.android.googlequicksearchbox",
-      "auto_start": true,
-      "doze_whitelist": false,
-      "lockscreen": true,
-      "popup": true,
-      "post_notifications": true,
-      "runtime_permissions": true
-    },
-    {
-      "package": "com.android.vending",
-      "auto_start": true,
-      "doze_whitelist": false,
-      "lockscreen": false,
-      "popup": false,
-      "post_notifications": true,
-      "runtime_permissions": true
-    },
-    {
-      "package": "com.android.chrome",
-      "auto_start": false,
-      "doze_whitelist": false,
-      "lockscreen": false,
-      "popup": false,
-      "post_notifications": true,
-      "runtime_permissions": true
-    },
-    {
-      "package": "com.google.android.inputmethod.latin",
-      "auto_start": false,
-      "doze_whitelist": false,
-      "lockscreen": false,
-      "popup": false,
-      "post_notifications": true,
-      "runtime_permissions": true
-    },
-    {
-      "package": "com.google.android.gm",
-      "auto_start": true,
-      "doze_whitelist": false,
-      "lockscreen": true,
-      "popup": false,
-      "post_notifications": true,
-      "runtime_permissions": true
-    },
-    {
-      "package": "com.google.android.apps.photos",
-      "auto_start": false,
-      "doze_whitelist": false,
-      "lockscreen": false,
-      "popup": false,
-      "post_notifications": true,
-      "runtime_permissions": true
-    },
-    {
-      "package": "com.zing.zalo",
-      "auto_start": true,
-      "doze_whitelist": false,
-      "lockscreen": true,
-      "popup": true,
-      "post_notifications": true
-    },
-    {
-      "package": "org.telegram.messenger",
-      "auto_start": true,
-      "doze_whitelist": false,
-      "lockscreen": true,
-      "popup": true,
-      "post_notifications": true
-    },
-    {
-      "package": "com.facebook.orca",
-      "auto_start": true,
-      "doze_whitelist": false,
-      "lockscreen": true,
-      "popup": true,
-      "post_notifications": true
-    },
-    {
-      "package": "com.whatsapp",
-      "auto_start": true,
-      "doze_whitelist": false,
-      "lockscreen": true,
-      "popup": true,
-      "post_notifications": true
-    },
-    {
-      "package": "com.xiaomi.calendar",
-      "auto_start": true,
-      "doze_whitelist": false,
-      "lockscreen": true,
-      "popup": false,
-      "post_notifications": true,
-      "runtime_permissions": true
-    }
-  ],
-  "settings": {
-    "system": {
-      "auto_replace": "0",
-      "auto_caps": "0",
-      "auto_punctuate": "0"
-    },
-    "secure": {
-      "spell_checker_enabled": "0",
-      "NavLongPress": "VoiceAssistantScreenRecognizer",
-      "assist_screenshot_enabled": "1",
-      "assist_structure_enabled": "1",
-      "contextual_search_package": "com.google.android.googlequicksearchbox"
-    },
-    "global": {
-      "private_dns_mode": "hostname",
-      "private_dns_specifier": "dns.adguard-dns.com",
-      "og_fps_unlock": "1",
-      "og_touch_boost": "1",
-      "og_full_cutoff": "0",
-      "captive_portal_https_url": "https://connectivitycheck.gstatic.com/generate_204",
-      "captive_portal_http_url": "http://connectivitycheck.gstatic.com/generate_204",
-      "captive_portal_fallback_url": "http://www.google.com/gen_204",
-      "captive_portal_other_fallback_urls": "http://play.googleapis.com/generate_204",
-      "ntp_server": "time.cloudflare.com",
-      "og_hide_gboard_icon": "1"
-    }
-  },
-  "disable_packages": [
-    "com.miui.voiceassist",
-    "com.miui.voicetrigger",
-    "com.xiaomi.aiasst.service",
-    "com.miui.carlink",
-    "com.xiaomi.gamecenter.sdk.service",
-    "com.xiaomi.minigame",
-    "com.xiaomi.payment",
-    "com.miui.nextpay",
-    "com.unionpay.tsmservice.mi",
-    "com.miui.tsmclient",
-    "com.miui.uireporter",
-    "com.miui.thirdappassistant",
-    "com.miui.greenguard",
-    "com.miui.phrase",
-    "com.miui.qr"
-  ],
-  "once": [
-    {
-      "id": "setup_switches_off",
-      "setup_only": true,
-      "settings": {
-        "secure": {
-          "location_mode": "0",
-          "com_miui_warningcenter_pa_status": "-1",
-          "com_miui_warningcenter_eps_status": "-1",
-          "auto_update": "0",
-          "auto_download": "0",
-          "mobile_download": "0",
-          "upload_debug_log_pref": "0",
-          "upload_log_pref": "0",
-          "interconnection_service": "0",
-          "settings_key_interconnection_privacy_state": "0",
-          "pref_key_connectivity_service_state": "0"
-        },
-        "global": {
-          "auto_update_app_via_wifi": "0"
-        }
-      }
-    },
-    {
-      "id": "settings_shortcuts_off",
-      "hide_settings_shortcuts": [
-        "ex_func_bug_report",
-        "ex_func_wallet",
-        "ex_func_enterprise_mode",
-        "ex_func_cloud_service",
-        "ex_func_device_activation_info",
-        "ex_func_safe_install_mode",
-        "ex_func_find_device",
-        "ex_func_mi_cloud_service",
-        "ex_func_healthy_use_device"
-      ]
-    },
-    {
-      "id": "carrier_tab_off",
-      "hide_carrier_tab": true
-    },
-    {
-      "id": "power_key_gemini",
-      "requires": "com.google.android.googlequicksearchbox",
-      "settings": {
-        "system": {
-          "long_press_power_key": "launch_google_search"
-        }
-      }
-    }
-  ],
-  "remove_packages": [
-    "com.xiaomi.youpin",
-    "com.miui.newhome",
-    "com.miui.huanji",
-    "com.miui.newmidrive",
-    "com.mipay.wallet",
-    "com.mi.health",
-    "cn.wps.moffice_eng.xiaomi.lite",
-    "com.xiaomi.mibrain.speech",
-    "com.miui.voiceassistProxy",
-    {
-      "package": "com.iflytek.inputmethod.miui",
-      "requires": "com.google.android.inputmethod.latin"
-    },
-    {
-      "package": "com.android.email",
-      "requires": "com.google.android.gm"
-    }
-  ],
-  "netshield": {
-    "default_mode": 2,
-    "daemon": {
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/net_shield_arm64",
-      "sha256": "bccb52a57c1c7bffa757744fa42a53348a075d5b8bc977b2421a569174f60910",
-      "size": 970696
-    },
-    "filters": {
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters.nsfl",
-      "sha256": "d37e229ea715941fca0c166d2617ee52a90af6c122a61aa54d46bdda50f3c12d",
-      "filter_rev": 3,
-      "size": 3302298,
-      "timestamp": 1798392214,
-      "domain_count": 408129,
-      "allow_count": 360,
-      "sni_bypass_count": 281,
-      "url_rule_count": 96,
-      "m3u8_rule_count": 104,
-      "rev": 5
-    },
-    "filters_v2": {
-      "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters_v2.nsfl",
-      "sha256": "940a6f281bcecc899f7459e9211a4daa36fdf7d45a12be54fe4017171061e9f1",
-      "filter_rev": 3,
-      "size": 1308394,
-      "timestamp": 1798392214,
-      "domain_count": 408129,
-      "allow_count": 360,
-      "sni_bypass_count": 281,
-      "url_rule_count": 96,
-      "m3u8_rule_count": 104,
-      "rev": 5
-    },
-    "filter_rev": 5
-  }
+    "revision":  5,
+    "wifi_only":  true,
+    "show_progress_notification":  true,
+    "apps":  [
+                 {
+                     "package":  "com.android.vending",
+                     "label":  "Google Play Store",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Phonesky_55.1.15.apks",
+                     "sha256":  "1165DF292E7A92AE74C3F2186456BD0843D1EE218B32E9119868651B5C65F768",
+                     "min_version_code":  85511540
+                 },
+                 {
+                     "package":  "com.google.android.inputmethod.latin",
+                     "label":  "Gboard",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/LatinImeGoogle.apk",
+                     "sha256":  "4A498AA14E7074130803447DEC0F76F7C9BA69A74A58BD42B499CE0DF10089D3",
+                     "min_version_code":  175894542,
+                     "hide_launcher_icon":  true,
+                     "set_default_ime":  "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+                     "disable_after":  [
+                                           "com.sohu.inputmethod.sogou.xiaomi",
+                                           "com.iflytek.inputmethod.miui",
+                                           "com.baidu.input_mi",
+                                           "com.xiaomi.type"
+                                       ]
+                 },
+                 {
+                     "package":  "com.google.android.trichromelibrary",
+                     "label":  "Trichrome Library",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/TrichromeLibrary64.apk",
+                     "sha256":  "FC0301444F4D82346106AFF2EEA89E912614A5BC7B0315D049164534446650B0",
+                     "min_version_code":  787118633
+                 },
+                 {
+                     "package":  "com.android.chrome",
+                     "label":  "Google Chrome",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Chrome64.apk",
+                     "sha256":  "CBD9C579F0EC623B5E50CB4C7231DC14F7BC32FB8EA6A81041AA06EABD505D68",
+                     "min_version_code":  787118633,
+                     "role":  "android.app.role.BROWSER",
+                     "replace_icon_of":  "com.android.browser",
+                     "disable_after":  [
+                                           "com.android.browser"
+                                       ]
+                 },
+                 {
+                     "package":  "com.google.android.googlequicksearchbox",
+                     "label":  "Google App (Circle to Search)",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/VelvetCtS.apk",
+                     "sha256":  "634CC392194BD7674ED43CD263225F2782AA413AEDADEABA37557BE72BA5C1FF",
+                     "min_version_code":  301786722,
+                     "role":  "android.app.role.ASSISTANT"
+                 },
+                 {
+                     "package":  "com.google.android.gm",
+                     "label":  "Gmail",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Gmail2.apk",
+                     "sha256":  "33F1A7A29F8581BEA0C848E8CBDF3C5679B48D38AFBED57FA6181E2F72B25BF7",
+                     "min_version_code":  65924837,
+                     "replace_icon_of":  "com.android.email",
+                     "disable_after":  [
+                                           "com.android.email"
+                                       ]
+                 },
+                 {
+                     "package":  "com.google.android.apps.photos",
+                     "label":  "Google Photos",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Photos.apk",
+                     "sha256":  "0D77E8B1954209CB03F99185BE0D8E88FA0976FFC7F8174B968B2BF5684A1A73",
+                     "min_version_code":  52137100
+                 },
+                 {
+                     "package":  "com.google.android.apps.bard",
+                     "label":  "Google Gemini",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/Gemini_arm64.apk",
+                     "sha256":  "17C74DFC177E7EBE98390531A35FEB012A1CA03B87A193AC36BD79A889A4CE4D",
+                     "min_version_code":  317,
+                     "added_in_rev":  5
+                 },
+                 {
+                     "package":  "com.google.android.tts",
+                     "label":  "Nhận dạng và tổng hợp giọng nói Google",
+                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/SpeechServicesByGoogle.apk",
+                     "sha256":  "119BD7E1AF36BFC87B099F241030393100F552E20F3B02DABE8ECBEE4C516161",
+                     "min_version_code":  210654105,
+                     "added_in_rev":  5
+                 }
+             ],
+    "global_apps":  [
+                        {
+                            "package":  "com.miui.gallery",
+                            "label":  "Thư viện",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIUIGalleryGlobal_5.4.3.12.apk",
+                            "sha256":  "39345E1F709D43183822EAEA3F4A2D3BEA811EE4E490B46D9DB1C9E45A374356",
+                            "min_version_code":  5040312,
+                            "version_marker":  "-global"
+                        },
+                        {
+                            "package":  "com.miui.weather2",
+                            "label":  "Thời tiết",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIUIWeatherGlobal_18.0.1.3.apk",
+                            "sha256":  "498FCB2BF2D1887F64D0255048C3FB98E0317E32F2AF4B52D8E7863C9DDF34A2",
+                            "min_version_code":  180001030,
+                            "version_marker":  "G-"
+                        },
+                        {
+                            "package":  "com.xiaomi.calendar",
+                            "label":  "Lịch",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIUICalendarGlobal_18.0.9.apk",
+                            "sha256":  "579C7E96A9398456E41425D9C03060D62416F8C96884EB6FA7729C3A9379859E",
+                            "min_version_code":  180009000,
+                            "version_marker":  "G-",
+                            "replaces":  "com.android.calendar"
+                        },
+                        {
+                            "package":  "com.xiaomi.scanner",
+                            "label":  "Máy quét",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MiuiScannerGlobal_13.2204.30.apk",
+                            "sha256":  "ECD1A02F66B5F1B2E3212D19FDFD8489EEFA3098C897AAF25F147573C857016B",
+                            "min_version_code":  13220300,
+                            "version_marker":  "13.2204."
+                        },
+                        {
+                            "package":  "com.hyper.gallery.plugin",
+                            "label":  "Thành phần Thư viện",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/HyperGalleryPluginGlobal_5.4.2.9.apk",
+                            "sha256":  "CEAEDFBFBB5E631C2FDDC9FD59EEA0E2512F73C1C3A0A23694305270E7FD66CB",
+                            "min_version_code":  5040209,
+                            "version_marker":  "-global"
+                        },
+                        {
+                            "package":  "com.miui.mediaeditor",
+                            "label":  "Chỉnh sửa Thư viện",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/MIMediaEditorGlobal_2.10.43.3.6.apk",
+                            "sha256":  "B4BCD5BFEDF891FE2A5B808CE095C050EE0E82ABBC7005E97854CA51413101C2",
+                            "min_version_code":  210994336,
+                            "version_marker":  "-global"
+                        },
+                        {
+                            "package":  "com.android.providers.downloads.ui",
+                            "label":  "Tải xuống",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/DownloadProviderUiGlobal_26.07.01.106.apk",
+                            "sha256":  "BE48C820F34454BABA2F53148815B05A06832D55A0B14820C38264B9EBEBD45F",
+                            "min_version_code":  260701106,
+                            "version_marker":  "^26.",
+                            "clean_replace":  true
+                        },
+                        {
+                            "package":  "com.xiaomi.aiservice",
+                            "label":  "Dịch vụ HyperAI",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/AIServiceGlobal_4.2.16_exp.apk",
+                            "sha256":  "8BB4C88A62C08FB9245513DB6C45A626E5EAED35987FA1919CC91952B145C085",
+                            "min_version_code":  402016,
+                            "version_marker":  "_exp"
+                        },
+                        {
+                            "package":  "com.xiaomi.aiasst.vision",
+                            "label":  "Phụ đề \u0026 Phiên dịch AI",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/AiAsstVisionGlobal_5.14.4.60.apk",
+                            "sha256":  "0F65310361B0F1A5AE6B9A319D555F7EB3D8AE7CBCCA7D1BC45E667C7E43D4ED",
+                            "min_version_code":  540140460,
+                            "version_marker":  "5.14.4."
+                        },
+                        {
+                            "package":  "com.miui.extraphoto",
+                            "label":  "Tính năng ảnh AI mở rộng",
+                            "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/ExtraPhotoGlobal_2.2.0.6.0.apk",
+                            "sha256":  "D3A1D6B61BBA5ED5EECA3E1ABDA7CC70230CAEECA92E18C7EB47AB611EAEF50E",
+                            "min_version_code":  202000600,
+                            "version_marker":  "-global"
+                        }
+                    ],
+    "grant_permissions":  [
+                              {
+                                  "package":  "com.google.android.googlequicksearchbox",
+                                  "auto_start":  true,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  true,
+                                  "popup":  true,
+                                  "post_notifications":  true,
+                                  "runtime_permissions":  true
+                              },
+                              {
+                                  "package":  "com.android.vending",
+                                  "auto_start":  true,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  false,
+                                  "popup":  false,
+                                  "post_notifications":  true,
+                                  "runtime_permissions":  true
+                              },
+                              {
+                                  "package":  "com.android.chrome",
+                                  "auto_start":  false,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  false,
+                                  "popup":  false,
+                                  "post_notifications":  true,
+                                  "runtime_permissions":  true
+                              },
+                              {
+                                  "package":  "com.google.android.inputmethod.latin",
+                                  "auto_start":  false,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  false,
+                                  "popup":  false,
+                                  "post_notifications":  true,
+                                  "runtime_permissions":  true
+                              },
+                              {
+                                  "package":  "com.google.android.gm",
+                                  "auto_start":  true,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  true,
+                                  "popup":  false,
+                                  "post_notifications":  true,
+                                  "runtime_permissions":  true
+                              },
+                              {
+                                  "package":  "com.google.android.apps.photos",
+                                  "auto_start":  false,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  false,
+                                  "popup":  false,
+                                  "post_notifications":  true,
+                                  "runtime_permissions":  true
+                              },
+                              {
+                                  "package":  "com.zing.zalo",
+                                  "auto_start":  true,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  true,
+                                  "popup":  true,
+                                  "post_notifications":  true
+                              },
+                              {
+                                  "package":  "org.telegram.messenger",
+                                  "auto_start":  true,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  true,
+                                  "popup":  true,
+                                  "post_notifications":  true
+                              },
+                              {
+                                  "package":  "com.facebook.orca",
+                                  "auto_start":  true,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  true,
+                                  "popup":  true,
+                                  "post_notifications":  true
+                              },
+                              {
+                                  "package":  "com.whatsapp",
+                                  "auto_start":  true,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  true,
+                                  "popup":  true,
+                                  "post_notifications":  true
+                              },
+                              {
+                                  "package":  "com.xiaomi.calendar",
+                                  "auto_start":  true,
+                                  "doze_whitelist":  false,
+                                  "lockscreen":  true,
+                                  "popup":  false,
+                                  "post_notifications":  true,
+                                  "runtime_permissions":  true
+                              }
+                          ],
+    "settings":  {
+                     "system":  {
+                                    "auto_replace":  "0",
+                                    "auto_caps":  "0",
+                                    "auto_punctuate":  "0"
+                                },
+                     "secure":  {
+                                    "spell_checker_enabled":  "0",
+                                    "NavLongPress":  "VoiceAssistantScreenRecognizer",
+                                    "assist_screenshot_enabled":  "1",
+                                    "assist_structure_enabled":  "1",
+                                    "contextual_search_package":  "com.google.android.googlequicksearchbox"
+                                },
+                     "global":  {
+                                    "private_dns_mode":  "hostname",
+                                    "private_dns_specifier":  "dns.adguard-dns.com",
+                                    "og_fps_unlock":  "1",
+                                    "og_touch_boost":  "1",
+                                    "og_full_cutoff":  "0",
+                                    "captive_portal_https_url":  "https://connectivitycheck.gstatic.com/generate_204",
+                                    "captive_portal_http_url":  "http://connectivitycheck.gstatic.com/generate_204",
+                                    "captive_portal_fallback_url":  "http://www.google.com/gen_204",
+                                    "captive_portal_other_fallback_urls":  "http://play.googleapis.com/generate_204",
+                                    "ntp_server":  "time.cloudflare.com",
+                                    "og_hide_gboard_icon":  "1"
+                                }
+                 },
+    "disable_packages":  [
+                             "com.miui.voiceassist",
+                             "com.miui.voicetrigger",
+                             "com.xiaomi.aiasst.service",
+                             "com.miui.carlink",
+                             "com.xiaomi.gamecenter.sdk.service",
+                             "com.xiaomi.minigame",
+                             "com.xiaomi.payment",
+                             "com.miui.nextpay",
+                             "com.unionpay.tsmservice.mi",
+                             "com.miui.tsmclient",
+                             "com.miui.uireporter",
+                             "com.miui.thirdappassistant",
+                             "com.miui.greenguard",
+                             "com.miui.phrase",
+                             "com.miui.qr"
+                         ],
+    "once":  [
+                 {
+                     "id":  "setup_switches_off",
+                     "setup_only":  true,
+                     "settings":  {
+                                      "secure":  {
+                                                     "location_mode":  "0",
+                                                     "com_miui_warningcenter_pa_status":  "-1",
+                                                     "com_miui_warningcenter_eps_status":  "-1",
+                                                     "auto_update":  "0",
+                                                     "auto_download":  "0",
+                                                     "mobile_download":  "0",
+                                                     "upload_debug_log_pref":  "0",
+                                                     "upload_log_pref":  "0",
+                                                     "interconnection_service":  "0",
+                                                     "settings_key_interconnection_privacy_state":  "0",
+                                                     "pref_key_connectivity_service_state":  "0"
+                                                 },
+                                      "global":  {
+                                                     "auto_update_app_via_wifi":  "0"
+                                                 }
+                                  }
+                 },
+                 {
+                     "id":  "settings_shortcuts_off",
+                     "hide_settings_shortcuts":  [
+                                                     "ex_func_bug_report",
+                                                     "ex_func_wallet",
+                                                     "ex_func_enterprise_mode",
+                                                     "ex_func_cloud_service",
+                                                     "ex_func_device_activation_info",
+                                                     "ex_func_safe_install_mode",
+                                                     "ex_func_find_device",
+                                                     "ex_func_mi_cloud_service",
+                                                     "ex_func_healthy_use_device"
+                                                 ]
+                 },
+                 {
+                     "id":  "carrier_tab_off",
+                     "hide_carrier_tab":  true
+                 },
+                 {
+                     "id":  "power_key_gemini",
+                     "requires":  "com.google.android.googlequicksearchbox",
+                     "settings":  {
+                                      "system":  {
+                                                     "long_press_power_key":  "launch_google_search"
+                                                 }
+                                  }
+                 }
+             ],
+    "remove_packages":  [
+                            "com.xiaomi.youpin",
+                            "com.miui.newhome",
+                            "com.miui.huanji",
+                            "com.miui.newmidrive",
+                            "com.mipay.wallet",
+                            "com.mi.health",
+                            "cn.wps.moffice_eng.xiaomi.lite",
+                            "com.xiaomi.mibrain.speech",
+                            "com.miui.voiceassistProxy",
+                            {
+                                "package":  "com.iflytek.inputmethod.miui",
+                                "requires":  "com.google.android.inputmethod.latin"
+                            },
+                            {
+                                "package":  "com.android.email",
+                                "requires":  "com.google.android.gm"
+                            }
+                        ],
+    "netshield":  {
+                      "default_mode":  2,
+                      "daemon":  {
+                                     "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/net_shield_arm64",
+                                     "sha256":  "bccb52a57c1c7bffa757744fa42a53348a075d5b8bc977b2421a569174f60910",
+                                     "size":  970696
+                                 },
+                      "filters":  {
+                                      "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters.nsfl",
+                                      "sha256":  "d37e229ea715941fca0c166d2617ee52a90af6c122a61aa54d46bdda50f3c12d",
+                                      "filter_rev":  5,
+                                      "size":  3302298,
+                                      "timestamp":  1798449829,
+                                      "domain_count":  408832,
+                                      "allow_count":  381,
+                                      "sni_bypass_count":  281,
+                                      "url_rule_count":  96,
+                                      "m3u8_rule_count":  108
+                                  },
+                      "filters_v2":  {
+                                         "url":  "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters_v2.nsfl",
+                                         "sha256":  "940a6f281bcecc899f7459e9211a4daa36fdf7d45a12be54fe4017171061e9f1",
+                                         "filter_rev":  5,
+                                         "size":  1308394,
+                                         "timestamp":  1798449829,
+                                         "domain_count":  408832,
+                                         "allow_count":  381,
+                                         "sni_bypass_count":  281,
+                                         "url_rule_count":  96,
+                                         "m3u8_rule_count":  108
+                                     }
+                  }
 }
