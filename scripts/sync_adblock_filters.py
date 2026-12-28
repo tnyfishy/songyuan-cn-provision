@@ -291,6 +291,8 @@ BUILTIN_BLOCKED_DOMAINS: tuple[str, ...] = (
     "adcolony.com", "tapjoy.com", "tapjoyads.com", "fyber.com", "inner-active.mobi",
     "liftoff.io", "smaato.net", "pubmatic.com", "rubiconproject.com", "openx.net",
     "casalemedia.com", "an.facebook.com", "mopub.com", "appodeal.com", "yandexadexchange.net",
+    # VN football/movie gambling ad-injector CDNs (DNS-level instant block)
+    "sportliveapiz.com", "ads.api-score.com",
 )
 
 PROTECTED_SUBTREE_SUFFIXES: tuple[str, ...] = (
