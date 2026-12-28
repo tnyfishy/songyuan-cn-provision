@@ -493,15 +493,16 @@ COSMETIC_CSS = (
     '.bottom-banner-ad,.modal-ad,.modal-ads,.popup-ad-overlay,'
     '.banner-ads,.banner-ad,.popup-ads,.popup-ad,.floating-ads,.floating-ad,'
     '.catfish,.catfish-ad,.catfish-ads,.catfish-banner,.catfish_bottom,.catfish_top,'
+    '.catfish-box,.catfish-wrap,.catfish-container,'
     '#catfish,#catfish-banner,#balloon-ad,#popup-banner,.popup-banner,.banner-floating,'
     '.banner-catfish,.banner-fixed,.quangcao,.quang-cao,.qc-box,.qc-banner,'
     '.ad-catfish,.ads-catfish,.ads-popup,.ads-floating,.ads-sticky,'
     '.sticky-ad,.sticky-ads,.sticky-footer-ad,.fixed-bottom-ad,.balloon-ad,'
     '.ad-overlay,.ads-overlay,.ad-popup,'
-    '[id^="catfish"],[class*="catfish"],[class*="balloon-ad"],[class*="float-ad"],'
-    '[id*="banner-ad"],[id*="ad-banner"],[class*="ads-bottom"],[class*="ads-top"],'
-    '[class*="ads-center"],[class*="banner-nhacai"],[class*="banner_nhacai"],'
-    '[class*="quangcao"],[class*="quang-cao"],'
+    '[id^="catfish"],[class*="balloon-ad"],[class*="float-ad"],'
+    '[id*="banner-ad"],[id*="ad-banner"],.ads-bottom,.ads-top,.ads-center,'
+    '[class*="banner-nhacai"],[class*="banner_nhacai"],'
+    '[class*="quangcao"]:not(html):not(body):not(main),[class*="quang-cao"]:not(html):not(body):not(main),'
     '[id^="admicro"],[class*="admicro"],[id^="admzone"],[class*="admzone"],'
     '[id^="eclick"],[class*="eclick"],[id^="ants_"],[class*="ants-ad"],'
     '[data-ad-slot],[data-google-query-id],[data-mgid],[id*="ScriptRoot"],'
@@ -804,15 +805,18 @@ SCRIPTLET_JS = (
     "if((salt&&salt.length<=24&&adRe.test(salt))||/(may-logo|may88-logo|debet-logo|8xbet-logo)/i.test(ssrc)){"
     "var sp=sim.parentElement;sim.remove();"
     "if(sp&&sp!==document.body&&sp.tagName!=='A'&&(sp.textContent||'').trim().length<=2&&!sp.querySelector('img,video,a,button,input'))sp.remove()}}"
-    "var spSpans=root.querySelectorAll('span,div,p');"
+    "var spSpans=root.querySelectorAll('span,div,p,h2,h3');"
     "for(var ti=0;ti<spSpans.length&&ti<240;ti++){"
-    "var se=spSpans[ti];if(!se||!se.isConnected||se.children.length>1)continue;"
+    "var se=spSpans[ti];if(!se||!se.isConnected)continue;"
     "var stx=(se.textContent||'').trim();"
-    "if(stx.length>=8&&stx.length<=28&&/^(?:[-–—·]\\s*)?t[aà]i\\s*tr[oợ]\\s*b[oở]i$/i.test(stx)){"
+    "if(se.children.length<=1&&stx.length>=8&&stx.length<=28&&/^(?:[-–—·]\\s*)?t[aà]i\\s*tr[oợ]\\s*b[oở]i$/i.test(stx)){"
     "var pr=se.previousSibling;for(var pi=0;pi<4&&pr;pi++){var p2=pr.previousSibling;"
     "if(pr.nodeType===8){pr=p2;continue}"
     "if(pr.nodeType===3&&/^[\\s\\-–—·:]+$/.test(pr.nodeValue||'')){pr.remove();pr=p2;continue}break}"
-    "se.remove()}}"
+    "se.remove();continue}"
+    "if((se.tagName==='H2'||se.tagName==='H3')&&stx.length<=40&&/nh[aà]\\s*c[aá]i\\s*uy\\s*t[ií]n/i.test(stx)){"
+    "var sec=se.closest('section,aside')||se.parentElement;"
+    "if(sec&&sec!==document.body&&!sec.querySelector('a[href*=\"/phim/\"],a[href*=\"/truyen/\"],video'))sec.remove()}}"
     "if(removedModal)unlockScroll()"
     "}catch(e){}};"
     "var clean=function(){ensureCss();sweepRoot(document);for(var i=0;i<sRoots.length;i++)sweepRoot(sRoots[i])};"
