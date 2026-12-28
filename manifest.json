@@ -399,7 +399,7 @@
       "allow_count": 419,
       "sni_bypass_count": 312,
       "url_rule_count": 112,
-      "m3u8_rule_count": 108
+      "m3u8_rule_count": 109
     },
     "filters_v2": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters_v2.nsfl",
@@ -411,7 +411,7 @@
       "allow_count": 419,
       "sni_bypass_count": 312,
       "url_rule_count": 112,
-      "m3u8_rule_count": 108
+      "m3u8_rule_count": 109
     }
   }
 }
