@@ -284,6 +284,13 @@ BUILTIN_BLOCKED_DOMAINS: tuple[str, ...] = (
     "mfuazkgtirid.de", "marvelous-respond.com", "bucklechemistdensity.com",
     "agileskincareunrented.com", "canceltrustingunderuse.com",
     "acquiredeceasedundress.com", "avalanchetremorunfilled.com", "acquirecardedsullen.com",
+    "applovin.com", "applvn.com", "unityads.unity3d.com", "vungle.com",
+    "pangolin-sdk-toutiao.com", "pangolin-sdk-toutiao-b.com", "pangle-global.com", "pglstatp-toutiao.com",
+    "mintegral.com", "mbridge.com", "rayjump.com", "ironsrc.com", "supersonicads.com",
+    "chartboost.com", "inmobi.com", "inmobicdn.net", "startappservice.com", "startappexchange.com",
+    "adcolony.com", "tapjoy.com", "tapjoyads.com", "fyber.com", "inner-active.mobi",
+    "liftoff.io", "smaato.net", "pubmatic.com", "rubiconproject.com", "openx.net",
+    "casalemedia.com", "an.facebook.com", "mopub.com", "appodeal.com", "yandexadexchange.net",
 )
 
 PROTECTED_SUBTREE_SUFFIXES: tuple[str, ...] = (
@@ -763,8 +770,18 @@ SCRIPTLET_JS = (
     "Object.defineProperty(window,'kpycgc',{value:noop,writable:false,configurable:false});"
     "}catch(e){}"
     "var cleanPlayerConf=function(o){try{if(!o||typeof o!=='object')return;"
-    "for(var k in o){if(/^(adv_|popunder_|vast_|preroll|midroll|postroll|advertising)/i.test(k)){try{o[k]='';delete o[k]}catch(e){}}}"
+    "for(var k in o){if(/^(adv_|popunder_|vast_|preroll|midroll|postroll|advertising|adTagUrl|adSchedule)/i.test(k)){try{o[k]='';delete o[k]}catch(e){}}}"
     "}catch(e){}};"
+    "try{var hookCtor=function(name){var orig=window[name];if(typeof orig!=='function'||orig.__nsW)return;"
+    "var wrapped=function(){try{for(var i=0;i<arguments.length;i++)cleanPlayerConf(arguments[i])}catch(e){}return orig.apply(this,arguments)};"
+    "wrapped.prototype=orig.prototype;wrapped.__nsW=1;try{Object.assign(wrapped,orig)}catch(e){}window[name]=wrapped};"
+    "var wrapJw=function(){try{var jw=window.jwplayer;if(typeof jw!=='function'||jw.__nsW)return;"
+    "var wjw=function(){var inst=jw.apply(this,arguments);try{if(inst&&typeof inst.setup==='function'&&!inst.setup.__nsW){var os=inst.setup;inst.setup=function(cfg){cleanPlayerConf(cfg);return os.apply(this,arguments)};inst.setup.__nsW=1}}catch(e){}return inst};"
+    "wjw.__nsW=1;try{Object.assign(wjw,jw)}catch(e){}window.jwplayer=wjw}catch(e){}};"
+    "var hookPlayers=function(){wrapJw();hookCtor('Artplayer');hookCtor('DPlayer');hookCtor('videojs')};"
+    "if(!window.google)window.google={};"
+    "if(!window.google.ima){var imaNo=function(){};window.google.ima={AdDisplayContainer:function(){this.initialize=imaNo},AdsLoader:function(){this.addEventListener=imaNo;this.requestAds=imaNo;this.contentComplete=imaNo},AdsRequest:function(){},AdEvent:{Type:{LOADED:'loaded',ALL_ADS_COMPLETED:'allAdsCompleted',CONTENT_RESUME_REQUESTED:'contentResumeRequested'}},AdsManagerLoadedEvent:{Type:{ADS_MANAGER_LOADED:'adsManagerLoaded'}},AdErrorEvent:{Type:{AD_ERROR:'adError'}},settings:{setVpaidMode:imaNo,setLocale:imaNo,setPlayerType:imaNo,setPlayerVersion:imaNo}}}"
+    "}catch(e){}"
     "var isAdScriptUrl=function(u){if(!u)return false;var s=String(u);"
     "if(badUrl(s)||/\\/widget\\/(?:popunder|widget)-core\\.js/i.test(s))return true;"
     "if(!sameOrigin(s)&&/(?:\\/(?:on|bn|pu|popunder|invoke|ad-provider)\\.js(?:\\?|$)|\\/(?:cupsa|xax)\\/|\\/static\\/video\\/bn\\/)/i.test(s))return true;"
@@ -918,7 +935,12 @@ SCRIPTLET_JS = (
     "if(/(control|seek|progress|scrub|timeline|time-|volume|mute|caption|subtitle|setting|quality|speed|playlist|episode|chapter|buffer|spinner|loader|\\bfp-ui\\b)/i.test(idc))return true;"
     "return !!el.querySelector('input[type=\"range\"],select,textarea,input[type=\"password\"],.fp-controls,.vjs-control-bar,.jw-controls,.plyr__controls,.art-bottom,[class*=\"control-bar\"],[class*=\"controls\"]')};"
     "var sweepPlayerAds=function(root){try{"
+    "if(typeof hookPlayers==='function')hookPlayers();"
     "cleanPlayerConf(window.xnConf);cleanPlayerConf(window.flashvars);"
+    "var baits=root.querySelectorAll('#adsbox,.adsbox,.pub_300x250,.pub_728x90');"
+    "for(var bi=0;bi<baits.length&&bi<8;bi++){var bt=baits[bi];"
+    "if(bt&&!bt.querySelector('img,iframe,a,video')&&(bt.textContent||'').trim()===''){"
+    "bt.style.cssText='display:block!important;visibility:visible!important;position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;min-height:1px!important;max-height:none!important;opacity:0!important;pointer-events:none!important'}}"
     "var vids=root.querySelectorAll('video');"
     "for(var vi=0;vi<vids.length&&vi<8;vi++){"
     "var v=vids[vi];if(!v||!v.isConnected)continue;"
@@ -992,7 +1014,7 @@ SCRIPTLET_JS = (
     "}catch(e){}};"
     "var sweepRoot=function(root){try{"
     "var ns=root.querySelectorAll(sel);"
-    "for(var i=0;i<ns.length;i++)dropBanner(ns[i]);"
+    "for(var i=0;i<ns.length;i++){var nx=ns[i];if(nx.matches&&nx.matches('#adsbox,.adsbox')&&!nx.querySelector('img,iframe,a,video')&&(nx.textContent||'').trim()==='')continue;dropBanner(nx)}"
     "var vw=window.innerWidth||0,vh=window.innerHeight||0;"
     "if(vw<=0||vh<=0)return;"
     "var removedModal=false;"
@@ -1019,6 +1041,9 @@ SCRIPTLET_JS = (
     "var idc=(c.id||'')+' '+(typeof c.className==='string'?c.className:'');"
     "var isDim=(bg.indexOf('rgba(')===0&&bg!=='rgba(0, 0, 0, 0)')||(op>0&&op<0.95);"
     "if(isDim||/(popup|modal|overlay|backdrop|dim|mask|ads|quang|banner)/i.test(idc)){c.remove();removedModal=true;return}}"
+    "var ctxtLow=(c.textContent||'').trim();"
+    "if(r.width>=vw*0.45&&r.height>=100&&ctxtLow.length>=12&&ctxtLow.length<600&&!c.querySelector('input[type=\"password\"],video')&&/(t[aắ]t\\s*(tr[iì]nh\\s*)?(ch[aặ]n\\s*)?qu[aả]ng\\s*c[aá]o|ph[aá]t\\s*hi[eệ]n\\s*(tr[iì]nh\\s*)?ch[aặ]n\\s*qu[aả]ng\\s*c[aá]o|disable\\s*(your\\s*)?ad\\s*block|ad\\s*block\\s*detected|turn\\s*off\\s*(your\\s*)?ad\\s*block)/i.test(ctxtLow)){"
+    "c.remove();removedModal=true;return}"
     "var links=c.tagName==='A'?[c]:c.querySelectorAll('a[href],[onclick]');"
     "var hasBad=false,hasSusp=false;"
     "for(var li=0;li<links.length&&li<8;li++){"
