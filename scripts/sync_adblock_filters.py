@@ -608,6 +608,8 @@ URL_RULES: tuple[tuple[int, str, str], ...] = (
     (URL_FLAG_EMPTY_PIXEL, "", "player-fallback-"),
     (URL_FLAG_EMPTY_JS,    "", "/widget/popunder-core.js"),
     (URL_FLAG_EMPTY_JS,    "", "/widget/widget-core.js"),
+    (URL_FLAG_EMPTY_JS,    "sportliveapiz.com", ""),
+    (URL_FLAG_EMPTY_JS,    "ads.api-score.com", ""),
     (URL_FLAG_EMPTY_JS,    "", "/ad-provider.js"),
     (URL_FLAG_EMPTY_JS,    "", "/cupsa/"),
     (URL_FLAG_EMPTY_JS,    "", "/xax/"),
@@ -631,7 +633,8 @@ COSMETIC_CSS = (
     '.bottom-banner-ad,.modal-ad,.modal-ads,.popup-ad-overlay,'
     '.banner-ads,.banner-ad,.popup-ads,.popup-ad,.floating-ads,.floating-ad,'
     '.catfish,.catfish-ad,.catfish-ads,.catfish-banner,.catfish_bottom,.catfish_top,'
-    '.catfish-box,.catfish-wrap,.catfish-container,'
+    '.catfish-box,.catfish-wrap,.catfish-container,.block-catfish,'
+    '.ads-item,.ads-header-mobile,.banner_ads-bdn-cofr,#banner-left-right,#dnn_float_left,#dnn_float_right,.redirectPopup,'
     '#catfish,#catfish-banner,#balloon-ad,#popup-banner,.popup-banner,.banner-floating,'
     '.banner-catfish,.banner-fixed,.quangcao,.quang-cao,.qc-box,.qc-banner,'
     '.ad-catfish,.ads-catfish,.ads-popup,.ads-floating,.ads-sticky,'
@@ -766,6 +769,7 @@ SCRIPTLET_JS = (
     "Object.defineProperty(window,'__PopConfig',{value:zA,writable:false,configurable:false});"
     "Object.defineProperty(window,'__WidgetConfig',{value:zO,writable:false,configurable:false});"
     "Object.defineProperty(window,'__PupConfig',{value:zA,writable:false,configurable:false});"
+    "Object.defineProperty(window,'__ADS__',{value:{},writable:false,configurable:false});"
     "var noop=function(){};"
     "Object.defineProperty(window,'popMagic',{value:{init:noop},writable:false,configurable:false});"
     "Object.defineProperty(window,'BetterJsPop',{value:{add:noop,config:noop},writable:false,configurable:false});"
