@@ -395,12 +395,12 @@
       "filter_rev": 25,
       "size": 6105511,
       "timestamp": 1798537130,
-      "domain_count": 96,
-      "allow_count": 5229768,
-      "sni_bypass_count": 5235864,
-      "url_rule_count": 5240480,
-      "m3u8_rule_count": 5291964,
-      "updated_at": 1798537453
+      "domain_count": 653709,
+      "allow_count": 762,
+      "sni_bypass_count": 577,
+      "url_rule_count": 130,
+      "m3u8_rule_count": 109,
+      "updated_at": 1798537478
     },
     "filters_v2": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters_v2.nsfl",
@@ -408,12 +408,12 @@
       "filter_rev": 25,
       "size": 2687936,
       "timestamp": 1798537130,
-      "domain_count": 96,
-      "allow_count": 5229768,
-      "sni_bypass_count": 5235864,
-      "url_rule_count": 5240480,
-      "m3u8_rule_count": 5291964,
-      "updated_at": 1798537453
+      "domain_count": 653708,
+      "allow_count": 762,
+      "sni_bypass_count": 577,
+      "url_rule_count": 130,
+      "m3u8_rule_count": 109,
+      "updated_at": 1798537478
     }
   },
   "init_update": null
