@@ -434,6 +434,6 @@
     "changelog": "sửa một số lỗi đã biết",
     "update_payload": true,
     "payload_asset": "cn_payload.bin",
-    "payload_sha256": "88E0A751D26FDD74B791958F622CBE932AF1F2489BEE06EF92948A548A3491D0"
+    "payload_sha256": "2174BF71CDFDC57C3BD8E60F7208718481E7D1E37ADF95C272838F7A4D78C01E"
   }
 }
