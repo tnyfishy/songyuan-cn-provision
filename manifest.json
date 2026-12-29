@@ -415,11 +415,11 @@
     }
   },
   "init_update": {
-    "rev": 2322,
+    "rev": 2323,
     "min_from_rev": 2300,
     "flags": 0,
     "key_slot": 0,
-    "version_name": "REV23.22",
+    "version_name": "REV23.23",
     "title": "Có bản cập nhật hệ thống mới",
     "channel": "stable",
     "rollout_percent": 100,
@@ -428,12 +428,12 @@
     "variant": "cn_gms",
     "min_sdk": 37,
     "max_sdk": 37,
-    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2322.ogu",
-    "bundle_sha256": "E619FF6A0F0EF4C92D0C71990FEBF85DA4138203250C789770BD9ED2A32FD520",
-    "bundle_size": 1847625,
-    "changelog": "- Kênh nhận thông báo cập nhật hệ thống tức thì (không cần khởi động lại máy, 0% CPU khi rảnh).\n- Đa nhiệm bất tử cho ứng dụng đã khóa trong Đa nhiệm (vẫn giữ nguyên tiết kiệm pin khi tắt màn hình).\n- Tối ưu ổn định mạng di động 4G/5G và bung sẵn thông báo mã OTP.",
+    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2323.ogu",
+    "bundle_sha256": "38E6F49204E340E9C52D601A90579132D3BB8508FCA78085DDED12E03351A15F",
+    "bundle_size": 1847571,
+    "changelog": "- Kênh nhận thông báo cập nhật hệ thống tức thì (0% CPU khi rảnh).\n- Đa nhiệm bất tử cho ứng dụng đã khóa trong Đa nhiệm (vẫn giữ nguyên tiết kiệm pin khi tắt màn hình).\n- Tối ưu nhận thông báo tức thì cho Instagram, Facebook và các ứng dụng nhắn tin phổ biến.\n- Tối ưu ổn định mạng di động 4G/5G và bung sẵn nút Chép OTP trên thông báo.",
     "update_payload": true,
     "payload_asset": "cn_payload.bin",
-    "payload_sha256": "FB309367C04DC71362D3E42DAFC7EFB8262B8F782EE212E2552EEDEAB8D96E88"
+    "payload_sha256": "2824966D82863F31DA1F0411B20E5F886FC93E4B397C72B181C846C037D7BD8D"
   }
 }
