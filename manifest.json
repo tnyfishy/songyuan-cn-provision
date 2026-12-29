@@ -415,11 +415,11 @@
     }
   },
   "init_update": {
-    "rev": 2321,
+    "rev": 2322,
     "min_from_rev": 2300,
     "flags": 0,
     "key_slot": 0,
-    "version_name": "REV23.21",
+    "version_name": "REV23.22",
     "title": "Có bản cập nhật hệ thống mới",
     "channel": "stable",
     "rollout_percent": 100,
@@ -428,12 +428,12 @@
     "variant": "cn_gms",
     "min_sdk": 37,
     "max_sdk": 37,
-    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2321.ogu",
-    "bundle_sha256": "FD1B397625DAF254B3456CF425A70FA59D684E7DAF49CF96C238540B28EBE915",
-    "bundle_size": 1844878,
-    "changelog": "- Sửa triệt để icon ma xám 4 chấm trên màn hình chính khi tải từ Google Play (chỉ hiện icon app thật, tự bỏ qua khi cập nhật app đã cài)\n- Chuẩn hóa 100% Hyper Island & Thẻ Focus của Google Play y đúc GetApps (gỡ tự tắt sau 35s, vòng tiến trình đồng bộ đa app, giữ Small Island khi nghe nhạc, nút Tạm dừng/Tiếp tục & hoàn tất theo lô)",
+    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2322.ogu",
+    "bundle_sha256": "E619FF6A0F0EF4C92D0C71990FEBF85DA4138203250C789770BD9ED2A32FD520",
+    "bundle_size": 1847625,
+    "changelog": "- Kênh nhận thông báo cập nhật hệ thống tức thì (không cần khởi động lại máy, 0% CPU khi rảnh).\n- Đa nhiệm bất tử cho ứng dụng đã khóa trong Đa nhiệm (vẫn giữ nguyên tiết kiệm pin khi tắt màn hình).\n- Tối ưu ổn định mạng di động 4G/5G và bung sẵn thông báo mã OTP.",
     "update_payload": true,
     "payload_asset": "cn_payload.bin",
-    "payload_sha256": "DAB8710F123BFD4A405F72DD09739BA320863474E4AC7CA3CE37231D58C4D600"
+    "payload_sha256": "FB309367C04DC71362D3E42DAFC7EFB8262B8F782EE212E2552EEDEAB8D96E88"
   }
 }
