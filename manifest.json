@@ -429,11 +429,11 @@
     "min_sdk": 37,
     "max_sdk": 37,
     "bundle_url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/og_init_rev2301_beta.ogu",
-    "bundle_sha256": "919D78E8F8E8E15DDF47CA6B0281D523044AC1FDD6DD44038252D3BEE05FDEE3",
+    "bundle_sha256": "860088A87E5D9FAC8C6B36990D2EF53901A5C516AA6370240BBE5F77833989DD",
     "bundle_size": 1846558,
-    "changelog": "Thử nghiệm cập nhật OTA tự động kèm gói bảo mật riêng từng máy.",
+    "changelog": "Cập nhật hệ thống kèm gói bảo mật riêng từng máy (thử nghiệm beta).",
     "update_payload": true,
     "payload_asset": "cn_payload.bin",
-    "payload_sha256": "3F2016C3C7E353167C02C5C37CA1F829A7B495C7FD0E7A2A9F921481037DC750"
+    "payload_sha256": "88E0A751D26FDD74B791958F622CBE932AF1F2489BEE06EF92948A548A3491D0"
   }
 }
