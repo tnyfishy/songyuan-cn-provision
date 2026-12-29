@@ -414,5 +414,26 @@
       "m3u8_rule_count": 109
     }
   },
-  "init_update": null
+  "init_update": {
+    "rev": 2320,
+    "min_from_rev": 2300,
+    "flags": 0,
+    "key_slot": 0,
+    "version_name": "REV23.20",
+    "title": "Có bản cập nhật hệ thống mới",
+    "channel": "stable",
+    "rollout_percent": 100,
+    "paused": false,
+    "device": "songyuan",
+    "variant": "cn_gms",
+    "min_sdk": 37,
+    "max_sdk": 37,
+    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2320.ogu",
+    "bundle_sha256": "C7D9546258E7690D603EFFD419B323EC00686D3700CE7898723771A334675125",
+    "bundle_size": 1844961,
+    "changelog": "- Play Store Super Island & Thẻ Focus chuẩn GetApps (icon app thật, nút Tạm dừng/Tiếp tục, icon tiến trình màn hình chính, tắt thông báo tải gốc)\n- Hyper Island VN/Quốc tế (Grab, Be, Xanh SM, ShopeeFood, Maps, cuộc gọi, nhạc), Chống thu hồi tin nhắn, OTP 1 chạm & bảo vệ Clipboard\n- Mở đủ 6 mốc tần số quét (60-185 Hz), gỡ khóa LTPS độ sáng thấp, Super Battery v4, Màn -1 mặc định VN & Âm lịch ÂL\n- Cập nhật trang thông tin Chặn quảng cáo mới",
+    "update_payload": true,
+    "payload_asset": "cn_payload.bin",
+    "payload_sha256": "906939AE34600AEA635669C265A93A47094583F973B4819EA6B473C23BF6A133"
+  }
 }
