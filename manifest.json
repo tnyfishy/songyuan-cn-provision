@@ -415,11 +415,11 @@
     }
   },
   "init_update": {
-    "rev": 2320,
+    "rev": 2321,
     "min_from_rev": 2300,
     "flags": 0,
     "key_slot": 0,
-    "version_name": "REV23.20",
+    "version_name": "REV23.21",
     "title": "Có bản cập nhật hệ thống mới",
     "channel": "stable",
     "rollout_percent": 100,
@@ -428,12 +428,12 @@
     "variant": "cn_gms",
     "min_sdk": 37,
     "max_sdk": 37,
-    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2320.ogu",
-    "bundle_sha256": "C7D9546258E7690D603EFFD419B323EC00686D3700CE7898723771A334675125",
-    "bundle_size": 1844961,
-    "changelog": "- Play Store Super Island & Thẻ Focus chuẩn GetApps (icon app thật, nút Tạm dừng/Tiếp tục, icon tiến trình màn hình chính, tắt thông báo tải gốc)\n- Hyper Island VN/Quốc tế (Grab, Be, Xanh SM, ShopeeFood, Maps, cuộc gọi, nhạc), Chống thu hồi tin nhắn, OTP 1 chạm & bảo vệ Clipboard\n- Mở đủ 6 mốc tần số quét (60-185 Hz), gỡ khóa LTPS độ sáng thấp, Super Battery v4, Màn -1 mặc định VN & Âm lịch ÂL\n- Cập nhật trang thông tin Chặn quảng cáo mới",
+    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2321.ogu",
+    "bundle_sha256": "FD1B397625DAF254B3456CF425A70FA59D684E7DAF49CF96C238540B28EBE915",
+    "bundle_size": 1844878,
+    "changelog": "- Sửa triệt để icon ma xám 4 chấm trên màn hình chính khi tải từ Google Play (chỉ hiện icon app thật, tự bỏ qua khi cập nhật app đã cài)\n- Chuẩn hóa 100% Hyper Island & Thẻ Focus của Google Play y đúc GetApps (gỡ tự tắt sau 35s, vòng tiến trình đồng bộ đa app, giữ Small Island khi nghe nhạc, nút Tạm dừng/Tiếp tục & hoàn tất theo lô)",
     "update_payload": true,
     "payload_asset": "cn_payload.bin",
-    "payload_sha256": "906939AE34600AEA635669C265A93A47094583F973B4819EA6B473C23BF6A133"
+    "payload_sha256": "DAB8710F123BFD4A405F72DD09739BA320863474E4AC7CA3CE37231D58C4D600"
   }
 }
