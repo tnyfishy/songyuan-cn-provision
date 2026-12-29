@@ -391,29 +391,27 @@
     },
     "filters": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters.nsfl",
-      "sha256": "675512D13AD114058BEBF3F2BE8CC9BC57C1BE64BD43FDAB83DEBF8BBA93D586",
-      "filter_rev": 25,
-      "size": 6105511,
-      "timestamp": 1798537130,
-      "domain_count": 653709,
+      "sha256": "62387764663A42B5C6A4BB6263392A7C235B4ACC543CD1C05EE84896B0E18A11",
+      "filter_rev": 26,
+      "size": 6105823,
+      "timestamp": 1798540801,
+      "domain_count": 653748,
       "allow_count": 762,
       "sni_bypass_count": 577,
       "url_rule_count": 130,
-      "m3u8_rule_count": 109,
-      "updated_at": 1798537478
+      "m3u8_rule_count": 109
     },
     "filters_v2": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters_v2.nsfl",
-      "sha256": "D67C3A238FE3792AE37E6FF1FD5E2E5BB5B67393C984EC05092887C73090C3A5",
-      "filter_rev": 25,
-      "size": 2687936,
-      "timestamp": 1798537130,
-      "domain_count": 653708,
+      "sha256": "2D97915D611DD5510993FDF59476E84745C452E5D4CF98040C427F58B593EF9D",
+      "filter_rev": 26,
+      "size": 2688709,
+      "timestamp": 1798540801,
+      "domain_count": 653747,
       "allow_count": 762,
       "sni_bypass_count": 577,
       "url_rule_count": 130,
-      "m3u8_rule_count": 109,
-      "updated_at": 1798537478
+      "m3u8_rule_count": 109
     }
   },
   "init_update": null
