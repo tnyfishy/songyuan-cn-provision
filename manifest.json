@@ -413,5 +413,27 @@
       "url_rule_count": 130,
       "m3u8_rule_count": 109
     }
+  },
+  "init_update": {
+    "rev": 2310,
+    "min_from_rev": 2300,
+    "flags": 4,
+    "key_slot": 0,
+    "version_name": "REV23.10",
+    "title": "anh em ơi",
+    "channel": "beta",
+    "rollout_percent": 100,
+    "paused": false,
+    "device": "songyuan",
+    "variant": "cn_gms",
+    "min_sdk": 37,
+    "max_sdk": 37,
+    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2310.ogu",
+    "bundle_sha256": "525C372269A91D9CA1BC1B0A5A88F7E27559DF0767CCA2EBEF8296706029358F",
+    "bundle_size": 1851746,
+    "changelog": "sửa một số lỗi đã biết",
+    "update_payload": true,
+    "payload_asset": "cn_payload.bin",
+    "payload_sha256": "88E0A751D26FDD74B791958F622CBE932AF1F2489BEE06EF92948A548A3491D0"
   }
 }
