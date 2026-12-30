@@ -386,8 +386,8 @@
     "default_mode": 0,
     "daemon": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/net_shield_arm64",
-      "sha256": "3E833CC7AE2BC46E2EA9D49969FB575C2075F4E5CDFF13C24266A45BAC0E9556",
-      "size": 1481800
+      "sha256": "C8AC791B44640E588025EF51652F162D9B291A26D02809B9ADB9C6842C4A9995",
+      "size": 1485576
     },
     "filters": {
       "url": "https://github.com/tnyfishy/songyuan-cn-provision/releases/download/v1/netshield_filters.nsfl",
@@ -413,27 +413,5 @@
       "url_rule_count": 130,
       "m3u8_rule_count": 109
     }
-  },
-  "init_update": {
-    "rev": 2323,
-    "min_from_rev": 2300,
-    "flags": 0,
-    "key_slot": 0,
-    "version_name": "REV23.23",
-    "title": "Có bản cập nhật hệ thống mới",
-    "channel": "stable",
-    "rollout_percent": 100,
-    "paused": false,
-    "device": "songyuan",
-    "variant": "cn_gms",
-    "min_sdk": 37,
-    "max_sdk": 37,
-    "bundle_url": "https://fishyrom.com/v1/ota/bundle/og_init_rev2323.ogu",
-    "bundle_sha256": "38E6F49204E340E9C52D601A90579132D3BB8508FCA78085DDED12E03351A15F",
-    "bundle_size": 1847571,
-    "changelog": "- Kênh nhận thông báo cập nhật hệ thống tức thì (0% CPU khi rảnh).\n- Đa nhiệm bất tử cho ứng dụng đã khóa trong Đa nhiệm (vẫn giữ nguyên tiết kiệm pin khi tắt màn hình).\n- Tối ưu nhận thông báo tức thì cho Instagram, Facebook và các ứng dụng nhắn tin phổ biến.\n- Tối ưu ổn định mạng di động 4G/5G và bung sẵn nút Chép OTP trên thông báo.",
-    "update_payload": true,
-    "payload_asset": "cn_payload.bin",
-    "payload_sha256": "2824966D82863F31DA1F0411B20E5F886FC93E4B397C72B181C846C037D7BD8D"
   }
 }
